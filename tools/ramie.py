@@ -1,184 +1,189 @@
-"""Model obliczeniowy ramienia SCARA. Wymiary w mm, kąty w stopniach, momenty w Nm.
+"""Model obliczeniowy ramienia SCARA na szynie (wersja 2). mm, stopnie, Nm, N, kg.
 
-Układ: x w prawo, y w głąb drukarki, y=0 to przednia krawędź arkusza przy stole w Y210.
-Wszystkie masy, moment silnika i wymiary drukarki są założeniami do sprawdzenia.
-Uruchomienie: python3 tools/ramie.py (wymaga shapely)
+Układ: x wzdłuż szyny, y w głąb stołu (y=0 to przednia krawędź blatu), z od poziomu
+prowadnic w połowie grubości blatu. Kolumna stoi przed krawędzią (y<0).
+Wartości z komentarzem "zał." są założeniami. Uruchomienie: python3 tools/ramie.py
 """
 import math
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, box
 from shapely.affinity import rotate, translate
 
 G = 9.81
+# --- zadanie (użytkownik)
+ZASIEG_PRZOD, ZASIEG_TYL, RUCH_Z = 600.0, 200.0, 400.0
+M_WYDRUK, F_PRZOD, F_WYCIAG = 1.0, 18.0, 15.0      # zmierzone 24.12.2026
+SZYNA, N_DRUK = 5000.0, 4
 # --- geometria ramienia
-L1 = L2 = 200.0
-CHWYTAK = 80.0            # oś nadgarstka -> przednia krawędź arkusza
-R_CHWYT = 390.0           # zasięg w chwili chwytania
-BAZA = (0.0, -(R_CHWYT + CHWYTAK))
-SZER_CZLONU = 50.0
-KOLUMNA = box(-110, -175, 110, -80)   # względem osi J1: pręty, śruby, mocowania
-OFFSET = 120.0            # oś J1 -> środek kolumny
-N_PRET, ROZST_LOZ, SKOK_Z = 4, 90.0, 180.0
-# --- arkusz i drukarka (założenia z mk4-print-remover)
-ARK_X, ARK_Y, ARK_T = 254.0, 241.0, 0.8
-Y_DYSZA, D_EKSTR = 225.0, 65.0
-SKOK_STOLU = 214.0        # Y210 -> Y-4
-# --- masy [kg] i promienie środków mas przy pełnym wysięgu [mm]
-M_ARKUSZ = ARK_X * ARK_Y * ARK_T * 7.85e-6
-M_STOPKA, M_WYDRUK = 0.06, 0.50
-M_CHWYTAK, M_CZLON1, M_CZLON2, M_WOZEK = 0.35, 0.55, 0.65, 0.90
+L1 = L2 = 320.0
+CHWYTAK = 80.0                                     # oś J3 -> przednia krawędź arkusza
+J1 = (0.0, -110.0)
+KOLUMNA = box(-150, -125, -70, -45)                # profil i wózek Z, z boku osi J1
+RURA = 40.0
+J2_MAX = 160.0
+# --- arkusz i drukarka
+ARK_X, ARK_Y = 254.0, 241.0                        # zał. z mk4-print-remover
+M_ARK, M_STOPKA = 0.39, 0.06                       # 0,8 mm stali; do zważenia
+MK4_X, MK4_Y = 500.0, 550.0
+P = 345.0                                          # krawędź blatu -> przód arkusza w Y210
+# --- masy, zał.
+M_NARZ, M_CZL1, M_CZL2 = 0.35, 1.20, 0.95          # człon 2 z silnikiem J3 przy łokciu
+M_WOZEK_Z, M_BAZA = 1.5, 9.0                       # M_BAZA: profil, szyna Z, zaciski, silniki, sterowanie
 # --- napęd
-M_SILNIK = 0.20           # Nm, założenie z mk4-print-remover
-I12, I3, ETA = 10.0, 5.0, 0.95
-F_SCIAG = 30.0            # N, maks. siła ściągania arkusza (kryterium testu 2)
+M_SILNIK = 0.20                                    # silnik MK3, zał., do pomiaru
+I12, ETA12, I3, ETA3 = 40.0, 0.90, 5.0, 0.95
+BLAT = 40.0                                        # zał.
 
 
-def ik(x, y):
-    """Łokieć zawsze po tej samej stronie. Zwraca J1 (od +y, dodatnio w lewo) i J2."""
-    dx, dy = x - BAZA[0], y - BAZA[1]
+def ik(x, y, lok=1):
+    dx, dy = x - J1[0], y - J1[1]
     r = math.hypot(dx, dy)
-    j2 = math.acos((r * r - L1**2 - L2**2) / (2 * L1 * L2))
-    kier = math.atan2(-dx, dy)
-    j1 = kier - math.atan2(L2 * math.sin(j2), L1 + L2 * math.cos(j2))
-    return math.degrees(j1), math.degrees(j2)
+    c = (r * r - L1**2 - L2**2) / (2 * L1 * L2)
+    if abs(c) > 1:
+        return None
+    j2 = math.acos(c)
+    a = math.atan2(dy, dx) - lok * math.atan2(L2 * math.sin(j2), L1 + L2 * math.cos(j2))
+    e = (J1[0] + L1 * math.cos(a), J1[1] + L1 * math.sin(a))
+    return math.degrees(j2), e
 
 
-def punkty(j1, j2):
-    a, b = math.radians(j1), math.radians(j1 + j2)
-    ex, ey = BAZA[0] - L1 * math.sin(a), BAZA[1] + L1 * math.cos(a)
-    return BAZA, (ex, ey), (ex - L2 * math.sin(b), ey + L2 * math.cos(b))
+def arkusz(x, y, kat=90.0):
+    """Arkusz przed nadgarstkiem (x, y); kat = kierunek narzędzia od osi x."""
+    a = box(CHWYTAK, -ARK_X / 2, CHWYTAK + ARK_Y, ARK_X / 2)
+    return translate(rotate(a, kat, origin=(0, 0)), x, y)
 
 
-def biegun(r, fi):
-    f = math.radians(fi)
-    return BAZA[0] - r * math.sin(f), BAZA[1] + r * math.cos(f)
+def czlony(w, e):
+    return (LineString([J1, e]).buffer(RURA / 2 + 5), LineString([e, w]).buffer(RURA / 2 + 5))
 
 
-def arkusz(r, fi):
-    """Arkusz trzymany promieniowo: przednia krawędź CHWYTAK mm za nadgarstkiem."""
-    p = box(-ARK_X / 2, r + CHWYTAK, ARK_X / 2, r + CHWYTAK + ARK_Y)
-    return translate(rotate(p, fi, origin=(0, 0)), *BAZA)
+def sprawdz(w, kat=90.0, z_ark=True, lok=1):
+    s = ik(*w, lok)
+    if s is None:
+        return "poza zasięgiem"
+    j2, e = s
+    if j2 > J2_MAX:
+        return f"J2 {j2:.0f}° za duże"
+    c1, c2 = czlony(w, e)
+    if c1.intersects(KOLUMNA) or c2.intersects(KOLUMNA):
+        return "człon-kolumna"
+    if z_ark:
+        a = arkusz(*w, kat)
+        if a.intersects(KOLUMNA):
+            return "arkusz-kolumna"
+        if a.intersects(c1) or a.intersects(c2):
+            return "arkusz-człon"
+    return None
 
 
-def seg(p, q, n=60):
-    return [(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n) for i in range(n + 1)]
+def wyciaganie(p, dx=0.0, n=60):
+    """Tor nadgarstka po y: chwyt -> tył arkusza 15 mm przed przodem stołu."""
+    y0 = p - CHWYTAK
+    y1 = p - 15 - ARK_Y - CHWYTAK
+    return [(dx, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
 
 
-R_OBROT = 250.0
-BRUDNY = (200.0, 90.0)    # (r, fi) stojaka na arkusz z wydrukiem, lewa strona
-CZYSTY = (300.0, -55.0)   # stojak czystych arkuszy, prawa strona
-SCIEZKA = {
-    "wyjęcie arkusza": (seg((R_CHWYT, 0), (R_OBROT, 0)), True),
-    "obrót do stojaka brudnego": (seg((R_OBROT, 0), BRUDNY), True),
-    "przejazd do czystego": (seg((BRUDNY[0] - 60, BRUDNY[1]), (CZYSTY[0] - 60, CZYSTY[1])) + seg((CZYSTY[0] - 60, CZYSTY[1]), CZYSTY), False),
-    "czysty przed stół": (seg(CZYSTY, (R_OBROT, 0)), True),
-    "wsunięcie nad stół": (seg((R_OBROT, 0), (R_CHWYT, 0)), True),
-}
-# Głowica zajmuje pas y > dysza - D_EKSTR; portal i rama leżą dalej.
-GLOWICA = box(-210, Y_DYSZA - D_EKSTR, 210, 500)
-KOL = translate(KOLUMNA, *BAZA)
+def min_p():
+    for p in range(150, 520, 5):
+        if all(sprawdz(w) is None for w in wyciaganie(p)):
+            return p
 
 
-def kolizje():
-    zakres1, zakres2, zakres3 = [], [], []
-    for nazwa, (pkt, z_ark) in SCIEZKA.items():
-        zle, luz_g, luz_k = [], 1e9, 1e9
-        for r, fi in pkt:
-            x, y = biegun(r, fi)
-            j1, j2 = ik(x, y)
-            zakres1.append(j1); zakres2.append(j2); zakres3.append(fi - j1 - j2)
-            b, e, w = punkty(j1, j2)
-            assert math.dist(w, (x, y)) < 1e-6
-            c1 = LineString([b, e]).buffer(SZER_CZLONU / 2)
-            c2 = LineString([e, w]).buffer(SZER_CZLONU / 2)
-            elementy = [c1, c2] + ([arkusz(r, fi)] if z_ark else [])
-            luz_k = min([luz_k] + [g.distance(KOL) for g in elementy])
-            if z_ark:
-                a = elementy[-1]
-                if "obrót" in nazwa or "czysty" in nazwa:
-                    luz_g = min(luz_g, a.distance(GLOWICA))
-                if a.intersects(c1) or a.intersects(c2):
-                    zle.append((r, fi, "arkusz-człon"))
-            if any(g.intersects(KOL) for g in elementy):
-                zle.append((round(r), round(fi), "kolumna"))
-        opis = f"; do głowicy {luz_g:.0f} mm" if luz_g < 1e8 else ""
-        print(f"  {nazwa}: {'KOLIZJA ' + str(zle[:2]) if zle else 'brak kolizji'}; do kolumny {luz_k:.0f} mm{opis}")
-    for n, z in (("J1", zakres1), ("J2", zakres2), ("J3", zakres3)):
-        print(f"  {n}: {min(z):.0f}° … {max(z):.0f}°")
-    a, b = arkusz(*BRUDNY), arkusz(*CZYSTY)
-    print(f"  stojak brudny x od {a.bounds[0]:.0f}, stojak czysty x do {b.bounds[2]:.0f}, y do {b.bounds[3]:.0f}; "
-          f"odstęp arkuszy na stojakach {a.distance(b):.0f} mm")
+def moment_j1():
+    """Najgorszy przypadek: chwytak 600 mm w głąb stołu, pełny ładunek."""
+    w = (0.0, ZASIEG_PRZOD - CHWYTAK)
+    r = w[1] - J1[1]
+    lad = M_WYDRUK + M_ARK + M_STOPKA
+    skl = [(lad, r + CHWYTAK + ARK_Y / 2), (M_NARZ, r), (M_CZL2, 0.62 * r), (M_CZL1, 0.25 * r)]
+    return r, lad, skl
+
+
+def ugiecie(skl, r, r_lad):
+    i = (40**4 - 36**4) / 12
+    ei = 70e3 * i
+    return sum(sum(m * G * max(rr - x, 0) for m, rr in skl) * (r_lad - x) / ei * 5 for x in range(0, int(r), 5))
 
 
 def main():
-    print("KINEMATYKA I KOLIZJE (rzut z góry)")
-    kolizje()
+    print("ZASIĘG")
+    r_max = L1 + L2
+    print(f"  czubek chwytaka: {J1[1] + r_max + CHWYTAK:.0f} mm w głąb przy pełnym wyproście (wymagane {ZASIEG_PRZOD:.0f})")
+    for x, y in ((0, ZASIEG_PRZOD - CHWYTAK), (200, -ZASIEG_TYL)):
+        print(f"  nadgarstek x={x:.0f}, y={y:.0f}: {sprawdz((x, y), z_ark=False) or 'osiągalny'}")
+    print(f"  najmniejszy odstęp krawędź blatu -> przód arkusza, przy którym arkusz da się wyciągnąć: {min_p()} mm")
+    print(f"  głębokość blatu przy P={P:.0f}: co najmniej {P + MK4_Y:.0f} mm")
 
-    m_lad = M_ARKUSZ + M_STOPKA + M_WYDRUK
-    r_lad = R_CHWYT + CHWYTAK + ARK_Y / 2
-    skl = [(m_lad, r_lad), (M_CHWYTAK, R_CHWYT), (M_CZLON2, 250), (M_CZLON1, 90)]
-    masa = sum(m for m, _ in skl) + M_WOZEK
-    mom = sum(m * (r + OFFSET) for m, r in skl) * G / 1000 + M_WOZEK * G * 0.06
-    print(f"\nOBCIĄŻENIE\n  arkusz {M_ARKUSZ:.2f} kg, ładunek razem {m_lad:.2f} kg, masa na windzie {masa:.1f} kg")
-    print(f"  moment gnący na kolumnie {mom:.1f} Nm (bez siły odrywania)")
-    for f in (0, 30):
-        m = mom + f * (R_CHWYT + CHWYTAK + OFFSET) / 1000
-        lad = m / (ROZST_LOZ / 1000) / N_PRET
-        ei = 200e3 * math.pi * 8**4 / 64
-        teta = m * 1000 / N_PRET * 290 / (12 * ei)
-        i_cz = (50 * 60**3 - 42 * 52**3) / 12
-        ei_cz = 2000 * i_cz
-        m_lok = [(mm, rr) for mm, rr in skl]
-        if f:
-            m_lok = m_lok + [(f / G, R_CHWYT + CHWYTAK)]
-        # ugięcie członów: całka M(x)*(r_lad-x)/EI
-        ug = 0.0
-        for x in range(0, int(R_CHWYT), 5):
-            mx = sum(mm * G * max(rr - x, 0) for mm, rr in m_lok)
-            ug += mx * (r_lad - x) / ei_cz * 5
-        print(f"  odrywanie {f:2d} N: moment {m:.1f} Nm, LM8UU {lad:.0f} N/szt., ugięcie w środku arkusza: "
-              f"pręty {teta * (r_lad + OFFSET):.1f} mm + człony {ug:.1f} mm")
+    print("\nWYCIĄGANIE ARKUSZA (baza ustawiona osią J1 na środku drukarki)")
+    m12 = M_SILNIK * I12 * ETA12
+    tor = wyciaganie(P)
+    zle = {sprawdz(w) for w in tor} - {None}
+    lev = []
+    for w in tor:
+        _, e = ik(*w)
+        lev.append(abs(e[0] - w[0]))
+    print(f"  kolizje w rzucie: {zle or 'brak'}; J2 {ik(*tor[0])[0]:.0f}° … {ik(*tor[-1])[0]:.0f}°")
+    print(f"  moment J2 od {F_WYCIAG:.0f} N: {F_WYCIAG * min(lev) / 1000:.1f} … {F_WYCIAG * max(lev) / 1000:.1f} Nm; "
+          f"dostępny {m12:.1f} Nm; zapas {m12 / (F_WYCIAG * max(lev) / 1000):.1f}x")
+    print(f"  przełożenie 10:1 dałoby {M_SILNIK * 10 * 0.95:.1f} Nm, czyli za mało")
 
-    m_max = mom + F_SCIAG * (R_CHWYT + CHWYTAK + OFFSET) / 1000
-    print(f"  skok windy {SKOK_Z:.0f} mm; podstawa 280 mm bez przykręcenia wymagałaby {m_max / G / 0.14:.0f} kg balastu")
+    print("\nŁADUNEK, CHWYTAK 600 mm W GŁĄB")
+    r, lad, skl = moment_j1()
+    mom = sum(m * rr for m, rr in skl) * G / 1000
+    print(f"  ładunek {lad:.2f} kg (wydruk {M_WYDRUK:.1f} + arkusz {M_ARK:.2f} + stopka {M_STOPKA:.2f}); r nadgarstka {r:.0f} mm")
+    print(f"  moment gnący na osi J1: {mom:.1f} Nm; łożyska J1 co 50 mm: {mom / 0.05:.0f} N")
+    print(f"  ugięcie rur alu 40x40x2 w środku arkusza: {ugiecie(skl, r, skl[0][1]):.1f} mm")
+    bez = sum(m * (rr / 1000)**2 for m, rr in skl) + lad * (ARK_X**2 + ARK_Y**2) / 12e6
+    print(f"  bezwładność J1 {bez:.2f} kgm²; przy 1 rad/s² {bez:.1f} Nm, zapas {m12 / bez:.1f}x")
+    b3 = lad * (((CHWYTAK + ARK_Y / 2) / 1000)**2 + (ARK_X**2 + ARK_Y**2) / 12e6)
+    m3 = M_SILNIK * I3 * ETA3
+    print(f"  J3: {m3:.2f} Nm, przy 4 rad/s² potrzeba {b3 * 4:.2f} Nm, zapas {m3 / (b3 * 4):.1f}x")
+    for ma in (0.10, 0.24, 0.39):
+        print(f"  arkusz {ma:.2f} kg odpowiada stali {ma / (ARK_X * ARK_Y * 7.85e-6):.2f} mm; zmiana momentu względem 0,39 kg: "
+              f"{(ma - M_ARK) * G * skl[0][1] / 1000:+.1f} Nm")
 
-    print("\nWINDA (2x Tr8x8, µ=0,1…0,2)")
-    d2, p = 7.0, 8.0
-    for mu in (0.10, 0.20):
-        lam, ro = math.atan(p / (math.pi * d2)), math.atan(mu / math.cos(math.radians(15)))
-        udz = 2 * M_SILNIK / (d2 / 2000 * math.tan(lam + ro))
-        opad = masa * G / 2 * d2 / 2 * math.tan(lam - ro)
-        print(f"  µ={mu}: udźwig {udz / G:.0f} kg, moment samoczynnego opadania {opad:.0f} mNm/silnik")
+    print("\nSZYNY (HGR15 na blacie i pod blatem, 2 wózki na szynę)")
+    y_sz = 30.0
+    def ramie_y(rr):
+        return J1[1] + rr - y_sz
+    msz = (sum(m * ramie_y(rr) for m, rr in skl) + M_WOZEK_Z * (-110 - y_sz) + M_BAZA * (-85 - y_sz)) * G / 1000
+    mtyl = (M_BAZA * (85 + y_sz) + (M_WOZEK_Z + M_CZL1 + M_CZL2 + M_NARZ + lad) * (250 + y_sz)) * G / 1000
+    h = BLAT + 2 * 18
+    for n, mm in (("wychylenie do przodu", msz), ("do tyłu, środek mas ramienia y=-250", mtyl)):
+        print(f"  {n}: moment {mm:.0f} Nm -> para sił {mm * 1000 / h:.0f} N na ramieniu {h:.0f} mm, {mm * 1000 / h / 2:.0f} N/wózek (C0 23 470 N)")
+    luz = 0.02
+    print(f"  każde {luz} mm luzu na szynach = {luz / h * (skl[0][1]):.2f} mm na końcu ramienia")
 
-    print("\nPRZEGUBY")
-    m12 = M_SILNIK * I12 * ETA
-    m3 = M_SILNIK * I3 * ETA
-    print(f"  moment dostępny J1, J2: {m12:.1f} Nm; J3: {m3:.2f} Nm")
-    jbezw = sum(m * (r / 1000)**2 for m, r in skl) + m_lad * (ARK_X**2 + ARK_Y**2) / 12e6
-    for al in (1.0, 2.0):
-        print(f"  J1 rozpęd {al:.0f} rad/s² przy pełnym wysięgu: {jbezw * al:.2f} Nm, zapas {m12 / (jbezw * al):.1f}x")
-    lad3 = m_lad * ((CHWYTAK + ARK_Y / 2) / 1000)**2 + m_lad * (ARK_X**2 + ARK_Y**2) / 12e6
-    print(f"  J3 rozpęd 4 rad/s²: {lad3 * 4:.2f} Nm, zapas {m3 / (lad3 * 4):.1f}x")
-    for r in (390, 350, 300, 200):
-        j1, j2 = ik(*biegun(r, 0))
-        h = L1 * abs(math.sin(math.radians(j1)))
-        print(f"  trzymanie {F_SCIAG:.0f} N wzdłuż ramienia, r={r}: J2 {F_SCIAG * h / 1000:.2f} Nm, "
-              f"J1 {F_SCIAG * 5 / 1000:.2f} Nm (5 mm mimośrodu)")
-    print(f"  siła boczna na nadgarstku przy r=400: {m12 / 0.4:.1f} N")
-    elek = math.degrees(math.asin(0.5))
-    print(f"  rozdzielczość: pełny krok {1.8 / I12:.2f}° = {math.radians(1.8 / I12) * 400:.2f} mm przy r=400; "
-          f"1/16 kroku {math.radians(1.8 / I12 / 16) * 400:.2f} mm; "
-          f"odchyłka przy 50% momentu {math.radians(elek / 50 / I12) * 400:.2f} mm")
+    mc = M_BAZA + M_WOZEK_Z + sum(m for m, _ in skl)
+    f = mc * 0.5 + 15
+    print(f"\nOŚ X\n  masa ruchoma {mc:.1f} kg; przy 0,5 m/s² i 15 N oporów: {f:.0f} N, {f * 0.1 / (2 * math.pi):.2f} Nm na kole 100 mm/obr.")
+    print(f"  5 m przy 0,3 m/s: {5 / 0.3 + 0.3 / 0.5:.0f} s; 4 drukarki co 550 mm zajmują {4 * 550} mm, zostaje {SZYNA - 4 * 550:.0f} mm")
 
-    print("\nPASKI GT2 (otwarte, końce w kole biernym)")
-    for n, zeb, c in (("J1", 160, 85), ("J2", 160, 150), ("J3", 80, 150)):
-        R, rr = zeb * 2 / (2 * math.pi), 16 * 2 / (2 * math.pi)
-        a = math.asin((R - rr) / c)
-        dl = 2 * c * math.cos(a) + R * (math.pi + 2 * a) + rr * (math.pi - 2 * a)
-        print(f"  {n}: 16T:{zeb}T, koło ø{2 * R:.0f} mm, rozstaw osi {c} mm, pasek ok. {dl:.0f} mm + 40 mm na zaciski")
+    print("\nOŚ Z (±400 mm)")
+    mz = M_WOZEK_Z + sum(m for m, _ in skl)
+    wz = 140
+    print(f"  kolumna: 2 x {RUCH_Z:.0f} + wózek {wz} + końcówki 60 = {2 * RUCH_Z + wz + 60:.0f} mm; narzędzie wisi 100 mm niżej niż wózek, więc od -400 do +600 mm")
+    for mu in (0.10, 0.15, 0.20):
+        lam, ro = math.atan(3 / (math.pi * 10.5)), math.atan(mu / math.cos(math.radians(15)))
+        mp = (mz * G + F_PRZOD) * 10.5 / 2000 * math.tan(lam + ro)
+        print(f"  Tr12x3, µ={mu:.2f}: podnoszenie {mz:.1f} kg + {F_PRZOD:.0f} N: {mp:.3f} Nm; "
+              f"{'samohamowna' if ro > lam else 'opada'}")
+    nkr = 15.1e7 * 9.0 / 950**2 * 0.8
+    print(f"  obroty krytyczne (80%) {nkr:.0f}/min; przy 600/min 30 mm/s, 800 mm w {800 / 30:.0f} s")
+    ob = 20000 * 400 / (70e3 * 35e4) * skl[0][1]
+    print(f"  skręcenie profilu 40x80 z wózkiem na +400 mm: {ob:.2f} mm na końcu ramienia")
 
-    print("\nDLA PORÓWNANIA: ramię przegubowe 6-osiowe o tym samym zasięgu i ładunku")
-    ms = sum(m * r for m, r in skl) * G / 1000
-    print(f"  stały moment barku {ms:.1f} Nm, przełożenie dla zapasu 2x: {2 * ms / (M_SILNIK * 0.8):.0f}:1")
+    print("\nPRZEJŚCIE PRZEZ POZIOM BLATU (wszystko musi być przed krawędzią, y<0)")
+    pusta = (620.0, -110.0)
+    s = ik(*pusta)
+    a = czlony(pusta, s[1])
+    print(f"  puste, wzdłuż szyny: y {min(g.bounds[1] for g in a):.0f} … {max(g.bounds[3] for g in a):.0f} mm")
+    # z arkuszem: narzędzie wzdłuż szyny (+x), człony prawie wyprostowane wzdłuż x
+    w = (600.0, -155.0)
+    for lok in (1, -1):
+        s = ik(*w, lok)
+        cz = czlony(w, s[1]); ar = arkusz(*w, 0.0)
+        bl = sprawdz(w, 0.0, True, lok)
+        print(f"  z arkuszem, ramię wzdłuż szyny (łokieć {lok:+d}): y {min([g.bounds[1] for g in cz] + [ar.bounds[1]]):.0f} … "
+              f"{max([g.bounds[3] for g in cz] + [ar.bounds[3]]):.0f} mm, x do {ar.bounds[2]:.0f} mm; {bl or 'brak kolizji'}")
 
 
 if __name__ == "__main__":

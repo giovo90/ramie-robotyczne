@@ -1,24 +1,25 @@
 # ramie-robotyczne
 
-Uniwersalne ramię robotyczne z części pozostałych po konwersji Prusa MK3/S/+ → MK4. Pierwsze zadanie: wymiana arkusza z wydrukiem na MK4.
+Ramię robotyczne na szynie 5 m, które obsługuje cztery drukarki Prusa MK4: zdejmuje arkusz z wydrukiem, odkłada go na końcu stołu i zakłada czysty. Z wymiennym narzędziem nadaje się też do innych zadań.
 
-**Status:** koncept z obliczeniami. Nie ma jeszcze CAD ani firmware, nic nie zostało zbudowane.
+**Status:** koncept v2 z obliczeniami. Nie ma jeszcze CAD ani firmware, nic nie zostało zbudowane.
 
 | | |
 |---|---|
-| Kinematyka | SCARA, 4 osie: Z + J1 + J2 + J3 (obrót nadgarstka) + wymienne narzędzie |
-| Zasięg | 400 mm do nadgarstka, 480 mm do krawędzi chwytaka |
-| Skok Z | około 180 mm |
-| Ładunek projektowy | arkusz + wydruk 0,5 kg (razem około 0,95 kg) |
+| Kinematyka | 5 osi: szyna X + Z + SCARA (J1, J2, J3) + wymienne narzędzie |
+| Zasięg | 600 mm w głąb stołu, 200 mm do tyłu, liczone od krawędzi blatu |
+| Ruch pionowy narzędzia | ±400 mm względem prowadnic |
+| Ładunek | wydruk 1 kg + arkusz (0,39 kg w obliczeniach) |
+| Prowadnice | HGR15 na blacie i pod blatem |
 | Sterowanie | ESP32-S3 + Einsy RAMBo; Raspberry Pi niepotrzebne |
 
 ![Układ](docs/uklad.svg)
 
-- [Koncept i uzasadnienie](docs/koncept.md)
+- [Koncept i wyniki](docs/koncept.md)
 - [Sterowanie](docs/sterowanie.md)
 - [Części: odzysk, zakup, wydruk](docs/czesci.md)
 - [Plan budowy i testy](docs/plan.md)
 - [Ustalenia i przebieg analizy](docs/ustalenia.md)
 - Obliczenia: [skrypt](tools/ramie.py), [wynik](docs/obliczenia.txt); rysunki: [skrypt](tools/rysunki.py)
 
-Projekt powiązany: [mk4-print-remover](https://github.com/giovo90/mk4-print-remover) (zmieniacz arkuszy, rozwiązanie alternatywne).
+Wersja 1 (ramię stacjonarne, zasięg 400 mm): tag `v1-ramie-stacjonarne`. Projekt powiązany: [mk4-print-remover](https://github.com/giovo90/mk4-print-remover).
