@@ -1,0 +1,18 @@
+partdown 2
+part "Oprawka osi szczęki" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: oś obrotu szczęki w środku oprawki, y wzdłuż osi, z w górę do blachy szczęki
+  sketch obrys on xy(-5.5) { o = rect(21.6, 12, center: [0, 0], corner: 2) }
+  klocek = extrude(obrys, 11)
+  frame bok = place(origin: [0, -6, 0], z: [0, -1, 0], x: [1, 0, 0])
+  os_szczeki = hole(bok, at: [0, 0], d: 5.2)
+  // Śruby M3×16 z góry, nakrętki w gniazdach od spodu
+  sruby = hole(klocek.top, at: [[-6.8, 0], [6.8, 0]], d: 3.4)
+  sketch gniazda on klocek.bottom { o = repeat(polygon([[3.3, 0], [1.65, 2.86], [-1.65, 2.86], [-3.3, 0], [-1.65, -2.86], [1.65, -2.86]]), at: [[-6.8, 0], [6.8, 0]]) }
+  nakretki = cut(gniazda, depth: 2.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: druk na boku, warstwy w płaszczyźnie sił od osi
+  frame print_bed = place(origin: [0, -6, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

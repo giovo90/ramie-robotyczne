@@ -1,0 +1,12 @@
+partdown 2
+part "Listwa prowadząca pasa" {
+  material "PVC" (density: 0.0014 g/mm3, modulus: 2800 MPa, yield: 45 MPa)
+  color "#d5d8db"
+  bought
+  designation "Ceownik PVC 20 × 10 × 1,5, L = {dlugosc} mm"
+  // why: pas 5 m podparty tylko na końcach zwisałby o około 35 mm; dolna półka ceownika go niesie
+  param dlugosc: length = 2500 in 500..3000 "Długość"
+  sketch profil on yz(-dlugosc / 2) { o = rect(10, 20, center: [0, -10]) - rect(8.5, 17, center: [-0.75, -10]) }
+  ceownik = extrude(profil, dlugosc)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

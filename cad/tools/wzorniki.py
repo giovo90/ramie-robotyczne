@@ -72,16 +72,16 @@ def main(step,asm,out):
     # 2. blat
     kx=float(gniazdo(asm,'kotwa_p')[0]); blat=2600.; ot,_=walce(f'{step}/kotwa_p.step','z'); ot=sorted((d,round(blat-kx-x,2),y) for d,x,y in ot if d in(8.5,5.5)); assert len(ot)==3,ot
     ry=float(gniazdo(asm,'szyna_g1')[1]); rk=blat-abs(float(gniazdo(asm,'szyna_g1')[0]))
-    p.strona('Narożniki blatu: kotwa pasa i koniec szyny X','Wydrukuj 1 raz (lewy i prawy przedni narożnik, od góry)',
-      ['Wytnij, zagnij zakładki w dół i dociśnij do przedniej krawędzi i do czoła blatu. Napunktuj środki.',
-       'Ø9 na wylot przez blat (M8), Ø otworu pod wkładki M5 według wkładek (zwykle 6,5–7 mm, głębokość 14 mm).',
-       'Szare pole to podstawa szyny HGR15. Szyna jest swoim własnym wzornikiem: dosuń ją do linii i punktuj przez jej otwory.'])
-    for lewy,y0 in((True,152),(False,30)):
-        w,h=122,96; x0=40 if lewy else 60; X=(lambda a:x0+a) if lewy else (lambda a:x0+w-a)
-        p.prost(x0,y0,w,h,.35); p.prost(x0,y0-14,w,14,.35); p.linia(x0,y0,x0+w,y0,.3,KR); xz=x0-14 if lewy else x0+w; p.prost(xz,y0,14,h,.35); xe=X(0); p.linia(xe,y0,xe,y0+h,.3,KR)
-        p.tekst(x0+w/2,y0-8.5,'ZAGNIJ W DÓŁ: PRZEDNIA KRAWĘDŹ BLATU',8,'B',0,True); p.tekst(xz+8,y0+h/2,'ZAGNIJ W DÓŁ: CZOŁO BLATU',8,'B',90,True)
+    p.strona('Narożniki blatu od spodu: kotwa pasa i koniec szyny X','Wydrukuj 1 raz (lewy i prawy przedni narożnik, przykładane od spodu blatu)',
+      ['Wytnij, przyłóż od spodu, zagnij zakładki w górę i dociśnij do przedniej krawędzi i do czoła blatu. Napunktuj środki.',
+       'Ø9 na wylot przez blat (M8), Ø otworu pod wkładki M5 według wkładek (zwykle 6,5–7 mm, głębokość 14 mm, nie na wylot).',
+       'Szare pole to podstawa szyny HGR15, na górze i na dole w tym samym miejscu.','Szyna jest swoim wzornikiem: dosuń ją do linii i punktuj przez jej otwory.'])
+    for lewy,y0 in((True,152),(False,30)):   # widok od spodu: lewy narożnik stołu ma czoło po prawej
+        w,h=122,96; x0=60 if lewy else 40; X=(lambda a:x0+w-a) if lewy else (lambda a:x0+a)
+        p.prost(x0,y0,w,h,.35); p.prost(x0,y0-14,w,14,.35); p.linia(x0,y0,x0+w,y0,.3,KR); xz=x0+w if lewy else x0-14; p.prost(xz,y0,14,h,.35); xe=X(0); p.linia(xe,y0,xe,y0+h,.3,KR)
+        p.tekst(x0+w/2,y0-8.5,'ZAGNIJ W GÓRĘ: PRZEDNIA KRAWĘDŹ BLATU',8,'B',0,True); p.tekst(xz+8,y0+h/2,'ZAGNIJ W GÓRĘ: CZOŁO BLATU',8,'B',90,True)
         a,b=sorted((X(rk),X(w))); p.c.setFillGray(.85); p.c.rect(a*mm,(y0+ry-7.5)*mm,(b-a)*mm,15*mm,stroke=1,fill=1); p.c.setFillGray(0); p.linia(min(X(0),X(w)),y0+ry,max(X(0),X(w)),y0+ry,.1,([6,2,1,2],0))
-        p.tekst(x0+w/2,y0+h/2+3,'NAROŻNIK '+('LEWY' if lewy else 'PRAWY')+' (patrząc od przodu stołu)',9,'B',0,True)
+        p.tekst(x0+w/2,y0+h/2+3,'NAROŻNIK '+('LEWY' if lewy else 'PRAWY')+' STOŁU, SPÓD',9,'B',0,True)
         for d,x,y in ot:
             n='M8 na wylot' if d>8 else 'wkładka M5'; p.otwor(X(x),y0+y,d,'',r=8); p.tekst(X(x),y0+y-11,f'{n}: {x:g} od czoła, {y:g} od krawędzi',6.5,'D',0,True) if d>8 else p.tekst(X(x),y0+y-9,f'{n}: {x:g} / {y:g}',6.5,'D',0,True)
     # 3. wał J3

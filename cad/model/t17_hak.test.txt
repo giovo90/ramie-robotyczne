@@ -1,0 +1,53 @@
+{
+ "title": "Hak na zębie: drzwi 20 N wzdłuż, 5 N w bok",
+ "format": "3.154",
+ "target": 2,
+ "maxDeflection_mm": 6,
+ "body": "taca_l",
+ "inputs": [
+  "zab_tacy.grubosc"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d16hbwn22166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,2,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,0 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,1,0 73q1i,2,0 7q7gh,2,0 7zrrg,6,0 80dyi,2,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9stok,2,0 9vpd1,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 i51ko,1,0 i9uef,2,0 jexfi,2,0 k4get,1,0 kspqi,1,0 lr0gy,3,0 lu052,1,1 lvdza,2,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,14,1 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 tzxei,2,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 vh35h,1,0 w8x6l,1,0 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,0 zjm2x,2,0 ztcuq,1,0;lu052:contact=0,348,0,28 -2.5,2.5,-2.5,2.5 -26,10,-26,10;or6v6:contact=0,348,98,339 -2.5,2.5,-2.5,2.5 -26,10,10,10;lu052:material=PETG;zab_tacy.grubosc=5;#=967r3s",
+  "touches": "0=1;0:lu052=1;1=1;1:lu052=1;2=0",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d16hbwn22166136261;axis=z;solid=2418371718;strength=3673184331;up=[0,0,1];asked=1472553000;seconds=6",
+  "edges": "6bd6dd=x 0~28 0~348 middle max0:8.65 min1:19.35|sruby hole [0,1,0] from [5.35,-2.5,-1.65] to [8.65,2.5,1.65] 0t7z-m3x4-314-y6jn-@mvxy|sruby hole [0,1,0] from [19.35,-2.5,-1.65] to [22.65,2.5,1.65] 0t7z-s0yb-314-m08o-@l5t9"
+ },
+ "partBox": [
+  [0,-2.5,-26],
+  [348,2.5,10]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Śruby M4",
+   "faces": [
+    "sruby hole [0,1,0] from [5.35,-2.5,-1.65] to [8.65,2.5,1.65] 0t7z-m3x4-314-y6jn-@mvxy",
+    "sruby hole [0,1,0] from [19.35,-2.5,-1.65] to [22.65,2.5,1.65] 0t7z-s0yb-314-m08o-@l5t9"
+   ]
+  },
+  {
+   "name": "Gniazdo w korpusie",
+   "faces": [
+    "zab flat [0,-1,0] from [0,-2.5,-26] to [348,-2.5,10] 0t7z-lpm3-56-@d46h",
+    "zab flat [0,1,0] from [0,2.5,-26] to [348,2.5,10] 0t7z-lpm3-56-@yvp4"
+   ],
+   "between": {
+    "x": [0,28]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ucho drzwi",
+   "faces": [
+    "zab flat [-1,0,0] from [340,-2.5,-26] to [340,2.5,-10] 0t7z-s0yb-100-j0bz-@42xz"
+   ],
+   "newtons": [20,5,0],
+   "supports": false
+  }
+ ]
+}

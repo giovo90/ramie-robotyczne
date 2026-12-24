@@ -1,0 +1,14 @@
+partdown 2
+part "Cięgno serwa M3" {
+  material "304 stainless"
+  color "#8d949c"
+  bought
+  designation "Cięgno M3 z przegubem kulowym, regulowane, ok. 40 mm"
+  sketch obrys on xy(-34) { o = circle(d: 3) }
+  pret = extrude(obrys, 48)
+  sketch kula_obrys on xy(-35) { o = circle(d: 6.5) }
+  kula = extrude(kula_obrys, 6)
+  sketch nakretka on xy(11) { o = circle(d: 6) }
+  nakr = extrude(nakretka, 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

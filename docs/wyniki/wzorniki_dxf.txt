@@ -3,12 +3,17 @@ Profil, wzornik od y=30: 6 otworów, największa odchyłka 0.000 mm
 Profil, wzornik od y=30: 6 otworów, największa odchyłka 0.000 mm
 Profil, wzornik od y=143: 6 otworów, największa odchyłka 0.000 mm
 Profil, wzornik od y=143: 6 otworów, największa odchyłka 0.000 mm
-plyta_g: 20 otworów, największa odchyłka 0.000 mm
+plyta_g: 16 otworów, największa odchyłka 0.000 mm
 plyta_z: 16 otworów, największa odchyłka 0.000 mm
-plyta_wozkow_X.dxf: pole 25514.3 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 8, 'OTWORY_MALE': 20}
+plyta_wozkow_X.dxf: pole 23129.4 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 9, 'OTWORY_MALE': 16}
 plyta_osi_Z.dxf: pole 15940.5 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 8, 'OTWORY_MALE': 16}
 blacha_kolumny.dxf: pole 77367.0 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 62, 'OTWORY_MALE': 16}
+plyta_silnika_X.dxf: pole 8777.1 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 31}
 plyta_silnika_J2_J3.dxf: pole 6271.1 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 9, 'OTWORY_MALE': 8}
-zab_tacy.dxf: pole 6630.9 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 5, 'OTWORY_MALE': 2}
-nakladka_stopki.dxf: pole 4144.0 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 14}
+zab_tacy.dxf: pole 7070.9 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 6, 'OTWORY_MALE': 2}
+policzek_krzywka.dxf: pole 8681.2 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 79}
+policzek_oparcie.dxf: pole 5668.0 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 17}
+nosnik_szczek.dxf: pole 5783.3 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 20, 'OTWORY_MALE': 10}
+szczeka_gorna.dxf: pole 5103.1 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 25, 'OTWORY_MALE': 7}
+zaczep_plyty.dxf: pole 5256.2 mm2, różnica objętości 0.000 %, elementy {'CIECIE': 10}
 WYNIK: największa odchyłka wzorników 0.000 mm

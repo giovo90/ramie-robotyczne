@@ -10,10 +10,10 @@
  ],
  "partMaterial": "6061-T6",
  "madeFor": {
-  "loads": "source=dvjj9jq2166136261;axis=z;parts=0cgmo,3,0 0yvlh,1,0 1b4jz,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6m6kj,2,0 6sczk,2,0 73q1i,2,2 7zrrg,6,2 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gy98h,4,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,1 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,1 ugom3,1,1 vec3i,3,2 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;73q1i:contact=0,5,0,0,5,5 -37,37,-37,-37,37,37 -530,530,-134,64,-44,154;7zrrg:contact=0,5,5,5,5,5 -37,37,-17,-17,17,17 -530,530,31.3,131.3,92.7,192.7;fdjhg:contact=0,5,0,5 -37,37,-37,-19 -530,530,80,134;m6rk6:contact=0,5,5,5 -37,37,-7.5,7.5 -530,530,-500,500;u58u5:contact=0,5,0,5 -37,37,-37,37 -530,530,-530,-530;ugom3:contact=0,5,0,5 -37,37,-37,37 -530,530,530,530;vec3i:contact=0,5,0,0,0,0 -37,37,-37,20,-20,37 -530,530,-530,-530,530,530;vec3i:material=6063-T66;blacha_kolumny.grubosc=5;main.l1 + main.l2=640;#=1b97inf",
+  "loads": "source=d43ttoq2166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,1,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,0 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,2,0 73q1i,2,2 7q7gh,2,0 7zrrg,6,2 80dyi,2,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9stok,2,0 9vpd1,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gy98h,4,0 i51ko,1,0 i9uef,2,0 jexfi,2,0 k4get,1,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 m6rk6,1,1 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,14,0 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 tzxei,2,0 u58u5,1,1 ugom3,1,1 vec3i,3,2 vh35h,1,0 w8x6l,1,0 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,0 zjm2x,2,0 ztcuq,1,0;73q1i:contact=0,5,0,0,5,5 -37,37,-37,-37,37,37 -530,530,-134,64,-44,154;7zrrg:contact=0,5,5,5,5,5 -37,37,-17,-17,17,17 -530,530,70.3,170.3,131.7,231.7;fdjhg:contact=0,5,0,5 -37,37,-37,-19 -530,530,119,173;m6rk6:contact=0,5,5,5 -37,37,-7.5,7.5 -530,530,-500,500;u58u5:contact=0,5,0,5 -37,37,-37,37 -530,530,-530,-530;ugom3:contact=0,5,0,5 -37,37,-37,37 -530,530,530,530;vec3i:contact=0,5,0,0,0,0 -37,37,-37,20,-20,37 -530,530,-530,-530,530,530;vec3i:material=6063-T66;blacha_kolumny.grubosc=5;main.l1 + main.l2=640;#=18by9i9",
   "touches": "0=1;0:vec3i=1;1=1;1:m6rk6=1;2=1;2:m6rk6=1",
   "strength": "formed=;settings=1o5yncp;layers=",
-  "answer": "source=dvjj9jq2166136261;axis=z;solid=1688964008;strength=3673184331;up=[0,0,1];asked=2000334455;seconds=10",
+  "answer": "source=d43ttoq2166136261;axis=z;solid=1688964008;strength=3673184331;up=[0,0,1];asked=77900729;seconds=21",
   "edges": "bcqzjn=x 5~5 5~5 near min:5 min:5,y 6~6 -37~37 median min0:27.25 max1:1.65,z 425~425 -530~530 median min0:427.25 max2:391.65|profile_p hole [-1,0,0] from [0,27.25,427.25] to [5,32.75,432.75] 0t7z-t3yp-285-6jqh-kck2-@lqxu|szyna hole [-1,0,0] from [0,-1.65,448.35] to [5,1.65,451.65] 0t7z-sj1n-314-b4cu-jisn-@pzla|szyna hole [-1,0,0] from [0,-1.65,388.35] to [5,1.65,391.65] 0t7z-uqli-314-jisn-vh4k-@hv39;4m18le=x 5~5 5~5 near min:5 min:5,y 6~6 -37~37 near max0:1.65 min1:27.25,z 325~325 -530~530 near min0:328.35 max2:271.65|szyna hole [-1,0,0] from [0,-1.65,328.35] to [5,1.65,331.65] 0t7z-eneh-314-b4cu-lg5w-@pdc4|profile_p hole [-1,0,0] from [0,27.25,347.25] to [5,32.75,352.75] 0t7z-7x8w-285-l1yw-if6t-@pb09|szyna hole [-1,0,0] from [0,-1.65,268.35] to [5,1.65,271.65] 0t7z-hgkk-314-jisn-d7k9-@qyln"
  },
  "partBox": [
@@ -58,7 +58,7 @@
     "blacha flat [1,0,0] from [5,-37,-530] to [5,37,530] 0t7z-lpm3-99-@rfhn"
    ],
    "spot": [5,6,425],
-   "newtons": [524,0,-59],
+   "newtons": [594,0,-63],
    "supports": false
   },
   {
@@ -67,7 +67,7 @@
     "blacha flat [1,0,0] from [5,-37,-530] to [5,37,530] 0t7z-lpm3-99-@rfhn"
    ],
    "spot": [5,6,325],
-   "newtons": [-524,0,-59],
+   "newtons": [-594,0,-63],
    "supports": false
   }
  ]

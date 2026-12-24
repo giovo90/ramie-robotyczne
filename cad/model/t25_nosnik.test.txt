@@ -1,0 +1,46 @@
+{
+ "title": "Nośnik szczęk: rolka krzywki",
+ "format": "3.154",
+ "target": 2,
+ "body": "nosnik",
+ "inputs": [
+  "nosnik_szczek.grubosc"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=d16hbwn22166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,1 0yvlh,2,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,1 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,2,0 73q1i,2,0 7q7gh,2,0 7zrrg,6,0 80dyi,2,0 8aggd,1,0 8snpc,1,1 9eco7,1,0 9stok,2,0 9vpd1,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 i51ko,1,1 i9uef,2,0 jexfi,2,0 k4get,1,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,1 o01s2,1,0 or6v6,14,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 tzxei,2,2 u58u5,1,0 ugom3,1,0 vec3i,3,0 vh35h,1,0 w8x6l,1,0 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,0 zjm2x,2,0 ztcuq,1,1;0v6zz:contact=-13,38,1,29 -62,62,38,49 -21,-16,-21,-21;1efg4:contact=-13,38,-13,38 -62,62,50,55 -21,-16,-21,-16;8snpc:contact=-13,38,-13,-8 -62,62,-55,-50 -21,-16,-21,-16;i51ko:contact=-13,38,-13,38 -62,62,-62,62 -21,-16,-21,-16;mx32g:contact=-13,38,-13,22.7 -62,62,-3.5,23.5 -21,-16,-21,-21;tzxei:contact=-13,38,-10,-10,0,0 -62,62,-35,25,-25,35 -21,-16,-16,-16,-16,-16;ztcuq:contact=-13,38,-13,38 -62,62,-62,-25.5 -21,-16,-21,-21;i51ko:material=PETG;nosnik_szczek.grubosc=5;#=1i394ln",
+  "touches": "0=1;0:i51ko=1;1=1;1:i51ko=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d16hbwn22166136261;axis=z;solid=1708396263;strength=3673184331;up=[0,0,1];asked=155207857;seconds=37",
+  "edges": "1n4igg0=x 15~15 4.75~25.25 middle min:4.75 max:25.25,y 52.5~52.5 41.25~45.75 near max:45.75 max:45.75,z -38~-38 -21~-16 near min:-21 min:-21"
+ },
+ "partBox": [
+  [-13,-62,-21],
+  [38,62,-16]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Śruby wózka",
+   "faces": [
+    "sruby_wozka hole [0,0,-1] from [-11.7,-1.7,-21] to [-8.3,1.7,-16] 0t7z-lbb2-314-pc2y-kayn-@e8xd",
+    "sruby_wozka hole [0,0,-1] from [-11.7,18.3,-21] to [-8.3,21.7,-16] 0t7z-bkrc-314-kqei-zm29-@252b",
+    "sruby_wozka hole [0,0,-1] from [8.3,-1.7,-21] to [11.7,1.7,-16] 0t7z-em1k-314-zm29-kqei-@zrh6",
+    "sruby_wozka hole [0,0,-1] from [8.3,18.3,-21] to [11.7,21.7,-16] 0t7z-seke-314-kayn-pc2y-@nx3w"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wspornik rolki",
+   "faces": [
+    "sruby_rolki hole [0,0,-1] from [4.75,41.25,-21] to [9.25,45.75,-16] 0t7z-m3x4-314-smuo-@slpw",
+    "sruby_rolki hole [0,0,-1] from [20.75,41.25,-21] to [25.25,45.75,-16] 0t7z-s0yb-314-fwsl-@jme3"
+   ],
+   "through": [15,52.5,-38],
+   "newtons": [0,0,79],
+   "supports": false
+  }
+ ]
+}

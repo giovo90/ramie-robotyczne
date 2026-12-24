@@ -1,0 +1,14 @@
+partdown 2
+part "Policzek bez krzywki" {
+  material "6061-T6"
+  color "#c4c9cf"
+  made by laser
+  // why: półka pod poprzeczką korpusu jest mechanicznym oparciem pochylenia 15 stopni
+  // Obrys liczy tools/pochylenie.py z kąta, położenia osi i zakresu posuwu (46 do 160 mm). Układ jak w korpusie: x w stronę płyty, z = 0 to spód płyty
+  param grubosc: length = 5 in 4..8 "Grubość blachy"
+  sketch obrys on xz { o = polygon([[-72.00, 45.00], [32.00, 45.00], [32.00, 32.00], [-22.00, 32.00], [-22.00, 7.00], [-38.00, 7.00], [-38.00, -26.38], [-36.00, -27.38], [-0.73, -36.70], [6.00, -42.00], [6.00, -56.00], [-56.00, -60.00], [-72.00, -44.00]]) }
+  plyta = extrude(obrys, grubosc)
+  os_pochylenia = hole(plyta.front, at: [-35, 17], d: 10.1)
+  sruby = hole(plyta.front, at: [[-42, 39], [-5, 39], [26, 39]], d: 5.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -45,7 +45,15 @@ def licz(fn,h,E,zam,obc,F,M,c,nu=0.35,para=None):
         gora=(cf*(z_>0)*dx).sum(); b=trak(cosn)*(M[1]/roz/gora)
     D=ib.get_dofs(fz).all(); 
     Kc,bc,_,I=condense(K,b,D=D); d=Kc.diagonal(); from scipy.sparse import diags
-    x,info=cg(Kc,bc,rtol=1e-7,maxiter=8000,M=diags(1/d)); u=np.zeros(K.shape[0]); u[I]=x
+    import pyamg      # wielosiatka z ruchami sztywnymi jako jądrem: kilkadziesiąt iteracji zamiast tysięcy
+    xyz=ib.doflocs; kier=np.zeros(K.shape[0],int)
+    for i in range(3): kier[np.r_[ib.nodal_dofs[i],ib.edge_dofs[i]]]=i
+    N=K.shape[0]; RB=np.zeros((N,6))
+    for i in range(3):
+        k=kier==i; RB[k,i]=1; e=np.eye(3)[i]
+        for j in range(3): RB[k,3+j]=(np.cross(np.eye(3)[j],xyz[:,k].T)@e)/100
+    ml=pyamg.smoothed_aggregation_solver(Kc.tocsr(),B=RB[I],strength=('symmetric',{'theta':0.02}),max_coarse=500)
+    x,info=cg(Kc,bc,rtol=1e-7,maxiter=2000,M=ml.aspreconditioner()); u=np.zeros(K.shape[0]); u[I]=x
     # obrót sztywny obszaru obciążenia (najmniejsze kwadraty)
     U=fb.interpolate(u).value; kat=None
     if para: g_=z_>0; kat=float((np.average(U[0][g_],weights=(cf*dx)[g_])-np.average(U[0][~g_],weights=(cf*dx)[~g_]))/roz)
@@ -62,21 +70,22 @@ def otw(x,z,L,r=2.65):
     k=np.zeros(x.shape,bool)
     for a,b in L: k|=near(x,z,a,b,r,.45)
     return k
-D=1.25; F1,M1=86.7,43100.; F2,M2=60.8,19900.; FX=291.
+D=1.25; F1,M1=94.3,49500.; F2,M2=68.7,23800.; FX=303.
 SB=[(-185,-12),(-166,-12),(-185,48),(-166,48),(-92,-8),(-92,48)]
 P50=[(a*17.68,b*17.68) for a in(-1,1) for b in(-1,1)]
 def przyp(d):
     f=lambda n:f'{d}/{n}.step'
-    kol=lambda x,y,z: ((x<-155.5)&(x>-195)&(otw(y,z,[(a,b) for a in(-115,-55) for b in(18,72)],2.75)))|((y>-44.5)&(y<-27.5)&otw(x,z,[(a,b) for a in(-140,-120) for b in(18,72)],2.75))
+    kol=lambda x,y,z: ((x<-155.5)&(x>-195)&(otw(y,z,[(a,b) for a in(-155,-95) for b in(18,72)],2.75)))|((y>-84.5)&(y<-67.5)&otw(x,z,[(a,b) for a in(-140,-120) for b in(18,72)],2.75))
     Q={
     'nasada_1':(f('nasada_1'),6,EP,lambda x,y,z:near(x,y,0,0,15.05),lambda x,y,z:(abs(y)<25.5)&otw(x,z,SR),F1,M1,(0,0,20)),
     'korpus_j1':(f('korpus_j1'),8,EP,lambda x,y,z:(x<-66.9),lambda x,y,z:near(x,y,0,0,21.02,.5)&((z>16)|(z<-43)),F1,M1,(0,0,-13)),
-    'siodlo_g':(f('siodlo_g'),11,EP,lambda x,y,z:(z<.1),kol,FX,54000.,(-135,-85,45)),
-    'plyta_g':(f('plyta_g'),12,EA,lambda x,y,z:otw(x,y,[(a,b) for a in(-248,-222,-48,-22) for b in(17,43)],2.25)&(z>.2)&(z<9.8),lambda x,y,z:otw(x,y,SB,3.25),FX,54000.,(-137,17,5)),
+    'siodlo_g':(f('siodlo_g'),11,EP,lambda x,y,z:(z<.1),kol,FX,61800.,(-135,-125,45)),
+    'plyta_g':(f('plyta_g'),12,EA,lambda x,y,z:otw(x,y,[(a,b) for a in(-248,-222,-48,-22) for b in(17,43)],2.25)&(z>.2)&(z<9.8),lambda x,y,z:otw(x,y,SB,3.25),FX,61800.,(-137,17,5)),
     'koncowka_1':(f('koncowka_1'),6,EP,lambda x,y,z:(abs(y)<25.5)&otw(-x,z,SR),lambda x,y,z:near(x,y,0,0,21.02,.5)&((z<7)|(z>33)),F2,M2,(0,0,20)),
-    'koncowka_2':(f('koncowka_2'),7,EP,lambda x,y,z:(abs(y)<25.5)&otw(-x,z,SR),lambda x,y,z:near(x,y,0,0,16.02,.5)&((z<7)|(z>33)),37.5,4160.,(0,0,20)),
-    'korpus':(f('korpus'),8,EP,lambda x,y,z:otw(x,y,P50,4.0)&(z>34.2),lambda x,y,z:(abs(y)<20.3)&((abs(z+33.85)<.05)|(abs(z+54.15)<.05)),35.,6650.,(-13,0,-44)),
-    'kolnierz':(f('kolnierz'),5,EP,lambda x,y,z:near(x,y,0,0,10.05),lambda x,y,z:otw(x,y,P50,3.3)&(z<9.9),37.5,4160.,(0,0,5)),
+    'koncowka_2':(f('koncowka_2'),7,EP,lambda x,y,z:(abs(y)<25.5)&otw(-x,z,SR),lambda x,y,z:near(x,y,0,0,16.02,.5)&((z<7)|(z>33)),47.,5600.,(0,0,20)),
+    'korpus':(f('korpus'),8,EP,lambda x,y,z:near(x,z,-35,17,6.02,.4),lambda x,y,z:(abs(y)<20.3)&((abs(z+33.85)<.05)|(abs(z+54.15)<.05)),35.,6650.,(-13,0,-44)),
+    'widelki':(f('widelki'),8,EP,lambda x,y,z:otw(x,y,P50,4.0)&(z>34.2),lambda x,y,z:(abs(y)>36)&otw(x,z,[(a,39) for a in(-42,-5,26)],3.2),47.,5600.,(-7,0,39)),
+    'kolnierz':(f('kolnierz'),5,EP,lambda x,y,z:near(x,y,0,0,10.05),lambda x,y,z:otw(x,y,P50,3.3)&(z<9.9),47.,5600.,(0,0,5)),
     'plyta_z':(f('plyta_z'),12,EA,lambda x,y,z:otw(y,z,[(a,b) for a in(12,38) for b in(-73,-47,27,53)],2.25),lambda x,y,z:otw(y,z,[(-13,-78),(-13,-10),(-13,13),(64,-78),(64,-10),(64,13)],2.1),111.,49000.,(-72,25,-30)),
     }
     return Q

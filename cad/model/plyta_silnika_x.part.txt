@@ -1,0 +1,17 @@
+partdown 2
+part "Płyta silnika X" {
+  material "6061-T6"
+  color "#c4c9cf"
+  made by laser
+  // why: zastępuje drukowany wspornik; leży na dolnej płycie wózków pod tymi samymi śrubami M6 co siodło
+  param grubosc: length = 5 in 4..8 "Grubość blachy"
+  // Układ jak w płycie wózków; oś silnika x = -238, y = -25
+  sketch obrys on xy { o = rect(71, 63, center: [-238.5, -26.5], corner: 5) + rect(135, 26, center: [-147.5, -9], corner: 5) + rect(48, 80, center: [-176, 18], corner: 5) + rect(20, 26, center: [-206, -9]) }
+  plyta = extrude(obrys, grubosc)
+  centrowanie = hole(plyta.top, at: [-238, -25], d: 38.3)
+  silnik = hole(plyta.top, at: grid(center: [-238, -25], count: [2, 2], step: [47.14, 47.14]), d: 5.2)
+  // Osie rolek M5, nakrętki pod płytą
+  rolki = hole(plyta.top, at: [[-266, -6.9], [-210, -6.9]], d: 5.2)
+  sruby_siodla = hole(plyta.top, at: [[-185, -12], [-166, -12], [-185, 48], [-166, 48], [-92, -8]], d: 6.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

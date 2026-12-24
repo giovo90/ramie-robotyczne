@@ -1,0 +1,17 @@
+partdown 2
+part "Serwo 25 kg·cm" {
+  material "Motor" (density: 0.0014 g/mm3)
+  color "#2d3136"
+  bought
+  designation "Serwo cyfrowe standard, metalowe zębatki, min. 25 kg·cm przy 6 V"
+  mass 65 g
+  // Początek: oś wału na licu kołnierza, wał w +z, korpus w +x
+  // rough: wymiary standardowego serwa 40 × 20, sprawdzić przed drukiem
+  sketch korpus_obrys on xy(-28) { o = rect(40, 20, center: [10, 0], corner: 1) }
+  korpus = extrude(korpus_obrys, 38)
+  sketch ucho_obrys on xy(-2.5) { o = rect(54.5, 18, center: [10, 0], corner: 1) - circle(d: 4.3, center: [-14.5, -5]) - circle(d: 4.3, center: [-14.5, 5]) - circle(d: 4.3, center: [34.5, -5]) - circle(d: 4.3, center: [34.5, 5]) }
+  ucho = extrude(ucho_obrys, 2.5)
+  sketch orczyk_obrys on xy(10) { o = slot(from: [0, 0], to: [-9, 0], width: 7) }
+  orczyk = extrude(orczyk_obrys, 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

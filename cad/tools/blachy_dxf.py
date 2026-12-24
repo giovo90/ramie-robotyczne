@@ -5,15 +5,20 @@ Warstwa CIECIE: obrys i otwory do wycięcia. Warstwa OTWORY_MALE: otwory o śred
 import sys,math
 import cadquery as cq, ezdxf
 from OCP.BRepAdaptor import BRepAdaptor_Curve
-AL='EN AW-6082-T6 (zamiennie 6061-T6 lub 5754-H22)'
+AL='EN AW-6082-T6 (zamiennie 6061-T6 lub 5754-H22)'; ALT='EN AW-6082-T6 (zamiennie tylko 6061-T6)'
 # (plik, bryła, kierunek grubości, materiał, sztuk, obróbka po cięciu {średnica z modelu: (średnica w DXF, opis)}, uwagi)
 CZ=[
- ('plyta_wozkow_X','plyta_g','z',AL,2,{4.2:'gwint M5',3.3:'gwint M4'},'dwie takie same'),
+ ('plyta_wozkow_X','plyta_g','z',AL,2,{3.3:'gwint M4'},'dwie takie same'),
  ('plyta_osi_Z','plyta_z','x',AL,1,{4.2:'gwint M5'},''),
  ('blacha_kolumny','blacha_kp','x',AL,2,{3.3:'gwint M4 (tylko w jednej sztuce, pod szynę Z)'},'dwie takie same; prostowana, odchyłka płaskości do 0,5 mm na długości'),
+ ('plyta_silnika_X','plyta_mx','z',AL,1,{},''),
  ('plyta_silnika_J2_J3','plyta_m2','z',AL,2,{},'dwie takie same; rozstaw otworów silnika sprawdzić przed zamówieniem (parametr rozstaw_srub)'),
  ('zab_tacy','taca_l','y',AL,2,{3.3:'gwint M4'},'dwa takie same; górna krawędź bez gratu'),
- ('nakladka_stopki','nakladka_r','z','stal sprężynowa 1.4310, stan C1300 lub twardszy',12,{},'1 na arkusz, 12 = pełna obsada'),
+ ('policzek_krzywka','policzek_l','y',ALT,1,{},'krawędź krzywki po cięciu wygładzić papierem 400, po niej toczy się rolka'),
+ ('policzek_oparcie','policzek_p','y',ALT,1,{},''),
+ ('nosnik_szczek','nosnik','z',AL,1,{},''),
+ ('szczeka_gorna','szczeka_g','z',ALT,1,{},''),
+ ('zaczep_plyty','zaczep_r','z','stal sprężynowa nierdzewna 1.4310 (C1300 lub twardsza)',15,{},'1 na płytę, 15 = 4 drukarki + 11 w regałach'),
 ]
 OS={'x':((0,1,0),(0,0,1),0),'y':((1,0,0),(0,0,1),1),'z':((1,0,0),(0,1,0),2)}
 def kontury(fn,os_):

@@ -1,0 +1,25 @@
+partdown 2
+part "Widły pochylenia" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 20)
+  // Początek jak w korpusie: oś J3, z = 0 to spód płyty przy poziomym chwytaku; góra (z = 45) przylega do kołnierza J3
+  sketch plyta_obrys on xy(33) { o = rect(80, 100, center: [-8, 0], corner: 4) }
+  plyta = extrude(plyta_obrys, 12)
+  // Boki trzymają oś pochylenia razem z blachami policzków
+  sketch boki_obrys on xy(7) { o = rect(26, 9.5, center: [-35, 45.25], corner: 2) + rect(26, 9.5, center: [-35, -45.25], corner: 2) }
+  boki = extrude(boki_obrys, 27)
+  zaokraglenie = fillet(edges(boki.sides, plyta.bottom, concave), 3)
+  // Wkładki mosiężne M6 pod śruby kołnierza
+  sruby = hole(plyta.top, at: ring(center: [0, 0], d: 50, count: 4, start: 45 deg), d: 8, depth: 11)
+  // Wkładki M5 pod śruby policzków, w obu bokach płyty
+  frame lewy = place(origin: [0, 50, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame prawy = place(origin: [0, -50, 0], z: [0, -1, 0], x: [1, 0, 0])
+  policzek_l = hole(lewy, at: [[-42, -39], [-5, -39], [26, -39]], d: 6.4, depth: 14)
+  policzek_p = hole(prawy, at: [[-42, 39], [-5, 39], [26, 39]], d: 6.4, depth: 14)
+  os_l = hole(lewy, at: [-35, -17], d: 10.3, depth: 10)
+  os_p = hole(prawy, at: [-35, 17], d: 10.3, depth: 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame os_pochylenia = place(origin: [-35, 0, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [-8, 0, 45], z: [0, 0, -1])
+}

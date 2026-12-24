@@ -1,0 +1,14 @@
+partdown 2
+part "Zaczep płyty" {
+  material "1.4310 spring steel" (density: 0.0079 g/mm3, modulus: 185000 MPa, yield: 900 MPa)
+  color "#b9bfc6"
+  made by laser
+  // why: płyty robocze leżą na stole grzewczym równo z krawędzią, więc dolna szczęka nie ma za co złapać; zaczep wystaje 22 mm przed płytę
+  param grubosc: length = 1 in 0.8..1.5 "Grubość blachy"
+  param wysieg: length = 22 in 20..30 "Wystawanie przed płytę"
+  // Leży na płycie (z = 0.5), zachodzi 11 mm na jej przód
+  sketch obrys on xy(0.5) { o = rect(wysieg + 11, 160, center: [(11 - wysieg) / 2, 0], corner: 3) }
+  blacha = extrude(obrys, grubosc)
+  do_plyty = hole(blacha.top, at: [[6, -50], [6, 50]], d: 3.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

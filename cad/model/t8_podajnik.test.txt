@@ -1,5 +1,5 @@
 {
- "title": "Korpus podajnika",
+ "title": "Korpus: przejazd z płytą H2D, 0 stopni",
  "format": "3.154",
  "target": 2,
  "body": "korpus",
@@ -9,48 +9,48 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=dvjj9jq2166136261;axis=z;parts=0cgmo,3,0 0yvlh,2,0 1b4jz,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,1 4wunx,1,0 4xhqn,1,0 5d0gz,1,1 6h3qv,4,0 6m6kj,2,2 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,1 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,1 lr0gy,3,0 m6rk6,1,0 mvmj5,6,1 mx32g,1,1 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,1 u58u5,1,0 ugom3,1,0 vec3i,3,1 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;3wxhs:contact=-88,24,-83.1,-40.9 -102,102,-20,44 -61,45,-61,-18.9;5d0gz:contact=-88,24,15,24 -102,102,4,16 -61,45,-34,-26;6m6kj:contact=-88,24,-16,-16,24,24 -102,102,-92.5,87.5,-87.5,92.5 -61,45,-20,-20,0,0;f8gps:contact=-88,24,-88,-35.3 -102,102,87.3,102 -61,45,24.5,45;kspqi:contact=-88,24,-31.5,24 -102,102,-31.5,31.5 -61,45,45,45;mvmj5:contact=-88,24,-69.1,-54.9 -102,102,25,35 -61,45,-47.1,-32.9;mx32g:contact=-88,24,17.3,24 -102,102,-3.5,23.5 -61,45,-31,-21;tm3f4:contact=-88,24,-67.5,24 -102,102,27,33 -61,45,-45.6,-34.4;vec3i:contact=-88,24,-37,24 -102,102,-20,20 -61,45,-54,-34;kspqi:material=PETG;wydruk.grams=84.57739;arkusz.grams=2885.449;making=1rvtp54;weighed=13o9hhe,1z0r8wh 13utch4,1se9rht;#=owbz81",
-  "touches": "0=0;1=0.91;1:kspqi=0.91;2=1;2:vec3i=1",
+  "loads": "source=d16hbwn22166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,2,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,1 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,1 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,2,2 73q1i,2,0 7q7gh,2,0 7zrrg,6,0 80dyi,2,0 8aggd,1,0 8snpc,1,1 9eco7,1,0 9stok,2,0 9vpd1,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,1 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 i51ko,1,0 i9uef,2,0 jexfi,2,0 k4get,1,0 kspqi,1,0 lr0gy,3,0 lvdza,2,0 m6rk6,1,0 mvmj5,6,1 mx32g,1,0 o01s2,1,0 or6v6,14,0 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,2,0 szlp6,1,0 tm3f4,1,1 tzxei,2,0 u58u5,1,0 ugom3,1,0 vec3i,3,1 vh35h,1,0 w8x6l,1,1 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,1 zjm2x,2,0 ztcuq,1,0;1efg4:contact=-88,12,-72,12 -102,102,50,55 -61,28,-61,28;3wxhs:contact=-88,12,-83.1,-40.9 -102,102,-20,44 -61,28,-61,-18.9;6m6kj:contact=-88,12,-16,-16,12,12 -102,102,-92.5,87.5,-87.5,92.5 -61,28,-36,-36,0,0;8snpc:contact=-88,12,-72,12 -102,102,-55,-50 -61,28,-60,28;f8gps:contact=-88,12,-88,-64.7 -102,102,88.7,102 -61,28,24.5,28;mvmj5:contact=-88,12,-69.1,-54.9 -102,102,25,35 -61,28,-47.1,-32.9;tm3f4:contact=-88,12,-67.5,12 -102,102,27,33 -61,28,-45.6,-34.4;vec3i:contact=-88,12,-37,12 -102,102,-20,20 -61,28,-54,-34;w8x6l:contact=-88,12,-48,12 -102,102,-50,50 -61,28,7,28;zb6l5:contact=-88,12,-40,-30 -102,102,-59,59 -61,28,12,22;w8x6l:material=PETG;zb6l5:material=1045 steel;wydruk.grams=84.57739;arkusz.grams=4440.445;making=irgcis;weighed=162o8sc,eqgv 13utch4,1se9rht;#=1fy0jw",
+  "touches": "0=1;0:w8x6l=1;0:zb6l5=1;1=0.98;1:6m6kj=0.98;2=1;2:vec3i=1",
   "strength": "formed=",
-  "answer": "source=dvjj9jq2166136261;axis=z;solid=2252301998;strength=4220396687;up=[0,0,1];asked=1804883767;seconds=31",
-  "edges": "sw39gn=x 190~190 -38~12 near max:12 max:12,y 0~0 -20.15~20.15 middle min:-20.15 max:20.15,z -10~-10 -54.15~-33.85 near max:-33.85 max:-33.85"
+  "answer": "source=d16hbwn22166136261;axis=z;solid=2400215317;strength=4220396687;up=[0,0,1];asked=3492005327;seconds=32",
+  "edges": "1qsumcq=x 242~242 -18~12 near max:12 max:12,y 0~0 -92.65~92.65 median min0:24 min1:-30,z -10~-10 -20.15~-20.15 near min:-20.15 min:-20.15|sciana flat [0,1,0] from [-88,24,-61] to [9,24,-14] 0t7z-lpm3-78-@inyd|blok flat [0,-1,0] from [-35,-30,-57] to [9,-30,-14] 0t7z-lpm3-79-@6z4r;1dyzbzd=x 70~70 -38~12 near max:12 max:12,y 40~40 -20.15~20.15 near max:20.15 max:20.15,z -44~-44 -54.15~-33.85 middle min:-54.15 max:-33.85"
  },
  "partBox": [
   [-88,-102,-61],
-  [24,102,45]
+  [12,102,28]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
  "seconds": 3600,
  "clamps": [
   {
-   "name": "Śruby M6",
+   "name": "Oś pochylenia",
    "faces": [
-    "sruby hole [0,0,-1] from [13.68,13.68,34] to [21.68,21.68,45] 0t7z-seke-314-gdgo-eai6-@mvxy",
-    "sruby hole [0,0,-1] from [-21.68,13.68,34] to [-13.68,21.68,45] 0t7z-bkrc-314-9swv-uusf-@l5t9",
-    "sruby hole [0,0,-1] from [13.68,-21.68,34] to [21.68,-13.68,45] 0t7z-em1k-314-9swv-uusf-@xojz",
-    "sruby hole [0,0,-1] from [-21.68,-21.68,34] to [-13.68,-13.68,45] 0t7z-lbb2-314-eai6-gdgo-@jdco"
+    "os_pochylenia hole [0,-1,0] from [-41.02,-40,10.97] to [-28.98,40,23.02] 0t7z-lpm3-314-@spbq"
    ]
-  },
-  {
-   "name": "Kołnierz J3",
-   "faces": [
-    "talerz flat [0,0,1] from [-38,-31.5,45] to [24,31.5,45] 0t7z-lpm3-84-@x7nu"
-   ],
-   "rests": true
   }
  ],
  "forces": [
   {
-   "name": "Taca z wydrukiem",
+   "name": "Płyta na zębach tacy",
+   "faces": [
+    "gniazdo_tacy flat [0,0,1] from [-18,-92.65,-20.15] to [12,-87.35,-20.15] 0t7z-m3x4-100-d9r9-@97z4",
+    "gniazdo_tacy flat [0,0,1] from [-18,87.35,-20.15] to [12,92.65,-20.15] 0t7z-o4ff-100-ij5g-@pett"
+   ],
+   "through": [242,0,-10],
+   "newtons": [0,0,-18.1],
+   "supports": false
+  },
+  {
+   "name": "Belka: rolka krzywki minus ciężar",
    "faces": [
     "gniazdo_belki flat [0,-1,0] from [-38,20.15,-54.15] to [12,20.15,-33.85] 0t7z-lpm3-100-@fyqz",
     "gniazdo_belki flat [0,1,0] from [-38,-20.15,-54.15] to [12,-20.15,-33.85] 0t7z-lpm3-100-@owz6",
     "gniazdo_belki flat [0,0,-1] from [-38,-20.15,-33.85] to [12,20.15,-33.85] 0t7z-lpm3-100-@bcqs",
     "gniazdo_belki flat [0,0,1] from [-38,-20.15,-54.15] to [12,20.15,-54.15] 0t7z-lpm3-97-@7iyw"
    ],
-   "through": [190,0,-10],
-   "newtons": [0,0,-35],
+   "through": [70,40,-44],
+   "newtons": [0,0,61],
    "supports": false
   }
  ]

@@ -15,3 +15,5 @@ def r(a):
     p=subprocess.run([CAD,P]+a,capture_output=True,text=True); f=a[-1]; return (os.path.getsize(f) if os.path.exists(f) else None,f,'' if os.path.exists(f) else (p.stdout+p.stderr)[-300:])
 with ThreadPoolExecutor(4) as e:
     for z in e.map(r,J): print(z[0],os.path.basename(z[1]),z[2])
+for f in os.listdir(O+'/3mf'):
+    if f.endswith('-pla.3mf'): os.remove(f'{O}/3mf/{f}')   # przykładowy wydruk, nie część robota

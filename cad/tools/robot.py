@@ -1,8 +1,10 @@
 """Kinematyka i kontrola kolizji 3D na siatkach wyeksportowanych z modelu (cad --built built.json)."""
 import json,re,base64,math,sys
 import numpy as np, fcl
-from zloz import ik,WX,WY,DRUK,REGAL,POLKI,ZR,T_ST
-OSIE=['os_x','os_z','j1','j2','j3','posuw']
+from zloz import *
+OSIE=['os_x','os_z','j1','j2','j3','pochylenie','posuw','szczeki']   # łańcuch robota
+DRZWI_O=['d_x1','d_h2d']                                # osobne zawiasy
+PL='plyta'                                              # płyta w szczękach, jedzie z posuwem
 def rot(axis,deg):
     a=np.array(axis,float); c,s=math.cos(math.radians(deg)),math.sin(math.radians(deg)); x,y,z=a
     R=np.array([[c+x*x*(1-c),x*y*(1-c)-z*s,x*z*(1-c)+y*s],[y*x*(1-c)+z*s,c+y*y*(1-c),y*z*(1-c)-x*s],[z*x*(1-c)-y*s,z*y*(1-c)+x*s,c+z*z*(1-c)]])
@@ -33,12 +35,14 @@ class Robot:
     def T(s,q):
         """Macierze ruchu grup względem pozycji z modelu"""
         out={'stale':np.eye(4)}; A=np.eye(4)
-        for j in OSIE:
-            J=s.J[j]; p=np.array(J['axis'][0],float); a=np.array(J['axis'][1],float); dq=q[j]-s.q0[j]; D=np.eye(4)
+        for j in OSIE+[PL]+DRZWI_O:
+            J=s.J[j]; p=np.array(J['axis'][0],float); a=np.array(J['axis'][1],float); dq=q.get(j,0.)-s.q0[j]; D=np.eye(4)
             if J['slides']: D[:3,3]=a*dq
             else:
                 R=rot(a,dq); D[:3,:3]=R; D[:3,3]=p-R@p
-            A=A@D; out[j]=A.copy()
+            if j in DRZWI_O: out[j]=D
+            elif j==PL: out[j]=out['posuw']@D
+            else: A=A@D; out[j]=A.copy()
         return out
     def fcl(s,n):
         if n not in s.obj:

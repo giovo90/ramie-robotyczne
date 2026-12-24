@@ -6,11 +6,13 @@ part "Siodło kolumny" {
   // why: bryła jest graniastosłupem, więc górne i dolne siodło to ten sam wydruk
   param wysokosc: length = 90 in 60..90 "Wysokość siodła"
   param scianka: length = 18 in 10..20 "Ścianka za kolumną"
-  // Kolumna 50 x 80 przylega do dwóch ścian: x = -155 i y = -45
+  // why: kolumna odsunięta o 40 mm, żeby minęła otwarte drzwi H2D
+  param odsuniecie: length = 40 in 0..60 "Odsunięcie kolumny od blatu"
+  // Kolumna 50 x 80 przylega do dwóch ścian: x = -155 i y = -45 - odsuniecie
   sketch obrys on xy {
-    lewy = rect(41, 181, center: [-175.5, -34.5], corner: 4)
-    tyl = rect(111, scianka, center: [-140.5, -45 + scianka / 2 + 0.01], corner: 2)
-    zebro = rect(16, 88, center: [-93, 12], corner: 3)
+    lewy = rect(41, 181 + odsuniecie, center: [-175.5, -34.5 - odsuniecie / 2], corner: 4)
+    tyl = rect(111, scianka, center: [-140.5, -45 - odsuniecie + scianka / 2 + 0.01], corner: 2)
+    zebro = rect(16, 88 + odsuniecie, center: [-93, 12 - odsuniecie / 2], corner: 3)
     tylny_pas = rect(111, 12, center: [-140.5, 50], corner: 3)
     o = lewy + tyl + zebro + tylny_pas
   }
@@ -20,10 +22,12 @@ part "Siodło kolumny" {
   pionowe = hole(bryla.top, at: [[-185, -12], [-166, -12], [-185, 48], [-166, 48], [-92, -8], [-92, 48]], d: 6.5)
   // Śruby M5 do rowków kolumny: dwie w boku (przez tylną blachę) i dwie w tyle na każdym z dwóch poziomów
   frame z_boku = place(origin: [-196, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
-  boczne = hole(z_boku, at: grid(center: [85, wysokosc / 2], count: [2, 2], step: [60, wysokosc - 36]), d: 5.5, depth: 45, counterbore_d: 11, counterbore_depth: 2)
-  frame z_tylu = place(origin: [0, -45 + scianka, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  boczne = hole(z_boku, at: grid(center: [85 + odsuniecie, wysokosc / 2], count: [2, 2], step: [60, wysokosc - 36]), d: 5.5, depth: 45, counterbore_d: 11, counterbore_depth: 2)
+  frame z_tylu = place(origin: [0, -45 - odsuniecie + scianka, 0], z: [0, 1, 0], x: [-1, 0, 0])
   tylne = hole(z_tylu, at: [[120, 18], [140, 18], [120, wysokosc - 18], [140, wysokosc - 18]], d: 5.5, depth: scianka)
+  // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc w tym miejscu ścianka jest pełna. Kanały zostają puste
+  zbrojenie = hole(bryla.top, at: [[-160.5, -147], [-160.5, -132], [-160.5, -118], [-160.5, -103], [-160.5, -87], [-160.5, -74], [-190.5, -147], [-190.5, -125], [-190.5, -103], [-190.5, -87], [-190.5, -74]], d: 3)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   // why: druk na stojąco, wtedy obrysy biegną dookoła siodła w płaszczyźnie sił od kolumny
-  frame print_bed = place(origin: [-140, -34, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-140, -54, 0], z: [0, 0, 1])
 }

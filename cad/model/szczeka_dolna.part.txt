@@ -1,0 +1,39 @@
+partdown 2
+part "Szczęka dolna" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: oś narzędzia, z = 0 to spód płyty roboczej, przednia krawędź płyty na x = 42; wózek MGN12 stoi na x = 0, y = 10
+  sketch plyta_obrys on xy(-16) { o = rect(55, 48, center: [13.5, 12], corner: 3) + rect(52, 130, center: [15, 0], corner: 4) + rect(16, 30, center: [31, 65], corner: 4) }
+  // why: leży na blaszanym nośniku, nośnik przejmuje zginanie
+  plyta = extrude(plyta_obrys, 5.5)
+  // Dwie dolne płaszczyzny chwytne, na nich guma 2 mm
+  sketch stopy_obrys on xy(-16) { o = repeat(rect(19, 24, center: [31, 0], corner: 2), at: [[0, -50], [0, 50]]) }
+  stopy = extrude(stopy_obrys, 14.5)
+  // Uszy osi górnej szczęki
+  sketch uszy_obrys on xz(-65) { o = rect(13, 23, center: [9, -4.5], corner: 3) }
+  ucho_l = extrude(uszy_obrys, 9.5)
+  sketch uszy2_obrys on xz(55.5) { o = rect(13, 23, center: [9, -4.5], corner: 3) }
+  ucho_p = extrude(uszy2_obrys, 9.5)
+  // Zacisk pasa GT2 przy boku belki
+  sketch zacisk_obrys on xy(-39) { o = rect(18, 11.5, center: [-4, 30.25], corner: 2) }
+  zacisk = extrude(zacisk_obrys, 24)
+  sketch rowek_pasa on xz(-26.5) { o = rect(30, 1.8, center: [0, -34.9]) }
+  pas = cut(rowek_pasa, depth: 9.5)
+  // Wieszak serwa pod płytą, wał serwa w osi y, x = 2
+  sketch wieszak_obrys on xy(-45) { o = rect(6, 12, center: [-11.5, -45], corner: 1) + rect(6, 12, center: [35.5, -45], corner: 1) }
+  wieszak = extrude(wieszak_obrys, 30)
+  frame z_boku = place(origin: [0, -51, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sruby_serwa = hole(z_boku, at: [[-12.5, -27], [-12.5, -37], [36.5, -27], [36.5, -37]], d: 2.8, depth: 10)
+  sruby_wozka = hole(plyta.top, at: grid(center: [0, 10], count: [2, 2], step: [20, 20]), d: 3.4)
+  sruby_nosnika = hole(plyta.top, at: [[-4, -57], [29, -57], [-4, 57], [29, 57]], d: 3.4)
+  frame osie = place(origin: [0, -65, 0], z: [0, -1, 0], x: [1, 0, 0])
+  os_szczeki = hole(osie, at: [8, -2], d: 5.1)
+  // Sprężyny zamykające stoją na nośniku
+  sprezyny = hole(plyta.top, at: [[-5, 30], [-5, -30]], d: 10.6)
+  pinda = hole(plyta.top, at: [31, 72], d: 8.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame posuw = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame gumka = place(origin: [21.5, 0, 0.5], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [41, 0, -12], z: [-1, 0, 0], x: [0, 1, 0])
+}

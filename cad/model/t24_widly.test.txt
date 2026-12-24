@@ -1,0 +1,59 @@
+{
+ "title": "Widły pochylenia, odrywanie płyty H2D",
+ "format": "3.154",
+ "target": 2,
+ "body": "widelki",
+ "inputs": [
+  "wydruk.grams",
+  "arkusz.grams"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d16hbwn22166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,2,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,1 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,2,0 73q1i,2,0 7q7gh,2,0 7zrrg,6,0 80dyi,2,0 8aggd,1,0 8snpc,1,1 9eco7,1,0 9stok,2,0 9vpd1,1,1 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 i51ko,1,1 i9uef,2,0 jexfi,2,0 k4get,1,0 kspqi,1,1 lr0gy,3,0 lu052,1,1 lvdza,2,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,14,0 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 tzxei,2,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 vh35h,1,0 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,1 zjm2x,2,0 ztcuq,1,0;1efg4:contact=-48,32,-48,32 -50,50,50,50 7,45,7,45;8snpc:contact=-48,32,-48,32 -50,50,-50,-50 7,45,7,45;9vpd1:contact=-48,32,29,32 -50,50,-50,50 7,45,7,8.5;i51ko:contact=-48,32,25.5,32 -50,50,-50,50 7,45,7,7;kspqi:contact=-48,32,-31.5,31.5 -50,50,-31.5,31.5 7,45,45,45;lu052:contact=-48,32,-48,12 -50,50,-50,50 7,45,7,28;zb6l5:contact=-48,32,-40,-30 -50,50,-50,50 7,45,12,22;kspqi:material=PETG;wydruk.grams=84.57739;arkusz.grams=4440.445;making=irgcis;weighed=162o8sc,eqgv 13utch4,1se9rht;#=15yyiog",
+  "touches": "0=0;1=0.52;1:kspqi=0.49;2=0",
+  "strength": "formed=",
+  "answer": "source=d16hbwn22166136261;axis=z;solid=188680598;strength=3149500706;up=[0,0,1];asked=1715382115;seconds=62",
+  "edges": "1b8r8h0=x 186~186 -45.2~29.2 near max:29.2 max:29.2,y 0~0 -50~50 middle max0:-13.68 min1:13.68,z 0~0 35.8~42.2 near min:35.8 min:35.8|sruby hole [0,0,-1] from [13.68,-21.68,34] to [21.68,-13.68,45] 0t7z-em1k-314-uusf-9swv-@xojz|sruby hole [0,0,-1] from [13.68,13.68,34] to [21.68,21.68,45] 0t7z-seke-314-gdgo-eai6-@mvxy"
+ },
+ "partBox": [
+  [-48,-50,7],
+  [32,50,45]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 600,
+ "clamps": [
+  {
+   "name": "Śruby M6 kołnierza",
+   "faces": [
+    "sruby hole [0,0,-1] from [13.68,13.68,34] to [21.68,21.68,45] 0t7z-seke-314-gdgo-eai6-@mvxy",
+    "sruby hole [0,0,-1] from [-21.68,13.68,34] to [-13.68,21.68,45] 0t7z-bkrc-314-9swv-uusf-@l5t9",
+    "sruby hole [0,0,-1] from [13.68,-21.68,34] to [21.68,-13.68,45] 0t7z-em1k-314-uusf-9swv-@xojz",
+    "sruby hole [0,0,-1] from [-21.68,-21.68,34] to [-13.68,-13.68,45] 0t7z-lbb2-314-eai6-gdgo-@jdco"
+   ]
+  },
+  {
+   "name": "Kołnierz J3",
+   "faces": [
+    "plyta flat [0,0,1] from [-48,-50,45] to [32,50,45] 0t7z-lpm3-97-@2b08"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Policzki",
+   "faces": [
+    "policzek_p hole [0,-1,0] from [-45.2,-50,35.8] to [-38.8,-36,42.2] 0t7z-kx01-313-h26c-v011-@5eq5",
+    "policzek_l hole [0,-1,0] from [-45.2,36,35.8] to [-38.8,50,42.2] 0t7z-kx01-313-h26c-v011-@gq4h",
+    "policzek_p hole [0,-1,0] from [-8.2,-50,35.8] to [-1.8,-36,42.2] 0t7z-rmna-314-v011-r41v-@1suu",
+    "policzek_l hole [0,-1,0] from [-8.2,36,35.8] to [-1.8,50,42.2] 0t7z-rmna-314-v011-r41v-@bizu",
+    "policzek_p hole [0,-1,0] from [22.8,-50,35.8] to [29.2,-36,42.2] 0t7z-e7qj-313-h26c-r41v-@5yjz",
+    "policzek_l hole [0,-1,0] from [22.8,36,35.8] to [29.2,50,42.2] 0t7z-e7qj-313-h26c-r41v-@nmur"
+   ],
+   "through": [186,0,0],
+   "newtons": [0,0,-47.1],
+   "supports": false
+  }
+ ]
+}

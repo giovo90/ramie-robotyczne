@@ -1,0 +1,36 @@
+partdown 2
+part "Drukarka komorowa" {
+  material "6061-T6"
+  color "#4b5057"
+  bought
+  designation "Drukarka komorowa {szerokosc} × {glebokosc} × {wysokosc} (istnieje)"
+  mass 14000 g
+  // Początek: środek przedniej ściany, spód; y w głąb
+  // rough: obrys zewnętrzny z danych producenta (X1 389 × 389 × 457, H2D 492 × 514 × 626); otwór, próg i położenie stołu przyjęte, zmierzyć
+  param szerokosc: length = 389 in 300..600 "Szerokość"
+  param glebokosc: length = 389 in 300..600 "Głębokość"
+  param wysokosc: length = 457 in 400..700 "Wysokość"
+  param otwor: length = 300 in 260..460 "Szerokość otworu drzwi"
+  param prog: length = 55 in 20..150 "Wysokość progu"
+  param nadproze: length = 400 in 300..640 "Górna krawędź otworu"
+  param stol_z: length = 130 in 60..300 "Wysokość płyty nad spodem drukarki"
+  param stol_y: length = 65 in 20..120 "Przód płyty od lica drukarki"
+  param plyta_s: length = 257 in 200..360 "Szerokość stołu"
+  param plyta_g: length = 257 in 200..340 "Głębokość stołu"
+  param dysza_z: length = 345 in 300..560 "Płaszczyzna dyszy"
+  sketch obrys on xy { o = rect(szerokosc, glebokosc, center: [0, glebokosc / 2], corner: 12) }
+  bryla = extrude(obrys, wysokosc)
+  sketch komora_obrys on xz(3) { o = rect(otwor, nadproze - prog, center: [0, (nadproze + prog) / 2], corner: 8) }
+  komora = cut(komora_obrys, depth: glebokosc - 17)
+  // Stół grzewczy, powierzchnia na stol_z
+  sketch stol_obrys on xy(stol_z - 12) { o = rect(plyta_s - 4, plyta_g - 2, center: [0, stol_y + plyta_g / 2 + 0.5]) }
+  stol = extrude(stol_obrys, 11.7)
+  sketch wspornik_obrys on xy(prog - 1) { o = rect(60, 40, center: [0, stol_y + plyta_g / 2]) }
+  wspornik = extrude(wspornik_obrys, stol_z - 12 - prog + 2)
+  // Głowica z tyłu komory
+  sketch glowica_obrys on xy(dysza_z) { o = rect(70, 60, center: [40, glebokosc - 90], corner: 6) }
+  glowica = extrude(glowica_obrys, nadproze - dysza_z + 4)
+  color stol.top "#22262b"
+  color glowica "#8d949c"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

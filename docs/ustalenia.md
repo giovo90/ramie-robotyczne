@@ -29,6 +29,14 @@ Każdą nową decyzję i daną dopisujemy tutaj.
 | 2026-12-24 | Tylko jeden przekrój profilu aluminiowego | użytkownik |
 | 2026-12-24 | Po każdej zmianie aktualne wszystkie dane, w tym masy i wytrzymałość | użytkownik |
 | 2026-12-24 | Profil 20×40 rowek 6 | analiza |
+| 2026-12-24 | Chwytak zaciska płytę od góry i od dołu: dwie powierzchnie chwytne na dole, dwie na górze, z gumą | użytkownik |
+| 2026-12-24 | Drukarki od lewej: MK4, MK4, Bambu X1, Bambu H2D | użytkownik |
+| 2026-12-24 | Pasek osi wzdłużnej pod blatem albo od przodu; wybrano pod blatem | użytkownik, analiza |
+| 2026-12-24 | Drzwi X1 i H2D otwiera samo ramię, sekwencja na etapie oprogramowania | użytkownik |
+| 2026-12-24 | Chwyt pod kątem 15° w dół, oderwanie płyty ruchem ramienia, wyciąganie pochylonej, wyprostowanie do poziomu bez dodatkowego silnika | użytkownik |
+| 2026-12-24 | Taca zostaje, bo sama płyta trzymana za przód ugięłaby się o 35 do 70 mm | analiza |
+| 2026-12-24 | Szczęki łapią przyklejony zaczep, bo pod płytą na stole nie ma miejsca na dolną szczękę | analiza |
+| 2026-12-24 | Wymiary X1 i H2D: gabaryty i płyty z danych producenta, wnętrze i drzwi przyjęte | założenie, do zmierzenia |
 
 ## Przebieg
 
@@ -70,7 +78,19 @@ Każdą nową decyzję i daną dopisujemy tutaj.
 5. **Wzorniki.** Otwory w profilach powiększone z 5,3 do 6 mm: wiertło prowadzi się w rowku, a luz wybacza trasowanie z papieru. Oba końce wszystkich czterech profili mają ten sam wzornik.
 6. **Kontrola plików.** Położenia otworów odczytane z gotowego PDF i pola konturów z DXF zgadzają się z modelem (`sprawdz_wzorniki.py`).
 
+### Wersja 5: chwytak z gumą, pochylenie 15°, X1 i H2D
+
+1. **Szczęki.** Dwie pary stóp z gumą. Zaciskają je sprężyny, więc płyta nie wypadnie po zaniku zasilania; serwo tylko otwiera. Górna szczęka drukowana pękała przy otwieraniu (0,32), jest teraz z blachy 5 mm (3,0).
+2. **Pochylenie.** Cały chwytak obraca się w widłach pod J3, a kąt wymusza krzywka na drodze posuwu. Położenie końcowe 15° trzymają oparcia, nie krzywka.
+3. **Odrywanie.** Baza i oś Z prowadzą zaczep po łuku wokół tylnej krawędzi płyty, więc płyta nie szura po stole.
+4. **Drzwi.** Hak na zębie tacy i ucho klejone do szyby. Ramię nie sięga całego łuku jednym chwytem, więc otwiera w dwóch. Tory znalezione algorytmem RRT i sprawdzone na kolizje (`tory_drzwi.py`).
+5. **H2D na podstawie 88 mm.** Niżej otwarte drzwi zaczepiały o górne siodło kolumny.
+6. **Regał.** Rowki ze spadkiem 15°, bo szczęki wysunięte są zawsze pochylone. Osobny regał na płyty H2D.
+7. **Pasek X** stoi na boku w ceowniku pod blatem, silnik wisi pod dolną płytą wózków na blasze 5 mm. Drukowany wspornik silnika odpadł.
+8. **Wzmocnienia.** Cięższy chwytak i większa płyta obniżyły zapasy: siodło 1,87, kołnierz J3 1,66, szczęka dolna 1,51. Po dodaniu kanałów Ø3, grubszym kołnierzu i nośniku z blachy wszystkie mają co najmniej 2,1.
+9. **Wysokość wydruku.** Do 190 mm na MK4 i X1, bo pochylona płyta podnosi wydruk pod głowicę.
+
 ## Otwarte
 
-- Pomiary 1–11 z [planu](plan.md).
+- Pomiary 1–16 z [planu](plan.md).
 - Oprogramowanie.

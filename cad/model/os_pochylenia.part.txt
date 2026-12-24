@@ -1,0 +1,10 @@
+partdown 2
+part "Oś pochylenia Ø10" {
+  material "1045 steel"
+  color "#c4c9cf"
+  made by cut
+  // Pręt Ø10 h8, pierścienie osadcze zewnętrzne na obu końcach
+  sketch obrys on xy(-59) { o = circle(d: 10) }
+  os_ = extrude(obrys, 118)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -4,9 +4,10 @@ part "Ząb tacy" {
   color "#aab2ba"
   made by laser then thread
   // Początek: koniec w korpusie, x w stronę drukarki, z = 0 w osi zęba
-  param dlugosc: length = 336 in 200..400 "Długość"
+  param dlugosc: length = 348 in 200..400 "Długość"
   param grubosc: length = 5 in 4..8 "Grubość blachy"
-  sketch obrys on xz(-grubosc / 2) { o = polygon([[0, -10], [dlugosc - 12, -10], [dlugosc, 2], [dlugosc, 10], [0, 10]]) }
+  // why: hak na końcu wchodzi od góry w ucho na drzwiach X1 i H2D; ten sam ruch otwiera i zamyka drzwi
+  sketch obrys on xz(-grubosc / 2) { o = polygon([[0, -10], [dlugosc - 8, -10], [dlugosc - 8, -26], [dlugosc, -26], [dlugosc, 10], [0, 10]]) }
   zab = extrude(obrys, grubosc)
   // Gwinty M4 w blasze, śruby wchodzą od boku korpusu
   sruby = hole(zab.front, at: [[7, 0], [21, 0]], thread: "M4")

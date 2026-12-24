@@ -1,0 +1,15 @@
+partdown 2
+part "Drzwi komory" {
+  material "Glass" (density: 0.0025 g/mm3, modulus: 70000 MPa, yield: 40 MPa)
+  color "#9fc3d1" 
+  bought
+  designation "Drzwi szklane drukarki {szerokosc} × {wysokosc} (istnieją)"
+  // Początek: oś zawiasu (lewa strona), spód drzwi; x w stronę klamki, lico y = -5
+  // rough: wymiary przyjęte, zmierzyć promień, wysokość spodu i kąt otwarcia (X1 około 95 stopni)
+  param szerokosc: length = 360 in 300..460 "Od zawiasu do wolnej krawędzi"
+  param wysokosc: length = 340 in 250..560 "Wysokość"
+  sketch obrys on xz(1) { o = rect(szerokosc - 3, wysokosc, center: [szerokosc / 2 + 1.5, wysokosc / 2], corner: 8) }
+  szyba = extrude(obrys, 4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame os_ = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

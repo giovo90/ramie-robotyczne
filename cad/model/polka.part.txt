@@ -5,12 +5,14 @@ part "Półka odkładcza" {
   made by cnc_router
   // why: powierzchnia na tej samej wysokości co stół MK4, robot odkłada jednym ruchem
   param wysokosc: length = 88 in 60..200 "Wysokość półki nad blatem"
-  sketch bok_l on xy { o = rect(230, 12, center: [122, -110]) + rect(230, 12, center: [122, 110]) }
+  param szerokosc: length = 262 in 200..380 "Szerokość"
+  param glebokosc: length = 264 in 200..350 "Głębokość"
+  sketch bok_l on xy { o = rect(glebokosc - 18, 12, center: [glebokosc / 2 - 2, 21 - szerokosc / 2]) + rect(glebokosc - 18, 12, center: [glebokosc / 2 - 2, szerokosc / 2 - 21]) }
   boki = extrude(bok_l, wysokosc - 6)
-  sketch blat_obrys on xy(wysokosc - 12) { o = rect(248, 262, center: [127, 0], corner: 5) }
+  sketch blat_obrys on xy(wysokosc - 12) { o = rect(glebokosc, szerokosc, center: [glebokosc / 2 + 3, 0], corner: 5) }
   blat = extrude(blat_obrys, 12)
   // Ogranicznik tylny
-  sketch tyl on xy(wysokosc - 12) { o = rect(8, 262, center: [247, 0]) }
+  sketch tyl on xy(wysokosc - 12) { o = rect(8, szerokosc, center: [glebokosc - 1, 0]) }
   ogranicznik = extrude(tyl, 22)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,0 +1,20 @@
+partdown 2
+part "Szczęka górna" {
+  material "6061-T6"
+  color "#e07b39"
+  made by laser
+  // why: serwo ciągnie jeden róg dźwigni, wydruk się przy tym skręcał i pękał; blacha 5 mm wytrzymuje
+  param grubosc: length = 5 in 4..6 "Grubość blachy"
+  // Dźwignia na osi Ø5 (x = 8, z = -2): sprężyny pod ogonem zamykają, serwo ciągnie ogon w dół i otwiera
+  // why: wycięcie w środku ogona omija talerz J3, gdy posuw jest cofnięty
+  sketch plan on xy(3.5) { o = rect(51, 108, center: [15.5, 0], corner: 3) - rect(26, 44, center: [-2, 0], corner: 3) + rect(12, 28, center: [-5, -62], corner: 2) + rect(20, 124, center: [31, 0], corner: 3) }
+  dzwignia = extrude(plan, grubosc)
+  // Cięgno serwa M3
+  ciegno = hole(dzwignia.top, at: [-7, -70.5], d: 3.6)
+  // Śruby M3 z nakrętkami, ich łby pod blachą trzymają sprężyny na miejscu
+  sprezyny = hole(dzwignia.top, at: [[-5, -30], [-5, 30]], d: 3.2)
+  // Oprawki osi, śruby M3 z góry
+  oprawki = hole(dzwignia.top, at: [[1.2, -48], [14.8, -48], [1.2, 48], [14.8, 48]], d: 3.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame os_ = place(origin: [8, 0, -2], z: [0, -1, 0], x: [1, 0, 0])
+}

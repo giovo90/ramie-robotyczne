@@ -1,0 +1,3 @@
+mk4_1 bez kolizji do 190 mm; dalej: [(200, ['Odrywanie przodu płyty', 'Ściąganie pochylonej płyty'])]
+x1 bez kolizji do 190 mm; dalej: [(200, ['Odrywanie przodu płyty'])]
+h2d bez kolizji do 320 mm; dalej: [(330, ['Odrywanie przodu płyty', 'Ściąganie pochylonej płyty'])]

@@ -6,7 +6,7 @@ part "Prusa MK4" {
   designation "Prusa MK4 (istnieje)"
   mass 7000 g
   // rough: uproszczona bryła, wymiary przyjęte z projektu zmieniacza, nie zmierzone
-  param glowica_z: length = 120 in 0..190 "Podniesienie głowicy"
+  param glowica_z: length = 120 in 0..220 "Podniesienie głowicy"
   sketch plate_plan on xz(-41) { o = rect(390, 380, center: [0, 190], corner: 12) - rect(290, 230, center: [0, 215], corner: 8) - rect(270, 100, center: [0, 50]) }
   plate = extrude(plate_plan, 6)
   sketch rails_plan on xy(8) { o = rect(30, 410, center: [-150, 30]) + rect(30, 410, center: [150, 30]) }

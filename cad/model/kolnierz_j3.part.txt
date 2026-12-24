@@ -5,16 +5,19 @@ part "Kołnierz narzędzia ISO 9409-1-50" {
   made by print(walls: 6, infill: 20)
   // why: układ ISO 9409-1-50-4-M6 pozwala zakładać inne narzędzia
   sketch talerz_obrys on xy { o = circle(d: 63) }
-  talerz = extrude(talerz_obrys, 10)
+  // why: 16 mm, bo płyta H2D z wydrukiem zgina talerz przy zacisku
+  talerz = extrude(talerz_obrys, 16)
   sketch zacisk_obrys on talerz.top { o = circle(d: 40) + rect(14, 24, center: [-23, 0], corner: 2) }
-  zacisk = extrude(zacisk_obrys, 22)
+  zacisk = extrude(zacisk_obrys, 16)
   otwor = hole(zacisk.top, at: [0, 0], d: 20.1)
   sketch szczelina_obrys on zacisk.top { o = rect(26, 2.5, center: [-20, 0]) }
-  szczelina = cut(szczelina_obrys, depth: 22)
+  szczelina = cut(szczelina_obrys, depth: 16)
   frame bok = place(origin: [0, -12, 0], z: [0, -1, 0], x: [1, 0, 0])
   sruba_zacisku = hole(bok, at: [[-24, 21]], d: 4.3)
   // Śruby M6 narzędzia na okręgu 50 mm
   sruby = hole(talerz.bottom, at: ring(center: [0, 0], d: 50, count: 4, start: 45 deg), d: 6.6)
+  // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc ścianka zacisku jest pełna. Kanały zostają puste
+  zbrojenie = hole(zacisk.top, at: ring(center: [0, 0], d: 31.5, count: 12, start: 15 deg), d: 3)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

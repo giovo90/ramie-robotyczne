@@ -1,11 +1,11 @@
 Profil 20x40: A=286 mm2, I=4.46 i 1.30 cm4
 Kolumna: A=1313 mm2, Ix=77.6 cm4, Iy=39.0 cm4
-Podatności: {'j3': '2.69e-06', 'j2': '3.35e-07', 'j1': '3.42e-07', 'rb': '5.20e-08', 'rt': '2.68e-07', 'sy': '9.65e-08', 'sx': '8.26e-08'}
-stacja: 7.53 mm, bez ładunku 3.70, przyrost od ładunku 1.39 kg 3.83
-    narzędzie i J3 1.74, J2 2.61, profile L1 1.02, profile L2 0.17, J1 i wózek Z 1.18, kolumna 0.00, siodło i płyta X 0.29, blat 0.51
-przed krawędzią, +400: 20.39 mm, bez ładunku 13.01, przyrost od ładunku 1.39 kg 7.38
-    narzędzie i J3 1.74, J2 2.67, profile L1 1.32, profile L2 0.16, J1 i wózek Z 8.83, kolumna 0.44, siodło i płyta X 4.42, blat 0.80
-przed krawędzią, -400: 20.72 mm, bez ładunku 13.25, przyrost od ładunku 1.39 kg 7.48
-    narzędzie i J3 1.74, J2 2.67, profile L1 1.32, profile L2 0.16, J1 i wózek Z 8.83, kolumna 0.78, siodło i płyta X 4.42, blat 0.80
-pełny wysięg w głąb, +226: 15.97 mm, bez ładunku 9.22, przyrost od ładunku 1.39 kg 6.75
-    narzędzie i J3 1.74, J2 2.71, profile L1 0.82, profile L2 0.15, J1 i wózek Z 9.79, kolumna 0.06, siodło i płyta X 0.09, blat 0.61
+Podatności: {'j3': '5.48e-06', 'j2': '3.35e-07', 'j1': '3.42e-07', 'rb': '5.20e-08', 'rt': '2.68e-07', 'sy': '8.09e-08', 'sx': '8.42e-08'}
+stacja H2D: 16.98 mm, bez ładunku 7.82, przyrost od ładunku 1.48 kg 9.16
+    narzędzie i J3 6.06, J2 3.36, profile L1 2.45, profile L2 0.27, J1 i wózek Z 4.04, kolumna 0.06, siodło i płyta X 0.21, blat 0.52
+przed krawędzią, +400: 28.32 mm, bez ładunku 16.45, przyrost od ładunku 1.48 kg 11.86
+    narzędzie i J3 6.06, J2 3.55, profile L1 1.70, profile L2 0.24, J1 i wózek Z 10.89, kolumna 0.53, siodło i płyta X 4.49, blat 0.85
+przed krawędzią, -400: 28.72 mm, bez ładunku 16.74, przyrost od ładunku 1.48 kg 11.98
+    narzędzie i J3 6.06, J2 3.55, profile L1 1.70, profile L2 0.24, J1 i wózek Z 10.89, kolumna 0.93, siodło i płyta X 4.49, blat 0.85
+pełny wysięg w głąb, +226: 24.14 mm, bez ładunku 12.87, przyrost od ładunku 1.48 kg 11.27
+    narzędzie i J3 6.06, J2 3.61, profile L1 1.05, profile L2 0.22, J1 i wózek Z 12.05, kolumna 0.08, siodło i płyta X 0.34, blat 0.73

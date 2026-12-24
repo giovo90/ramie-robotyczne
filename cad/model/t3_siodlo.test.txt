@@ -10,14 +10,14 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d124erc52166136261;axis=z;parts=0cgmo,3,0 0yvlh,2,2 1b4jz,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6m6kj,2,0 6sczk,2,0 73q1i,1,0 7zrrg,6,2 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gy98h,4,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,1 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 sfwor,2,1 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 vec3i,3,2 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;0yvlh:contact=-196,-85,-155,-110,-150,-105 -125,56,-122,-122,-48,-48 0,90,0,0,90,90;7zrrg:contact=-196,-85,-100.7,-100.7,-85,-85 -125,56,-102,-102,-68,-68 0,90,0,67.3,28.7,90;fdjhg:contact=-196,-85,-115.1,-85 -125,56,-125,-104 0,90,16,70;m6rk6:contact=-196,-85,-105,-90 -125,56,-92.5,-77.5 0,90,0,90;sfwor:contact=-196,-85,-196,-85 -125,56,-30,56 0,90,0,0;vec3i:contact=-196,-85,-150,-150,-110,-110 -125,56,-125,-65,-105,-45 0,90,0,0,90,90;sfwor:material=6061-T6;siodlo.wysokosc=90;siodlo.scianka=18;main.l1 + main.l2=640;#=1j75vi6",
-  "touches": "0=0;1=0.55;1:sfwor=0.54;2=0",
+  "loads": "source=d43ttoq2166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,2,2 1b4jz,1,0 1cz4e,1,0 1efg4,1,0 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,2,0 73q1i,1,0 7q7gh,2,0 7zrrg,6,1 80dyi,2,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9stok,2,0 9vpd1,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gy98h,4,0 i51ko,1,0 i9uef,2,0 jexfi,2,0 k4get,1,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 m6rk6,1,1 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,14,0 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,2,1 szlp6,1,0 tm3f4,1,0 tzxei,2,0 u58u5,1,0 ugom3,1,0 vec3i,3,2 vh35h,1,0 w8x6l,1,0 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,0 zjm2x,2,0 ztcuq,1,0;0yvlh:contact=-196,-85,-155,-110,-150,-105 -165,56,-162,-162,-88,-88 0,90,0,0,90,90;7zrrg:contact=-196,-85,-100.7,-85 -165,56,-142,-108 0,90,6.3,67.7;fdjhg:contact=-196,-85,-115.1,-85 -165,56,-165,-144 0,90,55,90;m6rk6:contact=-196,-85,-105,-90 -165,56,-132.5,-117.5 0,90,0,90;sfwor:contact=-196,-85,-196,-85 -165,56,-30,56 0,90,0,0;vec3i:contact=-196,-85,-150,-150,-110,-110 -165,56,-165,-105,-145,-85 0,90,0,0,90,90;sfwor:material=6061-T6;siodlo.wysokosc=90;siodlo.scianka=18;main.l1 + main.l2=640;#=1jw409p",
+  "touches": "0=0;1=0.45;1:sfwor=0.43;2=0",
   "strength": "formed=",
-  "answer": "source=d124erc52166136261;axis=z;solid=576766053;strength=1870283900;up=[0,0,1];asked=3853243125;seconds=58",
-  "edges": "1xi55r7=x 48~48 -194~-117.25 near max:-117.25 max:-117.25,y -101~-101 -117.75~-26.99 near min:-117.75 min0:-44.99,z 40~40 15.25~74.75 middle min:15.25 max:74.75|bryla flat [0,-1,0] from [-152,-44.99,0] to [-87,-44.99,90] 0t7z-xghk-98-of3o-9scw-@1y91"
+  "answer": "source=d43ttoq2166136261;axis=z;solid=847708166;strength=1870283900;up=[0,0,1];asked=427321653;seconds=250",
+  "edges": "1s49sqk=x 69~69 -194~-117.25 near max:-117.25 max:-117.25,y -134~-134 -157.75~-66.99 near min:-157.75 min0:-133.5,z 40~40 15.25~74.75 middle min:15.25 max:74.75|zbrojenie hole [0,0,-1] from [-162,-133.5,0] to [-159,-130.5,90] 0t7z-y4zz-313-dzem-7siq-@lu4m"
  },
  "partBox": [
-  [-196,-125,0],
+  [-196,-165,0],
   [-85,56,90]
  ],
  "partUp": [0,0,1],
@@ -38,7 +38,7 @@
   {
    "name": "Płyta X",
    "faces": [
-    "bryla flat [0,0,-1] from [-196,-125,0] to [-85,56,0] 0t7z-lpm3-52-@1tt1"
+    "bryla flat [0,0,-1] from [-196,-165,0] to [-85,56,0] 0t7z-lpm3-52-@1tt1"
    ],
    "rests": true
   }
@@ -47,17 +47,17 @@
   {
    "name": "Robot",
    "faces": [
-    "boczne hole [-1,0,0] from [-194,-117.75,15.25] to [-155,-112.25,20.75] 0t7z-6bge-314-lbdq-inia-@xkjh",
-    "boczne hole [-1,0,0] from [-194,-117.75,69.25] to [-155,-112.25,74.75] 0t7z-s3sa-314-inia-lbdq-@zorj",
-    "boczne hole [-1,0,0] from [-194,-57.75,15.25] to [-155,-52.25,20.75] 0t7z-lawa-314-3y8j-kvvx-@mkau",
-    "boczne hole [-1,0,0] from [-194,-57.75,69.25] to [-155,-52.25,74.75] 0t7z-vgla-314-kvvx-3y8j-@twh4",
-    "tylne hole [0,-1,0] from [-142.75,-44.99,15.25] to [-137.25,-26.99,20.75] 0t7z-jq2y-314-1fub-vzh5-@kox8",
-    "tylne hole [0,-1,0] from [-142.75,-44.99,69.25] to [-137.25,-26.99,74.75] 0t7z-f0ke-314-37m5-m0pr-@ezje",
-    "tylne hole [0,-1,0] from [-122.75,-44.99,15.25] to [-117.25,-26.99,20.75] 0t7z-6bge-314-m0pr-37m5-@r3eb",
-    "tylne hole [0,-1,0] from [-122.75,-44.99,69.25] to [-117.25,-26.99,74.75] 0t7z-s3sa-314-vzh5-1fub-@k6o1"
+    "boczne hole [-1,0,0] from [-194,-157.75,15.25] to [-155,-152.25,20.75] 0t7z-6bge-313-fwl9-lvs3-@xkjh",
+    "boczne hole [-1,0,0] from [-194,-157.75,69.25] to [-155,-152.25,74.75] 0t7z-s3sa-313-lvs3-fwl9-@zorj",
+    "boczne hole [-1,0,0] from [-194,-97.75,15.25] to [-155,-92.25,20.75] 0t7z-lawa-313-vxaz-0611-@mkau",
+    "boczne hole [-1,0,0] from [-194,-97.75,69.25] to [-155,-92.25,74.75] 0t7z-vgla-313-0611-vxaz-@twh4",
+    "tylne hole [0,-1,0] from [-142.75,-84.99,15.25] to [-137.25,-66.99,20.75] 0t7z-jq2y-314-1fub-vzh5-@kox8",
+    "tylne hole [0,-1,0] from [-142.75,-84.99,69.25] to [-137.25,-66.99,74.75] 0t7z-f0ke-314-37m5-m0pr-@ezje",
+    "tylne hole [0,-1,0] from [-122.75,-84.99,15.25] to [-117.25,-66.99,20.75] 0t7z-6bge-314-m0pr-37m5-@r3eb",
+    "tylne hole [0,-1,0] from [-122.75,-84.99,69.25] to [-117.25,-66.99,74.75] 0t7z-s3sa-314-vzh5-1fub-@k6o1"
    ],
-   "through": [48,-101,40],
-   "newtons": [0,0,-290.6],
+   "through": [69,-134,40],
+   "newtons": [0,0,-302.9],
    "supports": false
   }
  ]
