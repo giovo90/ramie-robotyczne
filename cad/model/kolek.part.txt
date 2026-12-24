@@ -1,0 +1,10 @@
+partdown 2
+part "Kołek 8 stożkowy" {
+  material "1045 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 450 MPa)
+  color "#5b6168"
+  made by turn
+  // Osadzony w płycie 6 mm z łbem od spodu, 10 mm nad płytą
+  sketch profil on xz { o = polygon([[0, -8], [6, -8], [6, -6], [4, -6], [4, 6.5], [2.5, 10], [0, 10]]) }
+  kolek = revolve(profil, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

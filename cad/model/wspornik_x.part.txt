@@ -1,0 +1,26 @@
+partdown 2
+part "Wspornik silnika X" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 100)
+  // Stopa leży na płycie wózków (z = 0 to wierzch płyty), śruby M5
+  sketch stopa_obrys on xy { o = rect(74, 94, center: [-235, 17], corner: 5) }
+  stopa = extrude(stopa_obrys, 16)
+  // Ściana silnika: płaszczyzna y = 36..48, oś wału x = -306, z = 12
+  sketch sciana_obrys on xz(-48) { o = rect(70, 78, center: [-309, 8], corner: 5) + rect(80, 47, center: [-238, 23.5], corner: 3) + rect(30, 30, center: [-280, 32]) }
+  sciana = extrude(sciana_obrys, 12)
+  // Podcięcie nad szyną: poniżej z = -19 ściana zaczyna się na y = 41
+  sketch podciecie_obrys on xy(-19) { o = rect(80, 9, center: [-309, 36.5]) }
+  podciecie = cut(podciecie_obrys, depth: 20)
+  // Żebro usztywniające
+  sketch zebro_obrys on xy { o = rect(12, 80, center: [-238, 8]) }
+  zebro = extrude(zebro_obrys, 47)
+  // Gniazda na łby śrub wózka od spodu i otwory M5
+  wozek = hole(stopa.bottom, at: [[-248, -17], [-222, -17], [-222, -43], [-248, -43]], d: 9, depth: 8)
+  mocowanie = hole(stopa.top, at: [[-262, -22], [-206, -22], [-206, 56], [-262, 56]], d: 5.5)
+  centrowanie = hole(sciana.back, at: [306, 12], d: 38.3)
+  silnik = hole(sciana.back, at: grid(center: [306, 12], count: [2, 2], step: [47.14, 47.14]), d: 5.2)
+  rolki = hole(sciana.back, at: [[334, -23], [278, -23]], d: 5.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-255, 48, 20], z: [0, -1, 0], x: [1, 0, 0])
+}

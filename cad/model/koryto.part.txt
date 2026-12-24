@@ -1,0 +1,12 @@
+partdown 2
+part "Koryto prowadnika kablowego" {
+  material "PVC" (density: 0.0014 g/mm3, modulus: 2800 MPa, yield: 45 MPa)
+  color "#d5d8db"
+  bought
+  designation "Koryto kablowe PVC ok. 50 × 40, L = {dlugosc} mm"
+  // rough: prowadnik kablowy leżący w korycie nie jest modelowany
+  param dlugosc: length = 2600 in 1000..5000 "Długość koryta"
+  sketch profil on yz(-dlugosc / 2) { o = rect(50, 40, center: [0, -20]) - rect(46, 36, center: [0, -20]) - rect(6, 20, center: [-24, -12]) }
+  kanal = extrude(profil, dlugosc)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

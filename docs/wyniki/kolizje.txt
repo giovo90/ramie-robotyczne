@@ -1,0 +1,17 @@
+Pary stykające się z zasady (łożyska, taca): loz_j1d/wal_j1, loz_j1g/wal_j1, loz_j2d/wal_j2, loz_j2g/wal_j2, loz_j3d/wal_j3, loz_j3g/wal_j3, taca_l/arkusz_r, taca_p/arkusz_r
+Drukarka 1 -> półka 1: 196 położeń, kolizje: 0
+Regał -> drukarka 1: 196 położeń, kolizje: 0
+Drukarka 2 -> półka 1: 196 położeń, kolizje: 0
+Regał -> drukarka 2: 196 położeń, kolizje: 0
+Drukarka 3 -> półka 1: 196 położeń, kolizje: 0
+Regał -> drukarka 3: 196 położeń, kolizje: 0
+Drukarka 4 -> półka 1: 196 położeń, kolizje: 0
+Regał -> drukarka 4: 196 położeń, kolizje: 0
+Drukarka 4 -> półka 2: 196 położeń, kolizje: 0
+Drukarka 4 -> półka 3: 196 położeń, kolizje: 0
+Przejazd +-400 mm, baza x=100: 160 położeń, kolizje: 0
+Przejazd +-400 mm, baza x=-1475: 160 położeń, kolizje: 0
+Przejazd +-400 mm, baza x=1700: 160 położeń, kolizje: 0
+Zasięg 600 mm w głąb, T=+400: 1 położeń, kolizje: 0
+Zasięg 200 mm do tyłu: 1 położeń, kolizje: 0
+WYNIK: bez kolizji

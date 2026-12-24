@@ -1,0 +1,13 @@
+partdown 2
+part "Pierścień zaciskowy" {
+  material "1045 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 450 MPa)
+  color "#5b6168"
+  bought
+  designation "Pierścień zaciskowy {d} × {dz} × {b} mm"
+  param d: length = 30 in 8..40 "Średnica wału"
+  param dz: length = 44 in 16..60 "Średnica zewnętrzna"
+  param b: length = 8 in 6..40 "Szerokość"
+  sketch profil on xy { o = circle(d: dz) - circle(d: d) - rect(dz, 2, center: [dz / 2, 0]) }
+  pierscien = extrude(profil, b)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,69 @@
+{
+ "title": "Wspornik silnika X",
+ "format": "3.154",
+ "target": 2,
+ "body": "wspornik_x",
+ "inputs": [],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,0 2u7fn,10,2 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,0 7zrrg,6,1 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,1 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,1 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,1 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,1 zjm2x,2,0;2u7fn:contact=-344,-198,-344,-289,-323,-267 -32,64,50,50,64,64 -31,47,-31,-31,-12,-12;7zrrg:contact=-344,-198,-265.7,-204.3 -32,64,13,47 -31,47,-31,-10;fgvcb:contact=-344,-198,-334.5,-277.5 -32,64,-32,60 -31,47,-16.5,40.5;mvmj5:contact=-344,-198,-323.9,-288.1 -32,64,48.5,64 -31,47,-5.9,29.9;sfwor:contact=-344,-198,-272,-198 -32,64,-30,64 -31,47,-10,0;z0j2o:contact=-344,-198,-344,-198 -32,64,22.5,37.5 -31,47,-31,-23;sfwor:material=6061-T6;#=9au4jl",
+  "touches": "0=0;1=0;2=0;3=0;4=0.99;4:sfwor=0.99;5=1;5:fgvcb=1",
+  "strength": "formed=",
+  "answer": "source=dbneyek2166136261;axis=z;solid=1737693167;strength=2969604251;up=[0,0,1];asked=3606065032;seconds=17",
+  "edges": "y9v8f4=x -306~-306 -332.17~-279.83 middle min0:-325.15 max0:-286.85,y 57.5~57.5 36~48 near max:48 max:48,z 12~12 -14.17~38.17 middle min0:-7.15 max0:31.15|centrowanie hole [0,-1,0] from [-325.15,36,-7.15] to [-286.85,48,31.15] 0t7z-lpm3-98-@jiq0"
+ },
+ "partBox": [
+  [-344,-32,-31],
+  [-198,64,47]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 60,
+ "clamps": [
+  {
+   "name": "Śruba 1",
+   "faces": [
+    "mocowanie hole [0,0,-1] from [-264.75,-24.75,0] to [-259.25,-19.25,16] 0t7z-lbb2-314-u3i8-0cit-@kz0t"
+   ]
+  },
+  {
+   "name": "Śruba 2",
+   "faces": [
+    "mocowanie hole [0,0,-1] from [-208.75,-24.75,0] to [-203.25,-19.25,16] 0t7z-em1k-314-o13m-yunr-@hd5i"
+   ]
+  },
+  {
+   "name": "Śruba 3",
+   "faces": [
+    "mocowanie hole [0,0,-1] from [-208.75,53.25,0] to [-203.25,58.75,16] 0t7z-seke-314-0cit-u3i8-@hgvj"
+   ]
+  },
+  {
+   "name": "Śruba 4",
+   "faces": [
+    "mocowanie hole [0,0,-1] from [-264.75,53.25,0] to [-259.25,58.75,16] 0t7z-bkrc-314-yunr-o13m-@oi60"
+   ]
+  },
+  {
+   "name": "Płyta X",
+   "faces": [
+    "zebro flat [0,0,-1] from [-274,-32,0] to [-198,64,0] 0t7z-lpm3-91-@f0w6"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pas przy zablokowaniu",
+   "faces": [
+    "silnik hole [0,-1,0] from [-332.17,36,-14.17] to [-326.97,48,-8.97] 0t7z-lbb2-314-k32q-7u05-@ojx8",
+    "silnik hole [0,-1,0] from [-332.17,36,32.97] to [-326.97,48,38.17] 0t7z-c520-314-cbz1-r8u8-@0eai",
+    "silnik hole [0,-1,0] from [-285.03,36,-14.17] to [-279.83,48,-8.97] 0t7z-em1k-314-cbz1-r8u8-@2rvn",
+    "silnik hole [0,-1,0] from [-285.03,36,32.97] to [-279.83,48,38.17] 0t7z-nsam-314-k32q-7u05-@evqp"
+   ],
+   "through": [-306,57.5,12],
+   "newtons": [-150,0,0],
+   "supports": false
+  }
+ ]
+}

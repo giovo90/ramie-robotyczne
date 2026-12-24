@@ -1,0 +1,14 @@
+partdown 2
+part "Głowica dolna osi Z" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 5, infill: 50)
+  // Górna płaszczyzna przylega do dolnego czoła kolumny
+  sketch podstawa on xy(-20) { o = rect(42, 82, corner: 6) + rect(56, 60, center: [40, -71], corner: 6) + rect(40, 50, center: [22, -45]) }
+  plyta = extrude(podstawa, 20)
+  gniazdo_lozyska = hole(plyta.top, at: [40, -71], d: 28.1, depth: 9)
+  przelot = hole(plyta.top, at: [40, -71], d: 14)
+  do_kolumny = hole(plyta.bottom, at: [[0, -20], [0, 20]], d: 8.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [20, -28, -20], z: [0, 0, 1])
+}

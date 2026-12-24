@@ -1,0 +1,63 @@
+{
+ "title": "Kolumna przy +400",
+ "format": "3.154",
+ "target": 2,
+ "maxDeflection_mm": 0.6,
+ "body": "kolumna",
+ "inputs": [
+  "kolumna.dlugosc",
+  "main.l1 + main.l2"
+ ],
+ "partMaterial": "6063-T5",
+ "madeFor": {
+  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,2 7zrrg,6,2 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,1 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,1 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,1 ugom3,1,1 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;73q1i:contact=-20,20,-20,-20,20,20 -40,40,-40,-40,40,40 -530,530,-134,64,-44,154;7zrrg:contact=-20,20,20,20,20,20 -40,40,-17,-17,17,17 -530,530,31.3,131.3,92.7,192.7;aefe6:contact=-20,20,-20,-20 -40,40,-40,40 -530,530,174,364;fdjhg:contact=-20,20,9.9,20 -40,40,-40,-19 -530,530,80,134;m6rk6:contact=-20,20,20,20 -40,40,-7.5,7.5 -530,530,-500,500;u58u5:contact=-20,20,-20,20 -40,40,-40,40 -530,530,-530,-530;ugom3:contact=-20,20,-20,20 -40,40,-40,40 -530,530,530,530;73q1i:material=PETG;kolumna.dlugosc=1060;main.l1 + main.l2=640;#=q2vo7m",
+  "touches": "0=1;0:73q1i=1;1=1;1:73q1i=1;2=1;2:m6rk6=1;3=1;3:m6rk6=1",
+  "strength": "formed=Bought;settings=1o5yncp;layers=;figures=459965472;yield=145",
+  "answer": "source=dbneyek2166136261;axis=z;solid=4073467152;strength=2013719295;up=[0,0,1];asked=856677943;seconds=160",
+  "edges": "cfhqib=z 64~144 -530~530 middle max:530 min:-530;1pz3vux=z -124~-44 -530~530 middle min:-530 max:530;9nvyup=x 20~20 20~20 near min:20 min:20,y 12~12 -15.9~15.9 near max:15.9 min:-15.9,z 450~450 -530~530 near max:530 min:-530;iqbtnc=x 20~20 20~20 near min:20 min:20,y 12~12 -15.9~15.9 near max:15.9 min:-15.9,z 350~350 -530~530 near max:530 min:-530"
+ },
+ "partBox": [
+  [-20,-40,-530],
+  [20,40,530]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Siodło górne",
+   "faces": [
+    "profil_al flat [-1,0,0] from [-20,24.1,-530] to [-20,38,530] 0t7z-n3gr-100-g3l4-2ryy-@ivy9"
+   ],
+   "between": {
+    "z": [64,144]
+   }
+  },
+  {
+   "name": "Siodło dolne",
+   "faces": [
+    "profil_al flat [-1,0,0] from [-20,24.1,-530] to [-20,38,530] 0t7z-n3gr-100-g3l4-2ryy-@ivy9"
+   ],
+   "between": {
+    "z": [-124,-44]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wózek górny",
+   "faces": [
+    "profil_al flat [1,0,0] from [20,-15.9,-530] to [20,15.9,530] 0t7z-njeh-100-wt3o-vcxd-@0agy"
+   ],
+   "spot": [20,12,450],
+   "newtons": [490,0,-56]
+  },
+  {
+   "name": "Wózek dolny",
+   "faces": [
+    "profil_al flat [1,0,0] from [20,-15.9,-530] to [20,15.9,530] 0t7z-njeh-100-wt3o-vcxd-@0agy"
+   ],
+   "spot": [20,12,350],
+   "newtons": [-490,0,-56]
+  }
+ ]
+}

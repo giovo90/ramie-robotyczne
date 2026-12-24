@@ -1,0 +1,10 @@
+partdown 2
+part "Ramię tacy 20x10x1.5" {
+  material "6060-T6" (density: 0.0027 g/mm3, modulus: 69000 MPa, yield: 150 MPa)
+  color "#c4c9cf"
+  made by saw
+  param dlugosc: length = 336 in 200..400 "Długość"
+  sketch profil on yz { o = rect(10, 20, corner: 0.5) - rect(7, 17) }
+  rura = extrude(profil, dlugosc)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

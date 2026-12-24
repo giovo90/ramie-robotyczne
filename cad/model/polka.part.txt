@@ -1,0 +1,16 @@
+partdown 2
+part "Półka odkładcza" {
+  material "Plywood" (density: 0.00068 g/mm3, modulus: 8000 MPa, yield: 30 MPa)
+  color "#d9b67e"
+  made by cnc_router
+  // why: powierzchnia na tej samej wysokości co stół MK4, robot odkłada jednym ruchem
+  param wysokosc: length = 88 in 60..200 "Wysokość półki nad blatem"
+  sketch bok_l on xy { o = rect(230, 12, center: [122, -110]) + rect(230, 12, center: [122, 110]) }
+  boki = extrude(bok_l, wysokosc - 6)
+  sketch blat_obrys on xy(wysokosc - 12) { o = rect(248, 262, center: [127, 0], corner: 5) }
+  blat = extrude(blat_obrys, 12)
+  // Ogranicznik tylny
+  sketch tyl on xy(wysokosc - 12) { o = rect(8, 262, center: [247, 0]) }
+  ogranicznik = extrude(tyl, 22)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

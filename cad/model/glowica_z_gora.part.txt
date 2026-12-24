@@ -1,0 +1,22 @@
+partdown 2
+part "Głowica górna osi Z" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 5, infill: 50)
+  // Dolna płaszczyzna leży na czole kolumny; początek w osi kolumny
+  sketch podstawa on xy { o = rect(42, 82, corner: 6) + rect(56, 60, center: [40, -71], corner: 6) + rect(40, 50, center: [22, -45]) }
+  plyta = extrude(podstawa, 20)
+  // Kosz silnika NEMA17 i sprzęgła 5/10
+  sketch kosz on plyta.top { o = rect(56, 60, center: [40, -71], corner: 6) }
+  tuba = extrude(kosz, 30)
+  gniazdo_lozyska = hole(plyta.bottom, at: [40, 71], d: 28.1, depth: 9)
+  komora = hole(tuba.top, at: [40, -71], d: 25, depth: 38)
+  przelot = hole(plyta.bottom, at: [40, 71], d: 14)
+  sketch okno on tuba.front { o = rect(26, 20, center: [40, 30], corner: 3) }
+  okno_montazowe = cut(okno, depth: 30)
+  // why: gwinty M3 są w kołnierzu silnika, więc śruby wchodzą od dołu, a łby siedzą 10 mm pod silnikiem
+  silnik = hole(plyta.bottom, at: grid(center: [40, 71], count: [2, 2], step: [31, 31]), d: 3.4, counterbore_d: 6.5, counterbore_depth: 40)
+  do_kolumny = hole(plyta.top, at: [[0, -20], [0, 20]], d: 8.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [30, -28, 0], z: [0, 0, 1])
+}

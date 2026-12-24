@@ -1,0 +1,13 @@
+partdown 2
+part "Nakrętka Tr12x3 brąz" {
+  material "Bronze" (density: 0.0088 g/mm3, modulus: 100000 MPa, yield: 150 MPa)
+  color "#c79a4b"
+  bought
+  designation "Tr12x3 z kołnierzem, brąz"
+  // rough: korpus 22 i kołnierz 38 typowe, sprawdzić przy zakupie
+  sketch kolnierz_obrys on xy { o = circle(d: 38) - circle(d: 12.4) }
+  kolnierz = extrude(kolnierz_obrys, 8)
+  sketch korpus_obrys on xy { o = circle(d: 22) - circle(d: 12.4) }
+  korpus = extrude(korpus_obrys, 24, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

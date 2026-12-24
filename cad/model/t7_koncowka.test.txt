@@ -1,0 +1,63 @@
+{
+ "title": "Końcówka L1, oś J2",
+ "format": "3.154",
+ "target": 2,
+ "body": "koncowka_1",
+ "inputs": [
+  "main.l2",
+  "koncowka.wys"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,1 1b4jz,1,0 24q60,4,2 2s0lh,1,0 2u7fn,10,2 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,1 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,1,0;0cgmo:contact=-63,37,-30.4,30.4 -25.9,25.9,-25.9,25.9 0,40,0,0;24q60:contact=-63,37,-63,-63,37,37 -25.9,25.9,-25.9,25.9,-25.9,25.9 0,40,0,0,40,40;2u7fn:contact=-63,37,-21,-21,21,21 -25.9,25.9,-21,-21,21,21 0,40,0,33,7,40;r22xs:contact=-63,37,-20.7,20.7 -25.9,25.9,-20.7,20.7 0,40,0,40;24q60:material=6060-T6;main.l2=320;koncowka.wys=40;#=1ewdsws",
+  "touches": "0=0;1=1;1:2u7fn=1;2=1;2:2u7fn=1;3=1;3:2u7fn=1",
+  "strength": "formed=",
+  "answer": "source=dbneyek2166136261;axis=z;solid=818109744;strength=480237990;up=[0,0,1];asked=10348585;seconds=23"
+ },
+ "partBox": [
+  [-63,-25.9,0],
+  [37,25.9,40]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600,
+ "clamps": [
+  {
+   "name": "Śruby rur",
+   "faces": [
+    "sruby hole [0,1,0] from [26.35,-25.9,7.35] to [31.65,25.9,12.65] 0t7z-742g-313-0hpq-evl1-@mvxy",
+    "sruby hole [0,1,0] from [26.35,-25.9,27.35] to [31.65,25.9,32.65] 0t7z-2mxt-313-3mga-dych-@l5t9",
+    "sruby hole [0,1,0] from [-31.65,-25.9,7.35] to [-26.35,25.9,12.65] 0t7z-c87e-313-dych-0cjn-@jdco",
+    "sruby hole [0,1,0] from [-31.65,-25.9,27.35] to [-26.35,25.9,32.65] 0t7z-covz-313-evl1-ki07-@xojz",
+    "sruby hole [0,1,0] from [-56.65,-25.9,7.35] to [-51.35,25.9,12.65] 0t7z-kip0-313-ki07-evl1-@9ryi",
+    "sruby hole [0,1,0] from [-56.65,-25.9,27.35] to [-51.35,25.9,32.65] 0t7z-tpxp-313-0cjn-dych-@2azl"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Łożysko górne",
+   "faces": [
+    "loz_gora hole [0,0,-1] from [-21.02,-21.02,33] to [21.02,21.02,40] 0t7z-lpm3-52-@rd8k"
+   ],
+   "newtons": [564,0,0],
+   "supports": false
+  },
+  {
+   "name": "Łożysko dolne",
+   "faces": [
+    "loz_dol hole [0,0,-1] from [-21.02,-21.02,0] to [21.02,21.02,7] 0t7z-lpm3-52-@htie"
+   ],
+   "newtons": [-564,0,0],
+   "supports": false
+  },
+  {
+   "name": "Ciężar L2",
+   "faces": [
+    "loz_gora flat [0,0,1] from [-21.02,-21.02,33] to [21.02,21.02,33] 0t7z-lpm3-18-@1q3q"
+   ],
+   "newtons": [0,0,-56.8],
+   "supports": false
+  }
+ ]
+}

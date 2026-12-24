@@ -1,0 +1,28 @@
+
+== stacja (przegub 150/23,5)
+  j3    masa  1.71 kg + ładunek 1.39, środek dx=     0 dy=   110 mm, moment   3.3 Nm (Mx 3.3, My 0.0)
+  j2    masa  3.33 kg + ładunek 1.39, środek dx=  -102 dy=   309 mm, moment  15.1 Nm (Mx 14.3, My -4.7)
+  j1    masa  5.30 kg + ładunek 1.39, środek dx=   161 dy=    83 mm, moment  11.9 Nm (Mx 5.4, My 10.6)
+  os_z  masa  7.86 kg + ładunek 1.39, środek dx=   210 dy=    30 mm, moment  19.3 Nm (Mx 2.8, My 19.1)
+  os_x  masa 21.97 kg + ładunek 1.39, środek dx=    90 dy=   -86 mm, moment  28.6 Nm (Mx -19.8, My 20.6)
+
+== przejazd
+  j3    masa  1.71 kg + ładunek 1.39, środek dx=     0 dy=   110 mm, moment   3.3 Nm (Mx 3.3, My 0.0)
+  j2    masa  3.33 kg + ładunek 1.39, środek dx=   -75 dy=   319 mm, moment  15.2 Nm (Mx 14.8, My -3.5)
+  j1    masa  5.30 kg + ładunek 1.39, środek dx=   152 dy=    50 mm, moment  10.5 Nm (Mx 3.3, My 10.0)
+  os_z  masa  7.86 kg + ładunek 1.39, środek dx=   203 dy=     6 mm, moment  18.5 Nm (Mx 0.6, My 18.5)
+  os_x  masa 21.97 kg + ładunek 1.39, środek dx=    87 dy=   -96 mm, moment  29.7 Nm (Mx -22.0, My 20.0)
+
+== przed krawędzią
+  j3    masa  1.71 kg + ładunek 1.39, środek dx=   110 dy=    -0 mm, moment   3.3 Nm (Mx -0.0, My 3.3)
+  j2    masa  3.33 kg + ładunek 1.39, środek dx=   321 dy=    64 mm, moment  15.2 Nm (Mx 3.0, My 14.9)
+  j1    masa  5.30 kg + ładunek 1.39, środek dx=   471 dy=   -68 mm, moment  31.2 Nm (Mx -4.5, My 30.9)
+  os_z  masa  7.86 kg + ładunek 1.39, środek dx=   435 dy=   -79 mm, moment  40.1 Nm (Mx -7.2, My 39.4)
+  os_x  masa 21.97 kg + ładunek 1.39, środek dx=   179 dy=  -130 mm, moment  50.6 Nm (Mx -29.7, My 40.9)
+
+== pełny wysięg
+  j3    masa  1.71 kg + ładunek 1.39, środek dx=     0 dy=   110 mm, moment   3.3 Nm (Mx 3.3, My 0.0)
+  j2    masa  3.33 kg + ładunek 1.39, środek dx=     0 dy=   330 mm, moment  15.3 Nm (Mx 15.3, My 0.0)
+  j1    masa  5.30 kg + ładunek 1.39, środek dx=     0 dy=   502 mm, moment  32.9 Nm (Mx 32.9, My 0.0)
+  os_z  masa  7.86 kg + ładunek 1.39, środek dx=    94 dy=   334 mm, moment  31.4 Nm (Mx 30.3, My 8.5)
+  os_x  masa 21.97 kg + ładunek 1.39, środek dx=    44 dy=    34 mm, moment  12.6 Nm (Mx 7.7, My 10.0)

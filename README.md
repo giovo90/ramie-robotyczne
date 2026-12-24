@@ -1,25 +1,33 @@
 # ramie-robotyczne
 
-Ramię robotyczne na szynie 5 m, które obsługuje cztery drukarki Prusa MK4: zdejmuje arkusz z wydrukiem, odkłada go na końcu stołu i zakłada czysty. Z wymiennym narzędziem nadaje się też do innych zadań.
+Robot SCARA na szynie 5 m, który obsługuje cztery drukarki Prusa MK4: zdejmuje arkusz z wydrukiem, odkłada go na końcu stołu i zakłada czysty.
 
-**Status:** koncept v2 z obliczeniami. Nie ma jeszcze CAD ani firmware, nic nie zostało zbudowane.
+**Status:** projekt v3 gotowy do sprawdzenia na prawdziwych wymiarach. Nic nie zostało zbudowane. Oprogramowanie w następnym etapie.
+
+![Cykl wymiany](cad/animacja/podglad.jpg)
 
 | | |
 |---|---|
-| Kinematyka | 5 osi: szyna X + Z + SCARA (J1, J2, J3) + wymienne narzędzie |
-| Zasięg | 600 mm w głąb stołu, 200 mm do tyłu, liczone od krawędzi blatu |
-| Ruch pionowy narzędzia | ±400 mm względem prowadnic |
-| Ładunek | wydruk 1 kg + arkusz (0,39 kg w obliczeniach) |
-| Prowadnice | HGR15 na blacie i pod blatem |
-| Sterowanie | ESP32-S3 + Einsy RAMBo; Raspberry Pi niepotrzebne |
+| Model 3D (ruchome osie, edycja, naprężenia, ugięcia, montaż) | [artefakt na claude.ai](https://claude.ai/artifact/MVUqjrwfSEiUWXwmuv7py4), źródła w [cad/model](cad/model) |
+| Animacja | [cykl.mp4](cad/animacja/cykl.mp4) |
+| Rysunek złożeniowy | [PDF, 3 × A1](cad/rysunki/rysunek_zlozeniowy.pdf), DXF w [cad/rysunki](cad/rysunki) |
+| BOM | [tabela](cad/bom/bom.md), [XLSX](cad/bom/bom.xlsx), [CSV](cad/bom/bom.csv) |
+| Analiza wytrzymałości | [docs/analiza.md](docs/analiza.md) |
+| Pliki do wykonania | [STEP](cad/step), [STL](cad/stl), [3MF](cad/3mf) |
 
-![Układ](docs/uklad.svg)
+| Parametr | Wartość |
+|---|---|
+| Osie | X 4630 mm, Z 800 mm, J1, J2, J3, posuw arkusza 252 mm |
+| Zasięg | 600 mm w głąb stołu, 200 mm przed krawędź |
+| Ruch pionowy | ±400 mm od środka blatu |
+| Ładunek | wydruk 1 kg + arkusz 0,39 kg |
+| Masa jezdna | około 22 kg bez ładunku |
+| Sterowanie | ESP32-S3 |
 
-- [Koncept i wyniki](docs/koncept.md)
+- [Konstrukcja](docs/koncept.md)
+- [Co zmierzyć i kolejność budowy](docs/plan.md)
 - [Sterowanie](docs/sterowanie.md)
-- [Części: odzysk, zakup, wydruk](docs/czesci.md)
-- [Plan budowy i testy](docs/plan.md)
 - [Ustalenia i przebieg analizy](docs/ustalenia.md)
-- Obliczenia: [skrypt](tools/ramie.py), [wynik](docs/obliczenia.txt); rysunki: [skrypt](tools/rysunki.py)
+- [Narzędzia do przeliczenia modelu](cad/tools/README.md)
 
-Wersja 1 (ramię stacjonarne, zasięg 400 mm): [commit 3717129](https://github.com/giovo90/ramie-robotyczne/tree/37171292976488a13d111c6c0ab64164f710d62c). Projekt powiązany: [mk4-print-remover](https://github.com/giovo90/mk4-print-remover).
+Poprzednie wersje: [v2, koncept na szynie](https://github.com/giovo90/ramie-robotyczne/tree/6c92ebf), [v1, ramię stacjonarne](https://github.com/giovo90/ramie-robotyczne/tree/37171292976488a13d111c6c0ab64164f710d62c). Projekt powiązany: [mk4-print-remover](https://github.com/giovo90/mk4-print-remover).

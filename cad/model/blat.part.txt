@@ -1,0 +1,14 @@
+partdown 2
+part "Blat ze sklejki" {
+  material "Plywood" (density: 0.00068 g/mm3, modulus: 8000 MPa, yield: 30 MPa)
+  color "#c9a26b"
+  made by saw then drill
+  // why: wymiary podane przez użytkownika: 5200 x 900 x 32
+  param dlugosc: length = 5200 in 2000..6000 "Długość blatu"
+  param glebokosc: length = 900 in 600..1200 "Głębokość blatu"
+  param grubosc: length = 32 in 18..45 "Grubość blatu"
+  // Płyta: krawędź przednia na y = 0, środek grubości na z = 0
+  sketch obrys on xy(-grubosc / 2) { o = rect(dlugosc, glebokosc, center: [0, glebokosc / 2]) }
+  plyta = extrude(obrys, grubosc)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

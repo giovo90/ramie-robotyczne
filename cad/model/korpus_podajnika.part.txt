@@ -1,0 +1,37 @@
+partdown 2
+part "Korpus podajnika" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 60)
+  // Początek: oś J3, z = 0 to spód arkusza, x w stronę drukarki
+  sketch blok_obrys on xy(-57) { o = rect(50, 54, center: [-13, -3], corner: 3) }
+  blok = extrude(blok_obrys, 62)
+  // Szyja do kołnierza J3
+  // why: pełny przekrój 63 mm do samej góry, węższa szyja pękała przy talerzu
+  sketch szyja_obrys on xy(0) { o = (circle(d: 63) + rect(50, 54, center: [-13, -3], corner: 6)) & rect(80, 80, center: [-16, 0]) }
+  talerz = extrude(szyja_obrys, 45)
+  // Poprzeczka z gniazdami ramion tacy
+  sketch poprzeczka_obrys on xy(-26) { o = rect(36, 204, center: [-6, 0], corner: 4) }
+  poprzeczka = extrude(poprzeczka_obrys, 31)
+  zaokraglenie = fillet(edges(talerz.sides, poprzeczka.top, concave), 4)
+  // Ściana silnika posuwu, lico na y = 20
+  sketch sciana_obrys on xz(-24) { o = rect(66, 46, center: [-55, -38], corner: 4) }
+  sciana = extrude(sciana_obrys, 4)
+  // Gniazdo belki 40x20 i dwóch rur tacy 20x10
+  sketch gniazda_obrys on yz(12) { o = rect(40.3, 20.3, center: [0, -44]) }
+  gniazdo_belki = cut(gniazda_obrys, depth: 50)
+  sketch gniazda_tacy on yz(12) { o = rect(10.3, 20.3, center: [-90, -10]) + rect(10.3, 20.3, center: [90, -10]) }
+  gniazdo_tacy = cut(gniazda_tacy, depth: 30)
+  // Tuleje mosiężne M6 pod śruby narzędzia
+  sruby = hole(talerz.top, at: ring(center: [0, 0], d: 50, count: 4, start: 45 deg), d: 8, depth: 11)
+  // Silnik MK3 posuwu
+  centrowanie = hole(sciana.back, at: [62, -40], d: 22.5)
+  silnik = hole(sciana.back, at: grid(center: [62, -40], count: [2, 2], step: [31, 31]), d: 3.4)
+  // Śruby belki i tacy
+  sruby_belki = hole(blok.bottom, at: [[-28, 0], [2, 0]], d: 4.3, depth: 5)
+  sruby_tacy = hole(poprzeczka.bottom, at: [[-6, -90], [-6, 90]], thread: "M4", depth: 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame posuw = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // why: druk na czole x = 24, żeby warstwy leżały w płaszczyźnie zginania tacy
+  frame print_bed = place(origin: [24, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

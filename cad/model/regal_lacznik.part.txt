@@ -1,0 +1,9 @@
+partdown 2
+part "Łącznik regału" {
+  material "Plywood" (density: 0.00068 g/mm3, modulus: 8000 MPa, yield: 30 MPa)
+  color "#c9a26b"
+  made by cnc_router
+  sketch obrys on yz { o = rect(237, 60, center: [0, 30]) }
+  listwa = extrude(obrys, 15)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

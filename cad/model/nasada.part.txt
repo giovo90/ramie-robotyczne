@@ -1,0 +1,21 @@
+partdown 2
+part "Nasada ramienia" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 80)
+  // Początek: oś obrotu, ramię biegnie w +x; ten sam wydruk dla L1 i L2
+  // why: rdzeń siedzi między rurami, a śruby M5 idą przez obie rury na wylot; czopy w rurach pękały w analizie
+  param odstep: length = 52 in 48..60 "Odstęp między rurami"
+  param wys: length = 40 in 30..50 "Wysokość rury"
+  sketch rdzen_obrys on xy { o = rect(100, odstep - 0.2, center: [13, 0], corner: 2) }
+  rdzen = extrude(rdzen_obrys, wys)
+  // Wał drążony zaciśnięty śrubami przechodzącymi przez rury
+  otwor = hole(rdzen.top, at: [0, 0], d: 30.1)
+  sketch szczelina_obrys on rdzen.top { o = rect(40, 2, center: [-30, 0]) }
+  szczelina = cut(szczelina_obrys)
+  sruby = hole(rdzen.front, at: [[-29, 10], [-29, wys - 10], [29, 10], [29, wys - 10], [54, 10], [54, wys - 10]], d: 5.3)
+  // Śruby M4 koła zębatego
+  sruby_kola = hole(rdzen.bottom, at: ring(center: [0, 0], d: 56, count: 4, start: 45 deg), thread: "M4", depth: 14)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [13, 0, 0], z: [0, 0, 1])
+}

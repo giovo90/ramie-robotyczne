@@ -1,0 +1,20 @@
+partdown 2
+part "Rura ramienia 40x20x2" {
+  material "6060-T6" (density: 0.0027 g/mm3, modulus: 69000 MPa, yield: 150 MPa)
+  color "#c4c9cf"
+  made by saw then drill
+  // Początek na osi przegubu; rura wystaje 37 mm poza obie osie
+  param rozstaw: length = 320 in 260..380 "Rozstaw osi ramienia"
+  param wys: length = 40 in 30..50 "Wysokość profilu"
+  param scianka: length = 2 in 1.5..4 "Ścianka"
+  param x_silnika: length = 190 in 80..320 "Oś silnika od przegubu"
+  let k = rozstaw
+  sketch profil on yz(-37) { o = rect(20, wys, center: [0, wys / 2], corner: 1) - rect(20 - 2 * scianka, wys - 2 * scianka, center: [0, wys / 2]) }
+  rura = extrude(profil, rozstaw + 74)
+  // Otwory M5 na wylot pod nasadę i końcówkę
+  dol = hole(rura.front, at: [[-29, 10], [29, 10], [54, 10], [k - 54, 10], [k - 29, 10], [k + 29, 10]], d: 5.3)
+  gora = hole(rura.front, at: [[-29, wys - 10], [29, wys - 10], [54, wys - 10], [k - 54, wys - 10], [k - 29, wys - 10], [k + 29, wys - 10]], d: 5.3)
+  // Śruby M4 x 55 płyty silnika
+  plyta = hole(rura.top, at: [[x_silnika - 27, 0], [x_silnika + 27, 0]], d: 4.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

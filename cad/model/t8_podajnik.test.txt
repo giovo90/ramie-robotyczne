@@ -1,0 +1,57 @@
+{
+ "title": "Korpus podajnika",
+ "format": "3.154",
+ "target": 2,
+ "body": "korpus",
+ "inputs": [
+  "wydruk.grams",
+  "arkusz.grams"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,1 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,1 4wunx,1,0 4xhqn,1,0 5d0gz,1,1 6h3qv,4,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,1 fdjhg,1,0 fgvcb,1,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,1 lr0gy,3,0 m6rk6,1,0 mvmj5,6,1 mx32g,1,1 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 rpu2o,2,2 sfwor,2,0 szlp6,1,0 tm3f4,1,1 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;2s0lh:contact=-88,24,-37,24 -102,102,-20,20 -61,45,-54,-34;3wxhs:contact=-88,24,-83.1,-40.9 -102,102,-20,44 -61,45,-61,-18.9;5d0gz:contact=-88,24,15,24 -102,102,-6,6 -61,45,-34,-26;f8gps:contact=-88,24,-88,-35.3 -102,102,87.3,102 -61,45,24.5,45;kspqi:contact=-88,24,-31.5,24 -102,102,-31.5,31.5 -61,45,45,45;mvmj5:contact=-88,24,-69.1,-54.9 -102,102,25,35 -61,45,-47.1,-32.9;mx32g:contact=-88,24,17.3,24 -102,102,-13.5,13.5 -61,45,-31,-21;rpu2o:contact=-88,24,-16,-16,24,24 -102,102,-95,85,-85,95 -61,45,-20,-20,0,0;tm3f4:contact=-88,24,-67.5,24 -102,102,27,33 -61,45,-45.6,-34.4;kspqi:material=PETG;wydruk.grams=76.74945;arkusz.grams=2885.449;making=1rvtp54;weighed=13o9hhe,1z0r8wh kpgy7o,m9rfv;#=19nn5gw",
+  "touches": "0=0;1=0.91;1:kspqi=0.91;2=1;2:2s0lh=1",
+  "strength": "formed=",
+  "answer": "source=dbneyek2166136261;axis=z;solid=451253071;strength=1577996283;up=[0,0,1];asked=3923873709;seconds=24",
+  "edges": "2r49rh=x 190~190 -38~12 near max:12 max:12,y 0~0 -20.15~20.15 middle min:-20.15 max:20.15,z -10~-10 -54.15~-33.85 near max:-33.85 max:-33.85"
+ },
+ "partBox": [
+  [-88,-102,-61],
+  [24,102,45]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600,
+ "clamps": [
+  {
+   "name": "Śruby M6",
+   "faces": [
+    "sruby hole [0,0,-1] from [13.68,13.68,34] to [21.68,21.68,45] 0t7z-seke-314-gdgo-eai6-@mvxy",
+    "sruby hole [0,0,-1] from [-21.68,13.68,34] to [-13.68,21.68,45] 0t7z-bkrc-314-9swv-uusf-@l5t9",
+    "sruby hole [0,0,-1] from [13.68,-21.68,34] to [21.68,-13.68,45] 0t7z-em1k-314-9swv-uusf-@xojz",
+    "sruby hole [0,0,-1] from [-21.68,-21.68,34] to [-13.68,-13.68,45] 0t7z-lbb2-314-eai6-gdgo-@jdco"
+   ]
+  },
+  {
+   "name": "Kołnierz J3",
+   "faces": [
+    "talerz flat [0,0,1] from [-38,-31.5,45] to [24,31.5,45] 0t7z-lpm3-84-@x7nu"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Taca z wydrukiem",
+   "faces": [
+    "gniazdo_belki flat [0,-1,0] from [-38,20.15,-54.15] to [12,20.15,-33.85] 0t7z-lpm3-100-@fyqz",
+    "gniazdo_belki flat [0,1,0] from [-38,-20.15,-54.15] to [12,-20.15,-33.85] 0t7z-lpm3-100-@owz6",
+    "gniazdo_belki flat [0,0,-1] from [-38,-20.15,-33.85] to [12,20.15,-33.85] 0t7z-lpm3-100-@bcqs",
+    "gniazdo_belki flat [0,0,1] from [-38,-20.15,-54.15] to [12,20.15,-54.15] 0t7z-lpm3-99-@7iyw"
+   ],
+   "through": [190,0,-10],
+   "newtons": [0,0,-35],
+   "supports": false
+  }
+ ]
+}

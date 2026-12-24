@@ -1,0 +1,15 @@
+partdown 2
+part "Arkusz stalowy PEI" {
+  material "1018 steel"
+  color "#8d8a80"
+  bought
+  designation "Arkusz stalowy PEI do MK4, 254 × 241 mm"
+  // rough: obrys i grubość przyjęte, do zmierzenia i zważenia
+  param grubosc: length = 0.5 in 0.2..1 "Grubość arkusza"
+  // Przednia krawędź na x = 0, spód na z = 0, arkusz biegnie w +x
+  sketch obrys on xy { o = rect(241, 254, center: [120.5, 0], corner: 5) }
+  arkusz = extrude(obrys, grubosc)
+  // why: otwory wierci się według nakładki; klej epoksydowy tworzy w nich płaskie nity, pod arkuszem nic nie wystaje
+  otwory = hole(arkusz.top, at: [[6, -50], [6, 50]], d: 3.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

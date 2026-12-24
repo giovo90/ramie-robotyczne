@@ -1,0 +1,18 @@
+partdown 2
+part "Oprawa nakrętki Tr12" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 80)
+  // Początek: oś J1; śruba Tr12 na x = -85, y = -46
+  sketch obrys on xy(-42) { o = rect(25, 60, center: [-89.5, -24], corner: 2) + rect(47, 40, center: [-91.6, -46], corner: 4) }
+  bryla = extrude(obrys, 54)
+  otwor_nakretki = hole(bryla.top, at: [-85, -46], d: 22.2)
+  // why: kołnierz nakrętki jest pod oprawą i podpiera ją od dołu, śruby tylko go trzymają
+  kolnierz = hole(bryla.bottom, at: grid(center: [-85, 46], count: [2, 1], step: [30, 0]), d: 4.2, depth: 14)
+  // Śruby M5 x 30 w płytę osi Z
+  frame z_lewej = place(origin: [-102, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  mocowanie = hole(z_lewej, at: [[2, -32], [2, 2]], d: 5.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: druk na boku, siła śruby działa wzdłuż warstw
+  frame print_bed = place(origin: [-85, -66, -15], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,62 @@
+{
+ "title": "Siodło górne",
+ "format": "3.154",
+ "target": 2,
+ "body": "siodlo_g",
+ "inputs": [
+  "siodlo.wysokosc",
+  "siodlo.scianka",
+  "main.l1 + main.l2"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,1,0 7zrrg,6,2 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,1 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,1 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,1 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;7zrrg:contact=-190,-85,-100.7,-100.7,-85,-85 -125,56,-102,-102,-68,-68 0,90,0,67.3,28.7,90;fdjhg:contact=-190,-85,-115.1,-85 -125,56,-125,-104 0,90,16,70;m6rk6:contact=-190,-85,-105,-90 -125,56,-92.5,-77.5 0,90,0,90;sfwor:contact=-190,-85,-190,-85 -125,56,-30,56 0,90,0,0;y0i09:contact=-190,-85,-145,-105 -125,56,-125,-45 0,90,0,90;sfwor:material=6061-T6;siodlo.wysokosc=90;siodlo.scianka=18;main.l1 + main.l2=640;#=1wjxy3a",
+  "touches": "0=0;1=0.54;1:sfwor=0.54;2=0",
+  "strength": "formed=",
+  "answer": "source=dbneyek2166136261;axis=z;solid=3935218362;strength=2238771557;up=[0,0,1];asked=4090950972;seconds=31",
+  "edges": "uwhtuw=x 44~44 -190~-121.75 near max:-121.75 max:-121.75,y -100~-100 -108.25~-26.99 near min:-108.25 min0:-68.25,z 40~40 14.75~75.25 middle min:14.75 max:75.25|boczne hole [1,0,0] from [-190,-68.25,14.75] to [-147,-61.75,21.25] 0t7z-bkrc-314-wwvo-0dzf-@mkau"
+ },
+ "partBox": [
+  [-190,-125,0],
+  [-85,56,90]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600,
+ "clamps": [
+  {
+   "name": "Śruby M6",
+   "faces": [
+    "pionowe hole [0,0,-1] from [-183.25,-15.25,0] to [-176.75,-8.75,90] 0t7z-kip0-313-kh1h-aqha-@yz9o",
+    "pionowe hole [0,0,-1] from [-160.25,-15.25,0] to [-153.75,-8.75,90] 0t7z-c87e-313-0pqu-fi7n-@htn7",
+    "pionowe hole [0,0,-1] from [-183.25,44.75,0] to [-176.75,51.25,90] 0t7z-rn25-313-fi7n-0pqu-@4dze",
+    "pionowe hole [0,0,-1] from [-160.25,44.75,0] to [-153.75,51.25,90] 0t7z-tmgn-313-aqha-kh1h-@0yzl",
+    "pionowe hole [0,0,-1] from [-95.25,-11.25,0] to [-88.75,-4.75,90] 0t7z-mzem-313-y45i-kh1h-@i1co",
+    "pionowe hole [0,0,-1] from [-95.25,44.75,0] to [-88.75,51.25,90] 0t7z-f1jl-313-tcgf-fi7n-@wcjz"
+   ]
+  },
+  {
+   "name": "Płyta X",
+   "faces": [
+    "bryla flat [0,0,-1] from [-190,-125,0] to [-85,56,0] 0t7z-lpm3-56-@1tt1"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Robot",
+   "faces": [
+    "boczne hole [1,0,0] from [-190,-108.25,14.75] to [-147,-101.75,21.25] 0t7z-lbb2-314-4a45-s6j0-@xkjh",
+    "boczne hole [1,0,0] from [-190,-108.25,68.75] to [-147,-101.75,75.25] 0t7z-c520-314-0dzf-wwvo-@zorj",
+    "boczne hole [1,0,0] from [-190,-68.25,14.75] to [-147,-61.75,21.25] 0t7z-bkrc-314-wwvo-0dzf-@mkau",
+    "boczne hole [1,0,0] from [-190,-68.25,68.75] to [-147,-61.75,75.25] 0t7z-kr0e-314-s6j0-4a45-@twh4",
+    "tylne hole [0,-1,0] from [-128.25,-44.99,14.75] to [-121.75,-26.99,21.25] 0t7z-lbb2-314-onw8-pu9c-@r3eb",
+    "tylne hole [0,-1,0] from [-128.25,-44.99,68.75] to [-121.75,-26.99,75.25] 0t7z-c520-314-pu9c-onw8-@kox8"
+   ],
+   "through": [44,-100,40],
+   "newtons": [0,0,-279.6],
+   "supports": false
+  }
+ ]
+}

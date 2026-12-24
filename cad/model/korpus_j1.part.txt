@@ -1,0 +1,43 @@
+partdown 2
+part "Korpus osi J1" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 80)
+  // Początek: oś J1, z = 0 na płaszczyźnie roboczej narzędzia
+  param d_oprawy: length = 80 in 60..84 "Średnica oprawy łożysk"
+  param rozstaw_pasa: length = 80 in 74..90 "Odległość osi silnika J1"
+  // rough: rozstaw otworów przekładni EG17-G5 niepotwierdzony; zmierzyć i wpisać (okrąg 28 mm = 19.8)
+  param rozstaw_srub: length = 31 in 19.8..31 "Rozstaw śrub przekładni"
+  // Oprawa dwóch łożysk 6806
+  sketch oprawa_obrys on xy(-50) { o = circle(d: d_oprawy) + rect(60, 68, center: [-37, 0]) }
+  oprawa = extrude(oprawa_obrys, 73)
+  // Kołnierz do płyty osi Z
+  sketch kolnierz_obrys on yz(-67) { o = rect(94, 109, center: [25, -31.5], corner: 4) }
+  kolnierz = extrude(kolnierz_obrys, 12)
+  // Dwa zastrzały pod oprawą, między nimi obraca się pierścień wału
+  sketch zastrzal_obrys on xz(-36) { o = polygon([[-60, -84], [-55, -84], [20, -50], [20, -40], [-60, -40]]) }
+  zastrzal_t = extrude(zastrzal_obrys, 9)
+  zastrzal_p = mirror(zastrzal_t, across: xz)
+  // Półka silnika z przekładnią
+  sketch polka_obrys on xy(15) { o = rect(66, 88, center: [0, -66], corner: 5) }
+  polka = extrude(polka_obrys, 8)
+  sketch zebra_obrys on xy(-30) { o = rect(9, 82, center: [-28, -66], corner: 2) + rect(9, 82, center: [28, -66], corner: 2) }
+  zebra = extrude(zebra_obrys, 48)
+  // Gniazda łożysk i przelot na przewody
+  loz_gora = hole(oprawa.top, at: [0, 0], d: 42.05, depth: 7)
+  loz_dol = hole(oprawa.bottom, at: [0, 0], d: 42.05, depth: 7)
+  przelot = hole(oprawa.top, at: [0, 0], d: 36)
+  // Silnik na fasolkach: napinanie pasa 4 mm w obie strony
+  sketch fasolki on polka.top {
+    osrodek = slot(from: [0, -rozstaw_pasa - 4], to: [0, -rozstaw_pasa + 4], width: 23)
+    sruby = repeat(slot(from: [0, -4], to: [0, 4], width: 3.6), at: grid(center: [0, -rozstaw_pasa], count: [2, 2], step: [rozstaw_srub, rozstaw_srub]))
+    o = osrodek + sruby
+  }
+  gniazdo_silnika = cut(fasolki, depth: 8)
+  // Śruby M5 x 20 do płyty osi Z
+  frame przod = place(origin: [-55, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  mocowanie = hole(przod, at: [[-16, -78], [-16, -10], [66, -78], [66, -10], [66, 13]], d: 5.5, depth: 12)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: druk na boku, żeby moment ramienia działał wzdłuż warstw
+  frame print_bed = place(origin: [-10, -110, -30], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Szyna HGR15 osi X" {
+  material "1055 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 560 MPa)
+  color "#b9bfc6"
+  bought
+  designation "HGR15R, L = {dlugosc} mm"
+  param dlugosc: length = 3000 in 500..4000 "Długość odcinka"
+  let n = floor(dlugosc / 60)
+  // rough: profil bieżni uproszczony, H = 15, W = 15 według katalogu HIWIN
+  sketch profil on yz { o = polygon([[-7.5, 0], [7.5, 0], [7.5, 6], [6, 8], [7.5, 10.5], [7.5, 15], [-7.5, 15], [-7.5, 10.5], [-6, 8], [-7.5, 6]]) }
+  szyna = extrude(profil, dlugosc)
+  // Otwory pod M4 co 60 mm
+  otwory = hole(szyna.side(edge[6]), at: row(from: [30, 0], to: [30 + 60 * (n - 1), 0], count: n), d: 4.5, counterbore_d: 7.5, counterbore_depth: 5.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

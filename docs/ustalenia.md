@@ -18,6 +18,11 @@ Każdą nową decyzję i daną dopisujemy tutaj.
 | 2026-12-24 | Arkusz liczony jako 390 g, bo 100 g oznaczałoby stal 0,21 mm | założenie, do zważenia |
 | 2026-12-24 | Wydruki odkładane na końcu stołu | użytkownik |
 | 2026-12-24 | Ruch narzędzia ±400 mm względem prowadnic: wykonalny pod warunkami z [konceptu](koncept.md) | analiza |
+| 2026-12-24 | Blat: sklejka 32 mm, 5200 × 900 mm, wierzch 890 mm od podłogi, nogi schowane w głębi | użytkownik |
+| 2026-12-24 | Zakres: kompletny projekt inżynierski, wszystko edytowalne i na GitHubie; oprogramowanie później | użytkownik |
+| 2026-12-24 | Nogi 70×70, 250 mm od krawędzi, x = ±800 i ±2400 | założenie, do zmierzenia |
+| 2026-12-24 | Narzędzie: podajnik z tacą zamiast zatrzasku na serwie | analiza |
+| 2026-12-24 | Einsy zastąpiona przez TMC2209, bo potrzeba 5 kanałów | analiza |
 
 ## Przebieg
 
@@ -39,8 +44,18 @@ Każdą nową decyzję i daną dopisujemy tutaj.
 5. **Ustawienie drukarek.** Wyciągnięty arkusz potrzebuje 345 mm między krawędzią blatu a drukarką.
 6. **Szyny.** Nośność HGR15 wielokrotnie wystarcza. Krytyczna jest sztywność blatu.
 
+### Wersja 3: projekt inżynierski
+
+1. **Narzędzie.** Arkusz 0,5 mm trzymany za przód ugiąłby się o 27 mm pod 1 kg. Dodano tacę i posuw na piątym silniku MK3.
+2. **Przełożenie J1, J2.** Ramię nie ciągnie już arkusza całym zasięgiem, więc 40:1 zmieniono na 22,5:1 (przekładnia planetarna + pas).
+3. **Człony.** Czop wsuwany w rurę pękał w analizie (współczynnik 0,88). Zastąpiły go dwie rury skręcone na wylot z drukowanym rdzeniem (2,5–6,9).
+4. **Stopka.** Drukowana listwa 0,7 mm pękała (0,14). Zastąpiła ją nakładka ze stali sprężynowej 1 mm (5,8).
+5. **Kolizje w 3D.** Końce tacy zahaczały o stopki sąsiednich arkuszy. Dodano cofnięcie tacy przed przejazdem i zasadę opróżniania regału od dołu.
+6. **Przegląd montażu.** Poprawione: śruby silnika Z od dołu głowicy, zacisk końca pasa X, piasta koła J3 na dwie śruby, kolejność składania podajnika.
+7. **Bezpieczeństwo.** Stół z robotem może się przechylić, gdy ktoś siądzie na krawędzi. Dodano mocowanie do ściany lub podłogi.
+8. **Weryfikacja.** 15 testów wytrzymałości, drugi niezależny solver, kolizje po wszystkich poprawkach: [analiza](analiza.md).
+
 ## Otwarte
 
-- Testy 3–5 i pomiary z [planu](plan.md).
-- Masa arkusza.
-- Skład obu zestawów części.
+- Pomiary 1–9 z [planu](plan.md).
+- Oprogramowanie.

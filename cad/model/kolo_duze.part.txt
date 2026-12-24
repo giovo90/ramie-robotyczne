@@ -1,0 +1,19 @@
+partdown 2
+part "Koło zębate drukowane" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 60)
+  // rough: zęby pokazane jako walec; w wydruku profil HTD3M 90 z lub GT2 80 z
+  param dp: length = 85.94 in 30..120 "Średnica podziałowa"
+  param b: length = 22 in 8..30 "Szerokość"
+  param pas: length = 16 in 7..20 "Szerokość rowka pasa"
+  param otwor: length = 30.2 in 8..40 "Otwór"
+  param sruby_d: length = 56 in 26..70 "Okrąg śrub M4"
+  sketch profil on xy { o = circle(d: dp + 3) - circle(d: otwor) }
+  walec = extrude(profil, b)
+  sketch rowek_plan on xy(b - 2) { o = circle(d: dp + 6) - circle(d: dp - 2.2) }
+  rowek = cut(rowek_plan, depth: pas)
+  sruby = hole(walec.top, at: ring(center: [0, 0], d: sruby_d, count: 4, start: 45 deg), d: 4.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

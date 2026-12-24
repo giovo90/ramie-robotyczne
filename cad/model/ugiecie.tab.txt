@@ -1,0 +1,651 @@
+{
+ "title": "Ugięcie robota",
+ "about": "Ugięcie i naprężenia przy zmianie ładunku i wysięgu",
+ "show": "model",
+ "format": "3.154",
+ "headline": "Taca opada o {w4 as length (mm):1}",
+ "note": "Obliczenie z podatności części, bez luzów. Kolor pokazuje ugięcie albo naprężenie.",
+ "let": {
+  "c1": "cos(j1)",
+  "s1": "sin(j1)",
+  "c2": "cos(j1 + j2)",
+  "s2": "sin(j1 + j2)",
+  "c3": "cos(j1 + j2 + j3)",
+  "s3": "sin(j1 + j2 + j3)",
+  "x2": "main.l1 * c1",
+  "y2": "main.l1 * s1",
+  "x3": "x2 + main.l2 * c2",
+  "y3": "y2 + main.l2 * s2",
+  "px": "x3 + 190 * c3",
+  "py": "y3 + 190 * s3",
+  "f0": "1670 * newtons_per_gram",
+  "f1": "1570 * newtons_per_gram",
+  "f2": "1960 * newtons_per_gram",
+  "f3": "ladunek * newtons_per_gram",
+  "f4": "2470 * newtons_per_gram",
+  "f5": "13700 * newtons_per_gram",
+  "rx0": "x3 + 45 * c3",
+  "ry0": "y3 + 45 * s3",
+  "rx1": "x2 + 130 * c2",
+  "ry1": "y2 + 130 * s2",
+  "rx2": "190 * c1",
+  "ry2": "190 * s1",
+  "rx3": "px",
+  "ry3": "py",
+  "rx4": "-40",
+  "ry4": "-20",
+  "rx5": "-135",
+  "ry5": "-20",
+  "mx3": "f0 * (rx0 - (x3)) + f3 * (rx3 - (x3))",
+  "my3": "f0 * (ry0 - (y3)) + f3 * (ry3 - (y3))",
+  "mx2": "f0 * (rx0 - (x2)) + f1 * (rx1 - (x2)) + f3 * (rx3 - (x2))",
+  "my2": "f0 * (ry0 - (y2)) + f1 * (ry1 - (y2)) + f3 * (ry3 - (y2))",
+  "mx1": "f0 * (rx0 - (0)) + f1 * (rx1 - (0)) + f2 * (rx2 - (0)) + f3 * (rx3 - (0))",
+  "my1": "f0 * (ry0 - (0)) + f1 * (ry1 - (0)) + f2 * (ry2 - (0)) + f3 * (ry3 - (0))",
+  "mx12": "f0 * (rx0 - (x2 / 2)) + f1 * (rx1 - (x2 / 2)) + f3 * (rx3 - (x2 / 2))",
+  "my12": "f0 * (ry0 - (y2 / 2)) + f1 * (ry1 - (y2 / 2)) + f3 * (ry3 - (y2 / 2))",
+  "mx23": "f0 * (rx0 - ((x2 + x3) / 2)) + f3 * (rx3 - ((x2 + x3) / 2))",
+  "my23": "f0 * (ry0 - ((y2 + y3) / 2)) + f3 * (ry3 - ((y2 + y3) / 2))",
+  "mx0": "f0 * (rx0 - (-135)) + f1 * (rx1 - (-135)) + f2 * (rx2 - (-135)) + f3 * (rx3 - (-135)) + f4 * (rx4 - (-135))",
+  "my0": "f0 * (ry0 - (25)) + f1 * (ry1 - (25)) + f2 * (ry2 - (25)) + f3 * (ry3 - (25)) + f4 * (ry4 - (25))",
+  "mx9": "f0 * (rx0 - (-135)) + f1 * (rx1 - (-135)) + f2 * (rx2 - (-135)) + f3 * (rx3 - (-135)) + f4 * (rx4 - (-135)) + f5 * (rx5 - (-135))",
+  "my9": "f0 * (ry0 - (140)) + f1 * (ry1 - (140)) + f2 * (ry2 - (140)) + f3 * (ry3 - (140)) + f4 * (ry4 - (140)) + f5 * (ry5 - (140))",
+  "kol": "abs(os_z - 109) / 69000",
+  "tz_x": "kol / 193789 * mx0 + 4.285e-08 * mx9",
+  "tz_y": "kol / 696041 * my0 + 4.95e-08 * my9",
+  "t1_x": "tz_x + 1.737e-07 * mx1",
+  "t1_y": "tz_y + 1.737e-07 * my1",
+  "b1": "5.216e-08 * (mx12 * c1 + my12 * s1)",
+  "t1": "1.841e-07 * (my12 * c1 - mx12 * s1)",
+  "g1_x": "b1 * c1 - t1 * s1",
+  "g1_y": "b1 * s1 + t1 * c1",
+  "b2": "5.216e-08 * (mx23 * c2 + my23 * s2)",
+  "t2": "1.841e-07 * (my23 * c2 - mx23 * s2)",
+  "g2_x": "b2 * c2 - t2 * s2",
+  "g2_y": "b2 * s2 + t2 * c2",
+  "w0": "0.0027 * (f3 + 21400 * newtons_per_gram)",
+  "w1": "w0 + tz_x * 135 - tz_y * 25 - 115 * 4.95e-08 * my9",
+  "w2": "w1 + t1_x * x2 + t1_y * y2 + (g1_x * x2 + g1_y * y2) / 2",
+  "t2_x": "t1_x + g1_x + 1.962e-07 * mx2",
+  "t2_y": "t1_y + g1_y + 1.962e-07 * my2",
+  "w3": "w2 + t2_x * (x3 - x2) + t2_y * (y3 - y2) + (g2_x * (x3 - x2) + g2_y * (y3 - y2)) / 2",
+  "t3_x": "t2_x + g2_x + 1.835e-06 * mx3",
+  "t3_y": "t2_y + g2_y + 1.835e-06 * my3",
+  "w4": "w3 + t3_x * 190 * c3 + t3_y * 190 * s3",
+  "wk": "w3 + t3_x * 320 * c3 + t3_y * 320 * s3",
+  "sr1": "sqrt(mx1^2 + my1^2) / (2 * 2223)",
+  "sr2": "sqrt(mx2^2 + my2^2) / (2 * 2223)",
+  "swal": "sqrt(mx1^2 + my1^2) / 2127",
+  "swal2": "sqrt(mx2^2 + my2^2) / 2127",
+  "swal3": "sqrt(mx3^2 + my3^2) / 684",
+  "skol": "(abs(mx0) * 20 / 193789 + abs(my0) * 40 / 696041)"
+ },
+ "look": [
+  -0.6,
+  -1,
+  0.7
+ ],
+ "hide": [
+  "blat",
+  "noga_p1",
+  "noga_t1",
+  "noga_p2",
+  "noga_t2",
+  "noga_p3",
+  "noga_t3",
+  "noga_p4",
+  "noga_t4",
+  "szyna_g1",
+  "szyna_g2",
+  "szyna_d1",
+  "szyna_d2",
+  "pas_x",
+  "kotwa_p",
+  "kotwa_l",
+  "koryto_l",
+  "koryto_p",
+  "mk4_1",
+  "mk4_2",
+  "mk4_3",
+  "mk4_4",
+  "arkusz_m1",
+  "stopka_m1",
+  "nakladka_m1",
+  "arkusz_m2",
+  "stopka_m2",
+  "nakladka_m2",
+  "arkusz_m4",
+  "stopka_m4",
+  "nakladka_m4",
+  "regal_l",
+  "regal_p",
+  "regal_d",
+  "regal_g",
+  "arkusz_r1",
+  "stopka_r1",
+  "nakladka_r1",
+  "arkusz_r2",
+  "stopka_r2",
+  "nakladka_r2",
+  "arkusz_r3",
+  "stopka_r3",
+  "nakladka_r3",
+  "arkusz_r4",
+  "stopka_r4",
+  "nakladka_r4",
+  "arkusz_r5",
+  "stopka_r5",
+  "nakladka_r5",
+  "arkusz_r6",
+  "stopka_r6",
+  "nakladka_r6",
+  "arkusz_r7",
+  "stopka_r7",
+  "nakladka_r7",
+  "polka_1",
+  "polka_2",
+  "polka_3",
+  "polka_4",
+  "arkusz_p4",
+  "stopka_p4",
+  "nakladka_p4",
+  "wydruk_p4"
+ ],
+ "rows": [
+  {
+   "name": "Ładunek",
+   "slider": "ladunek",
+   "range": [
+    0,
+    3000
+   ],
+   "start": 1390,
+   "shownAs": "mass",
+   "value": "{ladunek as mass (kg):2}"
+  },
+  {
+   "name": "Obrót J1",
+   "slider": "j1",
+   "range": [
+    -95,
+    100
+   ],
+   "value": "{j1:0}°"
+  },
+  {
+   "name": "Obrót J2",
+   "slider": "j2",
+   "range": [
+    -150,
+    150
+   ],
+   "value": "{j2:0}°"
+  },
+  {
+   "name": "Oś Z",
+   "slider": "os_z",
+   "range": [
+    -400,
+    400
+   ],
+   "value": "{os_z:0} mm"
+  },
+  {
+   "name": "Powiększenie",
+   "slider": "skala",
+   "range": [
+    0,
+    30
+   ],
+   "start": 10,
+   "step": 1,
+   "value": "{skala:0}x"
+  },
+  {
+   "name": "Rury L1",
+   "value": "{sr1 as stress (MPa):1}",
+   "bar": "sr1 / 150",
+   "warn": "sr1 - 75"
+  },
+  {
+   "name": "Wał J1",
+   "value": "{swal as stress (MPa):1}",
+   "bar": "swal / 276",
+   "warn": "swal - 138"
+  },
+  {
+   "name": "Kolumna",
+   "value": "{skol as stress (MPa):1}",
+   "bar": "skol / 145",
+   "warn": "skol - 72"
+  }
+ ],
+ "charts": [
+  {
+   "name": "Ugięcie tacy",
+   "shownAs": "length (mm)",
+   "x": "ladunek",
+   "label": "Ładunek",
+   "lines": [
+    {
+     "name": "Taca",
+     "y": "w4"
+    },
+    {
+     "name": "Przegub J3",
+     "y": "w3",
+     "dashed": true
+    }
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "plyta_z",
+    "korpus_j1",
+    "przekl_j1",
+    "silnik_j1",
+    "nasada_1",
+    "kolo_j1",
+    "pas_j1",
+    "loz_j1g",
+    "loz_j1d"
+   ],
+   "value": "w1"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "rura_1l",
+    "rura_1p",
+    "plyta_m2",
+    "przekl_j2",
+    "silnik_j2"
+   ],
+   "value": "(w1 + w2) / 2"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "koncowka_1",
+    "nasada_2",
+    "kolo_j2",
+    "pas_j2",
+    "loz_j2g",
+    "loz_j2d"
+   ],
+   "value": "w2"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "rura_2l",
+    "rura_2p",
+    "plyta_m3",
+    "silnik_j3"
+   ],
+   "value": "(w2 + w3) / 2"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "koncowka_2",
+    "kolnierz",
+    "korpus",
+    "kolo_j3",
+    "pas_j3"
+   ],
+   "value": "w3"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "zabierak",
+    "wozek_u"
+   ],
+   "value": "(w3 + w4) / 2"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "belka",
+    "taca_l",
+    "taca_p",
+    "szyna_u",
+    "arkusz_r",
+    "stopka_r",
+    "nakladka_r",
+    "wydruk_r"
+   ],
+   "value": "w4"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "napinacz"
+   ],
+   "value": "wk"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    15
+   ],
+   "parts": [
+    "kolumna",
+    "szyna_z",
+    "siodlo_g",
+    "siodlo_d",
+    "plyta_g"
+   ],
+   "value": "w0"
+  },
+  {
+   "name": "Naprężenie",
+   "shownAs": "stress (MPa)",
+   "range": [
+    0,
+    40
+   ],
+   "parts": [
+    "rura_1l",
+    "rura_1p"
+   ],
+   "value": "sr1"
+  },
+  {
+   "name": "Naprężenie",
+   "shownAs": "stress (MPa)",
+   "range": [
+    0,
+    40
+   ],
+   "parts": [
+    "rura_2l",
+    "rura_2p"
+   ],
+   "value": "sr2"
+  },
+  {
+   "name": "Naprężenie",
+   "shownAs": "stress (MPa)",
+   "range": [
+    0,
+    40
+   ],
+   "parts": [
+    "wal_j1"
+   ],
+   "value": "swal"
+  },
+  {
+   "name": "Naprężenie",
+   "shownAs": "stress (MPa)",
+   "range": [
+    0,
+    40
+   ],
+   "parts": [
+    "wal_j2"
+   ],
+   "value": "swal2"
+  },
+  {
+   "name": "Naprężenie",
+   "shownAs": "stress (MPa)",
+   "range": [
+    0,
+    40
+   ],
+   "parts": [
+    "wal_j3"
+   ],
+   "value": "swal3"
+  },
+  {
+   "name": "Naprężenie",
+   "shownAs": "stress (MPa)",
+   "range": [
+    0,
+    40
+   ],
+   "parts": [
+    "kolumna"
+   ],
+   "value": "skol"
+  }
+ ],
+ "moves": [
+  {
+   "parts": [
+    "plyta_z",
+    "korpus_j1",
+    "przekl_j1",
+    "silnik_j1",
+    "nasada_1",
+    "kolo_j1",
+    "pas_j1",
+    "loz_j1g",
+    "loz_j1d"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-w1 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "rura_1l",
+    "rura_1p",
+    "plyta_m2",
+    "przekl_j2",
+    "silnik_j2"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-(w1 + w2) / 2 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "koncowka_1",
+    "nasada_2",
+    "kolo_j2",
+    "pas_j2",
+    "loz_j2g",
+    "loz_j2d"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-w2 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "rura_2l",
+    "rura_2p",
+    "plyta_m3",
+    "silnik_j3"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-(w2 + w3) / 2 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "koncowka_2",
+    "kolnierz",
+    "korpus",
+    "kolo_j3",
+    "pas_j3"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-w3 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "zabierak",
+    "wozek_u"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-(w3 + w4) / 2 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "belka",
+    "taca_l",
+    "taca_p",
+    "szyna_u",
+    "arkusz_r",
+    "stopka_r",
+    "nakladka_r",
+    "wydruk_r"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-w4 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "napinacz"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-wk * skala"
+   ]
+  },
+  {
+   "parts": [
+    "wal_j1",
+    "pierscien_j1",
+    "kolo_j1m",
+    "oprawa_nakretki",
+    "nakretka",
+    "wozek_zd",
+    "wozek_zg"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-w1 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "wal_j2",
+    "pierscien_j2",
+    "kolo_j2m"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-w2 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "kolo_j3m"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-(w2 + w3) / 2 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "wal_j3",
+    "loz_j3g",
+    "loz_j3d",
+    "silnik_u",
+    "kolo_um",
+    "pas_u"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-w3 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "kolek_1",
+    "kolek_2",
+    "pinda"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-(w3 + w4) / 2 * skala"
+   ]
+  },
+  {
+   "parts": [
+    "rolka_u"
+   ],
+   "by": [
+    "0",
+    "0",
+    "-wk * skala"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+partdown 2
+part "Siodło kolumny" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 80)
+  // why: bryła jest graniastosłupem, więc górne i dolne siodło to ten sam wydruk
+  param wysokosc: length = 90 in 60..90 "Wysokość siodła"
+  param scianka: length = 18 in 10..20 "Ścianka za kolumną"
+  // Kolumna 40 x 80 przylega do dwóch ścian: x = -145 i y = -45
+  sketch obrys on xy {
+    lewy = rect(43, 181, center: [-168.5, -34.5], corner: 4)
+    tyl = rect(105, scianka, center: [-137.5, -45 + scianka / 2 + 0.01], corner: 2)
+    zebro = rect(16, 88, center: [-93, 12], corner: 3)
+    tylny_pas = rect(105, 12, center: [-137.5, 50], corner: 3)
+    o = lewy + tyl + zebro + tylny_pas
+  }
+  bryla = extrude(obrys, wysokosc)
+  naroza = fillet(edges(bryla.sides, concave), 3)
+  // Śruby M6 pionowo przez całą wysokość: tulejują wydruk na ściskanie
+  pionowe = hole(bryla.top, at: [[-180, -12], [-157, -12], [-180, 48], [-157, 48], [-92, -8], [-92, 48]], d: 6.5)
+  // Śruby M6 do rowków kolumny: dwie w boku, jedna w tyle na każdym z dwóch poziomów
+  frame z_boku = place(origin: [-190, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  boczne = hole(z_boku, at: grid(center: [85, wysokosc / 2], count: [2, 2], step: [40, wysokosc - 36]), d: 6.5, depth: 45)
+  frame z_tylu = place(origin: [0, -45 + scianka, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  tylne = hole(z_tylu, at: [[125, 18], [125, wysokosc - 18]], d: 6.5, depth: scianka)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: druk na tylnej ścianie, żeby warstwy leżały w płaszczyźnie zginania kolumny
+  frame print_bed = place(origin: [-137, 56, 40], z: [0, -1, 0], x: [1, 0, 0])
+}

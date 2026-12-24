@@ -1,32 +1,35 @@
-# Plan budowy i testy (v2)
+# Co zmierzyć i kolejność budowy
 
-## Testy
+## Zmierzyć przed zamówieniem
 
-| # | Test | Kryterium | Wynik |
+| # | Co | Przyjęto | Gdzie zmienić |
 |---|---|---|---|
-| 1 | Uniesienie przodu arkusza o 8 mm | ≤ 30 N | **18 N**, spełnione |
-| 2 | Wyciągnięcie arkusza z uniesionym przodem | ≤ 30 N | **15 N**, spełnione |
-| 3 | Moment silnika MK3 przy 300 i 600 obr./min | ≥ 0,13 Nm | |
-| 4 | Prostoliniowość krawędzi blatu i zmiana grubości na 5 m | ≤ 1 mm; więcej wymaga podkładek | |
-| 5 | Ugięcie krawędzi blatu pod 10 kg w połowie między nogami | ≤ 0,5 mm | |
+| 1 | Masa i grubość arkusza | 0,39 kg, 0,5 mm | `arkusz.part` |
+| 2 | Wysokość arkusza MK4 nad blatem | 88 mm | `zloz.py`: T_ST |
+| 3 | Miejsce na nakładkę 1,5 mm nad pierwszymi 11 mm arkusza (linia czyszczenia dyszy) | wolne | `nakladka.part` |
+| 4 | Nogi stołu: przekrój, położenie | 70×70, 250 od krawędzi, x = ±800, ±2400 | `wneka_nog` w `main.asm` |
+| 5 | Prostoliniowość krawędzi blatu | do 1 mm na 2 m | podkładki pod szyny |
+| 6 | Rozstaw śrub przekładni EG17-G5 | 31×31, niepotwierdzony | `rozstaw_srub` w `korpus_j1.part`, `plyta_silnika.part` |
+| 7 | Nakrętka Tr12×3: korpus, kołnierz | Ø22, Ø38 | `oprawa_nakretki.part` |
+| 8 | Moment silnika MK3 przy 300 obr./min | min. 0,20 Nm | przełożenie J1, J2 |
+| 9 | Skład obu zestawów po MK3 | 6 silników, 2 PINDA, koła i paski GT2 | BOM |
 
-## Pomiary przed CAD
-
-1. Blat: długość, głębokość, grubość, materiał, wysokość od podłogi, położenie nóg i belek.
-2. Arkusz: szerokość, głębokość, grubość, **masa**, kształt przodu.
-3. MK4: wysokość stołu nad blatem, wystawanie arkusza w Y210 przed drukarkę, prześwit przodu w Y−4.
-4. Typowa największa wysokość wydruku.
-
-## Etapy
+## Kolejność
 
 | Etap | Zakres | Warunek przejścia dalej |
 |---|---|---|
-| 1 | Pozostałe testy i pomiary | kryteria powyżej |
-| 2 | Prototyp przegubu J2 (40:1) | luz ≤ 0,1°, moment ≥ 6 Nm |
-| 3 | CAD całości na zmierzonych wymiarach | brak kolizji w 3D |
-| 4 | Odcinek szyny 1 m z zaciskiem C na docelowym blacie | ugięcie ≤ 1 mm przy 25 Nm |
-| 5 | Kolumna Z i ramię na odcinku 1 m, jedna drukarka | 20 wymian bez błędu |
-| 6 | Szyna 5 m, oś X | powtarzalność ±0,5 mm na narzędziu |
-| 7 | 4 drukarki, kolejka w ESP32 | 10 cykli na drukarkę pod nadzorem |
+| 1 | Pomiary z tabeli, poprawki modelu | testy w modelu nadal zaliczone |
+| 2 | Stopka z nakładką na jednym arkuszu | 50 uniesień 18 N bez odklejenia, wydruk bez kolizji z dyszą |
+| 3 | Przegub J2 z napędem | luz do 0,1°, moment min. 3 Nm |
+| 4 | Podajnik na stole, ręcznie przy jednej drukarce | 20 wymian bez błędu |
+| 5 | Szyny 1 m, baza, kolumna, ramię | ugięcie zgodne z zakładką „Ugięcie” ±30 % |
+| 6 | Szyny 5 m, cały stół | powtarzalność ±0,5 mm |
 
-Etap 5 sprawdza całą zasadę działania przed zakupem 10 m szyn.
+Instrukcja montażu krok po kroku jest w modelu 3D, zakładka „Build it”.
+
+## Bezpieczeństwo
+
+1. Stół przykręcony do ściany lub podłogi.
+2. Dwa przyciski bezpieczeństwa odcinające napędy, oznaczona strefa 0,8 m przed stołem na całej długości.
+3. Śruba Tr12×3 jest samohamowna z małym zapasem. Sprawdzić opadanie osi Z z ładunkiem po wyłączeniu zasilania. Jeśli opada: hamulec albo druga nakrętka.
+4. Zasilacz 230 V w zamkniętej obudowie z uziemieniem.

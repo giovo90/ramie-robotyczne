@@ -1,0 +1,29 @@
+partdown 2
+part "Kotwa i zderzak osi X" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 80)
+  // Stopa przykręcana do blatu, między szyną a pasem zostaje miejsce na wózek
+  sketch stopa_obrys on xy { o = rect(60, 92, center: [30, 46], corner: 5) }
+  stopa = extrude(stopa_obrys, 10)
+  // Słup zderzaka stoi na osi szyny (y = 30), za jej końcem
+  sketch slup_obrys on xy { o = rect(46, 34, center: [35, 27], corner: 4) }
+  slup = extrude(slup_obrys, 46)
+  stopka_slupa = fillet(edges(slup.sides, stopa.top, concave), 5)
+  // Zacisk końca pasa
+  sketch zacisk_obrys on xy { o = rect(50, 27, center: [35, 57.5], corner: 3) }
+  zacisk = extrude(zacisk_obrys, 24)
+  // Szczelina pasa na wylot, pas napina się ręcznie za koniec i zaciska
+  sketch szczelina on yz(61) { o = rect(15.8, 8, center: [57.5, 4]) }
+  gniazdo = cut(szczelina, depth: 62)
+  // why: koniec pasa zazębia się z odcinkiem 50 mm tego samego pasa, płaskownik 15x2 dociskają trzy śruby M5 we wkładkach
+  docisk = hole(zacisk.top, at: [[20, 57.5], [35, 57.5], [50, 57.5]], d: 6.4, depth: 17)
+  // Wkręty M5 do wkładek w blacie
+  wkrety = hole(stopa.top, at: [[51, 84], [9, 84]], d: 5.5)
+  // Śruba M8 przez cały słup: trzyma go dociśniętego przy uderzeniu
+  sciag = hole(slup.top, at: [36, 27], d: 8.5, counterbore_d: 18, counterbore_depth: 8)
+  gumka = hole(slup.left, at: [-27, 34], d: 6.2, depth: 14)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: druk na boku, uderzenie bazy zgina słup wzdłuż warstw
+  frame print_bed = place(origin: [30, 0, 20], z: [0, 1, 0], x: [1, 0, 0])
+}

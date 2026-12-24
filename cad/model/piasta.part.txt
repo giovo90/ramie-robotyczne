@@ -1,0 +1,13 @@
+partdown 2
+part "Wał drążony" {
+  material "6061-T6"
+  color "#d3d7db"
+  made by saw then turn
+  param dz: length = 30 in 12..40 "Średnica zewnętrzna"
+  param di: length = 20 in 6..30 "Średnica wewnętrzna"
+  param dlugosc: length = 143 in 40..200 "Długość"
+  sketch profil on xy { o = circle(d: dz) - circle(d: di) }
+  rura = extrude(profil, dlugosc)
+  fazy = chamfer(edges(rura.top + rura.bottom, circular), 0.7)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

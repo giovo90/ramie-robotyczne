@@ -1,0 +1,13 @@
+partdown 2
+part "Noga stołu" {
+  material "Pine" (density: 0.00052 g/mm3, modulus: 9000 MPa, yield: 30 MPa)
+  color "#a98354"
+  bought
+  designation "Noga stołu (istnieje)"
+  // rough: przekrój i rozstaw nóg przyjęte, użytkownik podał tylko, że są w głębi
+  param wysokosc: length = 858 in 600..1100 "Wysokość nogi"
+  param bok: length = 70 in 40..120 "Bok przekroju"
+  sketch przekroj on xy { o = rect(bok, bok, corner: 3) }
+  slup = extrude(przekroj, wysokosc)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

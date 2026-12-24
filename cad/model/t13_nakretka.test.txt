@@ -1,0 +1,54 @@
+{
+ "title": "Oprawa nakrętki Z",
+ "format": "3.154",
+ "target": 2,
+ "body": "oprawa_nakretki",
+ "inputs": [],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,1 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,1 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,1 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fgvcb,1,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,1 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,1 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;4wunx:contact=-115.1,-68.1,-90.6,-79 -66,6,-51.9,-40.1 -42,12,-42,12;73q1i:contact=-115.1,-68.1,-115.1,-85 -66,6,-15,6 -42,12,-42,12;9eco7:contact=-115.1,-68.1,-104,-68.1 -66,6,-65,-27 -42,12,-42,-18;plfel:contact=-115.1,-68.1,-77,-68.1 -66,6,-22,6 -42,12,-42,12;y0i09:contact=-115.1,-68.1,-115.1,-105 -66,6,-15,6 -42,12,-42,12;73q1i:material=PETG;plfel:material=6061-T6;#=17kry6t",
+  "touches": "0=0.75;0:73q1i=0.71;1=0.76;1:73q1i=0.71;2=0.9;2:plfel=0.9;3=0.66;3:9eco7=0.47",
+  "strength": "formed=",
+  "answer": "source=dbneyek2166136261;axis=z;solid=194016537;strength=2463737533;up=[0,0,1];asked=3277248820;seconds=35",
+  "edges": "kc7hpu=x -85~-85 -115.1~-68.1 middle min0:-96.1 max0:-73.9,y -46~-46 -66~6 middle min0:-57.1 max0:-34.9,z -42~-42 -42~-42 near min:-42 min:-42|otwor_nakretki hole [0,0,-1] from [-96.1,-57.1,-42] to [-73.9,-34.9,12] 0t7z-lpm3-314-@o8a6"
+ },
+ "partBox": [
+  [-115.1,-66,-42],
+  [-68.1,6,12]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 60,
+ "clamps": [
+  {
+   "name": "Śruba 1",
+   "faces": [
+    "mocowanie hole [1,0,0] from [-102,-4.7,-34.7] to [-77,0.7,-29.3] 0t7z-m3x4-314-1awo-@kz0t"
+   ]
+  },
+  {
+   "name": "Śruba 2",
+   "faces": [
+    "mocowanie hole [1,0,0] from [-102,-4.7,-0.7] to [-77,0.7,4.7] 0t7z-bt4j-314-zf4x-@hd5i"
+   ]
+  },
+  {
+   "name": "Płyta Z",
+   "faces": [
+    "bryla flat [1,0,0] from [-77,-26,-42] to [-77,4,12] 0t7z-o4ff-97-ihr2-@tjjg"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Napęd zablokowany",
+   "faces": [
+    "bryla flat [0,0,-1] from [-115.1,-66,-42] to [-68.1,6,-42] 0t7z-lpm3-67-@1tt1"
+   ],
+   "through": [-85,-46,-42],
+   "newtons": [0,0,300],
+   "supports": false
+  }
+ ]
+}

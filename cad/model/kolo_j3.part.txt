@@ -1,0 +1,23 @@
+partdown 2
+part "Koło zębate J3 z piastą" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 100)
+  // rough: zęby pokazane jako walec; w wydruku profil GT2 80 z
+  param dp: length = 50.93 in 40..60 "Średnica podziałowa"
+  param b: length = 14 in 10..20 "Szerokość wieńca"
+  sketch profil on xy { o = circle(d: dp + 3) }
+  walec = extrude(profil, b)
+  sketch rowek_plan on xy(b - 2) { o = circle(d: dp + 6) - circle(d: dp - 2.2) }
+  rowek = cut(rowek_plan, depth: 7)
+  // Piasta nad wieńcem, dwie śruby M4 w gwintach ścianki wału; środek wału zostaje wolny na przewody
+  sketch piasta_plan on walec.top { o = circle(d: 38) }
+  piasta = extrude(piasta_plan, 12)
+  otwor = hole(piasta.top, at: [0, 0], d: 20.1)
+  frame z_przodu = place(origin: [0, -19, b + 6], z: [0, -1, 0], x: [1, 0, 0])
+  frame z_tylu = place(origin: [0, 19, b + 6], z: [0, 1, 0], x: [-1, 0, 0])
+  sruba_1 = hole(z_przodu, at: [[0, 0]], d: 4.3, depth: 9.5)
+  sruba_2 = hole(z_tylu, at: [[0, 0]], d: 4.3, depth: 9.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

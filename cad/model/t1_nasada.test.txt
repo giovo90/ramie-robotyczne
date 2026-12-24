@@ -1,0 +1,52 @@
+{
+ "title": "Nasada L1",
+ "format": "3.154",
+ "target": 2,
+ "body": "nasada_1",
+ "inputs": [
+  "nasada.wys",
+  "nasada.odstep",
+  "main.l1 + main.l2"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,2 2s0lh,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,1 fdjhg,1,0 fgvcb,1,0 gzfjw,12,0 i9uef,2,0 jexfi,1,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,1 qruhz,4,0 r22xs,3,1 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;24q60:contact=-37,63,-37,-37,63,63 -25.9,25.9,-25.9,25.9,-25.9,25.9 0,40,0,0,40,40;f8gps:contact=-37,63,-37,44.5 -25.9,25.9,-25.9,25.9 0,40,0,0;plfel:contact=-37,63,-37,-36.6 -25.9,25.9,-25.9,15.7 0,40,0,24;r22xs:contact=-37,63,-15,15 -25.9,25.9,-15,15 0,40,0,40;r22xs:material=6061-T6;nasada.wys=40;nasada.odstep=52;main.l1 + main.l2=640;#=rmns1h",
+  "touches": "0=1;0:r22xs=1;1=0",
+  "strength": "formed=",
+  "answer": "source=dbneyek2166136261;axis=z;solid=2880123466;strength=480237990;up=[0,0,1];asked=1450415829;seconds=26",
+  "edges": "m6ctki=x 498~498 -31.65~56.65 near max:56.65 max:56.65,y 0~0 -25.9~25.9 middle min:-25.9 max:25.9,z 20~20 7.35~32.65 middle max:32.65 min:7.35"
+ },
+ "partBox": [
+  [-37,-25.9,0],
+  [63,25.9,40]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600,
+ "clamps": [
+  {
+   "name": "Wał J1",
+   "faces": [
+    "otwor hole [0,0,-1] from [-15.02,-15.05,0] to [15.05,15.04,40] 0t7z-lpm3-307-@segm"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ramię",
+   "faces": [
+    "sruby hole [0,1,0] from [-31.65,-25.9,7.35] to [-26.35,-1,12.65] 0t7z-jq2y-314-dych-evl1-@mvxy",
+    "sruby hole [0,1,0] from [-31.65,1,7.35] to [-26.35,25.9,12.65] 0t7z-zgqg-314-dych-evl1-@mvxy",
+    "sruby hole [0,1,0] from [-31.65,-25.9,27.35] to [-26.35,-1,32.65] 0t7z-f0ke-314-evl1-dych-@l5t9",
+    "sruby hole [0,1,0] from [-31.65,1,27.35] to [-26.35,25.9,32.65] 0t7z-8490-314-evl1-dych-@l5t9",
+    "sruby hole [0,1,0] from [26.35,-25.9,7.35] to [31.65,25.9,12.65] 0t7z-ns0o-313-0hpq-x3fi-@jdco",
+    "sruby hole [0,1,0] from [26.35,-25.9,27.35] to [31.65,25.9,32.65] 0t7z-wfj8-313-3mga-0862-@xojz",
+    "sruby hole [0,1,0] from [51.35,-25.9,7.35] to [56.65,25.9,12.65] 0t7z-wli6-313-0862-3mga-@9ryi",
+    "sruby hole [0,1,0] from [51.35,-25.9,27.35] to [56.65,25.9,32.65] 0t7z-1b0q-313-x3fi-0hpq-@2azl"
+   ],
+   "through": [498,0,20],
+   "newtons": [0,0,-80.8],
+   "supports": false
+  }
+ ]
+}

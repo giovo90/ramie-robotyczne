@@ -1,0 +1,71 @@
+{
+ "title": "Najazd na zderzak",
+ "format": "3.154",
+ "target": 2,
+ "body": "kotwa_p",
+ "inputs": [],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dt1bvoo2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,1 3wxhs,5,0 4wunx,1,0 4xhqn,1,1 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,1,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;32l5x:contact=0,60,0,60 0,92,0,92 0,46,0,0;4xhqn:contact=0,60,0,38 0,92,50,65 0,46,0,3.8;32l5x:material=Plywood;#=1vffj1y",
+  "touches": "0=0;1=0;2=0;3=1;3:32l5x=1;4=0;5=0",
+  "strength": "formed=",
+  "answer": "source=dt1bvoo2166136261;axis=z;solid=4289728686;strength=4080799;up=[0,0,1];asked=133376152;seconds=42",
+  "edges": "lyjtur=z 0~10 0~38 middle min:0 min0:10|stopa flat [0,0,1] from [0,0,10] to [60,92,10] 0t7z-m3x4-37-2ffx-@o883"
+ },
+ "partBox": [
+  [0,0,0],
+  [60,92,46]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Wkręt 1",
+   "faces": [
+    "wkrety hole [0,0,-1] from [48.25,81.25,0] to [53.75,86.75,10] 0t7z-s0yb-314-0btd-@x4yt"
+   ]
+  },
+  {
+   "name": "Wkręt 2",
+   "faces": [
+    "wkrety hole [0,0,-1] from [6.25,81.25,0] to [11.75,86.75,10] 0t7z-m3x4-314-5vsz-@s0tq"
+   ]
+  },
+  {
+   "name": "Śruba M8",
+   "faces": [
+    "sciag hole [0,0,1] from [31.75,22.75,0] to [40.25,31.25,38] 0t7z-m3x4-314-ec79-@h1de"
+   ],
+   "between": {
+    "z": [0,10]
+   }
+  },
+  {
+   "name": "Blat",
+   "faces": [
+    "stopa flat [0,0,-1] from [0,0,0] to [60,49.6,0] 0t7z-m3x4-98-g9hu-@f0w6",
+    "stopa flat [0,0,-1] from [0,65.4,0] to [60,92,0] 0t7z-o4ff-96-ns66-@f0w6"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Baza 23 kg, 0.5 m/s",
+   "faces": [
+    "slup flat [-1,0,0] from [12,14,15] to [12,40,46] 0t7z-lpm3-96-@mgj3"
+   ],
+   "newtons": [700,0,0],
+   "supports": false
+  },
+  {
+   "name": "Napięcie śruby M8",
+   "faces": [
+    "sciag flat [0,0,1] from [27,18,38] to [45,36,38] 0t7z-lpm3-61-@edad"
+   ],
+   "newtons": [0,0,-2500],
+   "supports": false
+  }
+ ]
+}

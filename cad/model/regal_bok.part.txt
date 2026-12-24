@@ -1,0 +1,16 @@
+partdown 2
+part "Bok regału na czyste arkusze" {
+  material "Plywood" (density: 0.00068 g/mm3, modulus: 8000 MPa, yield: 30 MPa)
+  color "#d9b67e"
+  made by cnc_router
+  param poziomy: count = 8 in 2..10 "Liczba arkuszy"
+  param podzialka: length = 25 in 22..40 "Odstęp arkuszy"
+  param pierwszy: length = 88 in 80..150 "Wysokość pierwszego arkusza"
+  let h = pierwszy + poziomy * podzialka + 10
+  // Ścianka 15 mm, arkusz wchodzi 9 mm w rowek
+  sketch obrys on xz { o = rect(258, h, center: [131, h / 2], corner: 3) }
+  sciana = extrude(obrys, 15)
+  sketch rowki on sciana.front { o = repeat(rect(243, 3.5, center: [120.5, 1.5]), at: row(from: [0, pierwszy], to: [0, pierwszy + (poziomy - 1) * podzialka], count: poziomy)) }
+  rowek = cut(rowki, depth: 9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
