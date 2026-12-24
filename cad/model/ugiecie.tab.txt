@@ -18,18 +18,18 @@
   "y3": "y2 + main.l2 * s2",
   "px": "x3 + 190 * c3",
   "py": "y3 + 190 * s3",
-  "f0": "1670 * newtons_per_gram",
-  "f1": "1570 * newtons_per_gram",
-  "f2": "1960 * newtons_per_gram",
+  "f0": "1800 * newtons_per_gram",
+  "f1": "1750 * newtons_per_gram",
+  "f2": "2100 * newtons_per_gram",
   "f3": "ladunek * newtons_per_gram",
-  "f4": "2470 * newtons_per_gram",
-  "f5": "13700 * newtons_per_gram",
-  "rx0": "x3 + 45 * c3",
-  "ry0": "y3 + 45 * s3",
-  "rx1": "x2 + 130 * c2",
-  "ry1": "y2 + 130 * s2",
-  "rx2": "190 * c1",
-  "ry2": "190 * s1",
+  "f4": "2640 * newtons_per_gram",
+  "f5": "14100 * newtons_per_gram",
+  "rx0": "x3 + 46 * c3",
+  "ry0": "y3 + 46 * s3",
+  "rx1": "x2 + 141 * c2",
+  "ry1": "y2 + 141 * s2",
+  "rx2": "150 * c1",
+  "ry2": "150 * s1",
   "rx3": "px",
   "ry3": "py",
   "rx4": "-40",
@@ -51,34 +51,34 @@
   "mx9": "f0 * (rx0 - (-135)) + f1 * (rx1 - (-135)) + f2 * (rx2 - (-135)) + f3 * (rx3 - (-135)) + f4 * (rx4 - (-135)) + f5 * (rx5 - (-135))",
   "my9": "f0 * (ry0 - (140)) + f1 * (ry1 - (140)) + f2 * (ry2 - (140)) + f3 * (ry3 - (140)) + f4 * (ry4 - (140)) + f5 * (ry5 - (140))",
   "kol": "abs(os_z - 109) / 69000",
-  "tz_x": "kol / 193789 * mx0 + 4.285e-08 * mx9",
-  "tz_y": "kol / 696041 * my0 + 4.95e-08 * my9",
-  "t1_x": "tz_x + 1.737e-07 * mx1",
-  "t1_y": "tz_y + 1.737e-07 * my1",
-  "b1": "5.216e-08 * (mx12 * c1 + my12 * s1)",
-  "t1": "1.841e-07 * (my12 * c1 - mx12 * s1)",
+  "tz_x": "kol / 390130 * mx0 + 9.654e-08 * mx9",
+  "tz_y": "kol / 775902 * my0 + 8.26e-08 * my9",
+  "t1_x": "tz_x + 3.424e-07 * mx1",
+  "t1_y": "tz_y + 3.424e-07 * my1",
+  "b1": "5.199e-08 * (mx12 * c1 + my12 * s1)",
+  "t1": "2.678e-07 * (my12 * c1 - mx12 * s1)",
   "g1_x": "b1 * c1 - t1 * s1",
   "g1_y": "b1 * s1 + t1 * c1",
-  "b2": "5.216e-08 * (mx23 * c2 + my23 * s2)",
-  "t2": "1.841e-07 * (my23 * c2 - mx23 * s2)",
+  "b2": "5.199e-08 * (mx23 * c2 + my23 * s2)",
+  "t2": "2.678e-07 * (my23 * c2 - mx23 * s2)",
   "g2_x": "b2 * c2 - t2 * s2",
   "g2_y": "b2 * s2 + t2 * c2",
-  "w0": "0.0027 * (f3 + 21400 * newtons_per_gram)",
-  "w1": "w0 + tz_x * 135 - tz_y * 25 - 115 * 4.95e-08 * my9",
+  "w0": "0.0027 * (f3 + 22400 * newtons_per_gram)",
+  "w1": "w0 + tz_x * 135 - tz_y * 25 - 115 * 8.26e-08 * my9",
   "w2": "w1 + t1_x * x2 + t1_y * y2 + (g1_x * x2 + g1_y * y2) / 2",
-  "t2_x": "t1_x + g1_x + 1.962e-07 * mx2",
-  "t2_y": "t1_y + g1_y + 1.962e-07 * my2",
+  "t2_x": "t1_x + g1_x + 3.354e-07 * mx2",
+  "t2_y": "t1_y + g1_y + 3.354e-07 * my2",
   "w3": "w2 + t2_x * (x3 - x2) + t2_y * (y3 - y2) + (g2_x * (x3 - x2) + g2_y * (y3 - y2)) / 2",
-  "t3_x": "t2_x + g2_x + 1.835e-06 * mx3",
-  "t3_y": "t2_y + g2_y + 1.835e-06 * my3",
+  "t3_x": "t2_x + g2_x + 2.692e-06 * mx3",
+  "t3_y": "t2_y + g2_y + 2.692e-06 * my3",
   "w4": "w3 + t3_x * 190 * c3 + t3_y * 190 * s3",
   "wk": "w3 + t3_x * 320 * c3 + t3_y * 320 * s3",
-  "sr1": "sqrt(mx1^2 + my1^2) / (2 * 2223)",
-  "sr2": "sqrt(mx2^2 + my2^2) / (2 * 2223)",
+  "sr1": "sqrt(mx1^2 + my1^2) / (2 * 2230)",
+  "sr2": "sqrt(mx2^2 + my2^2) / (2 * 2230)",
   "swal": "sqrt(mx1^2 + my1^2) / 2127",
   "swal2": "sqrt(mx2^2 + my2^2) / 2127",
   "swal3": "sqrt(mx3^2 + my3^2) / 684",
-  "skol": "(abs(mx0) * 20 / 193789 + abs(my0) * 40 / 696041)"
+  "skol": "(abs(mx0) * 25 / 390130 + abs(my0) * 40 / 775902)"
  },
  "look": [
   -0.6,
@@ -202,10 +202,10 @@
    "value": "{skala:0}x"
   },
   {
-   "name": "Rury L1",
+   "name": "Profile L1",
    "value": "{sr1 as stress (MPa):1}",
-   "bar": "sr1 / 150",
-   "warn": "sr1 - 75"
+   "bar": "sr1 / 200",
+   "warn": "sr1 - 100"
   },
   {
    "name": "Wał J1",
@@ -216,8 +216,8 @@
   {
    "name": "Kolumna",
    "value": "{skol as stress (MPa):1}",
-   "bar": "skol / 145",
-   "warn": "skol - 72"
+   "bar": "skol / 200",
+   "warn": "skol - 100"
   }
  ],
  "charts": [
@@ -245,7 +245,7 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
     "plyta_z",
@@ -265,11 +265,11 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
-    "rura_1l",
-    "rura_1p",
+    "profil_1l",
+    "profil_1p",
     "plyta_m2",
     "przekl_j2",
     "silnik_j2"
@@ -281,7 +281,7 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
     "koncowka_1",
@@ -298,11 +298,11 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
-    "rura_2l",
-    "rura_2p",
+    "profil_2l",
+    "profil_2p",
     "plyta_m3",
     "silnik_j3"
    ],
@@ -313,7 +313,7 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
     "koncowka_2",
@@ -329,7 +329,7 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
     "zabierak",
@@ -342,7 +342,7 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
     "belka",
@@ -361,7 +361,7 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
     "napinacz"
@@ -373,10 +373,13 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    15
+    25
    ],
    "parts": [
-    "kolumna",
+    "profil_kp",
+    "profil_kt",
+    "blacha_kp",
+    "blacha_kt",
     "szyna_z",
     "siodlo_g",
     "siodlo_d",
@@ -392,8 +395,8 @@
     40
    ],
    "parts": [
-    "rura_1l",
-    "rura_1p"
+    "profil_1l",
+    "profil_1p"
    ],
    "value": "sr1"
   },
@@ -405,8 +408,8 @@
     40
    ],
    "parts": [
-    "rura_2l",
-    "rura_2p"
+    "profil_2l",
+    "profil_2p"
    ],
    "value": "sr2"
   },
@@ -454,7 +457,10 @@
     40
    ],
    "parts": [
-    "kolumna"
+    "profil_kp",
+    "profil_kt",
+    "blacha_kp",
+    "blacha_kt"
    ],
    "value": "skol"
   }
@@ -480,8 +486,8 @@
   },
   {
    "parts": [
-    "rura_1l",
-    "rura_1p",
+    "profil_1l",
+    "profil_1p",
     "plyta_m2",
     "przekl_j2",
     "silnik_j2"
@@ -509,8 +515,8 @@
   },
   {
    "parts": [
-    "rura_2l",
-    "rura_2p",
+    "profil_2l",
+    "profil_2p",
     "plyta_m3",
     "silnik_j3"
    ],

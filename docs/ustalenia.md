@@ -23,6 +23,12 @@ Każdą nową decyzję i daną dopisujemy tutaj.
 | 2026-12-24 | Nogi 70×70, 250 mm od krawędzi, x = ±800 i ±2400 | założenie, do zmierzenia |
 | 2026-12-24 | Narzędzie: podajnik z tacą zamiast zatrzasku na serwie | analiza |
 | 2026-12-24 | Einsy zastąpiona przez TMC2209, bo potrzeba 5 kanałów | analiza |
+| 2026-12-24 | Wydruki: maksymalnie 6 obrysów i 20 % wypełnienia | użytkownik |
+| 2026-12-24 | Wzorniki wiercenia 1:1 z drukarki biurowej, przykładane do profilu | użytkownik |
+| 2026-12-24 | Elementy z blachy w DXF, cięte w firmie laserem | użytkownik |
+| 2026-12-24 | Tylko jeden przekrój profilu aluminiowego | użytkownik |
+| 2026-12-24 | Po każdej zmianie aktualne wszystkie dane, w tym masy i wytrzymałość | użytkownik |
+| 2026-12-24 | Profil 20×40 rowek 6 | analiza |
 
 ## Przebieg
 
@@ -55,7 +61,16 @@ Każdą nową decyzję i daną dopisujemy tutaj.
 7. **Bezpieczeństwo.** Stół z robotem może się przechylić, gdy ktoś siądzie na krawędzi. Dodano mocowanie do ściany lub podłogi.
 8. **Weryfikacja.** 15 testów wytrzymałości, drugi niezależny solver, kolizje po wszystkich poprawkach: [analiza](analiza.md).
 
+### Wersja 4: 20 % wypełnienia, jeden profil, laser, wzorniki
+
+1. **Błąd z v3.** Szyna osi Z leżała na środku boku 80 mm profilu 40×80, a tam nie ma rowka. Nie dało się jej przykręcić nakrętkami młotkowymi, jak zapisano w BOM. Teraz szyna jest przykręcona do gwintów w blasze.
+2. **Profil.** 20×40 zastępuje 40×80 i rury 40×20×2 oraz 20×10×1,5. Kolumna z dwóch profili i jednej blachy skręcałaby się o około 8 mm na końcu ramienia przy wyciąganiu 15 N, dlatego blachy są dwie i tworzą zamkniętą skrzynkę.
+3. **Wydruki.** Po zejściu z 60–100 % na 20 % wypełnienia nie przeszły: siodło 1,8, końcówka 1,7, wspornik X 1,5, kotwa 1,4, a korpus J1 miał 1,9. Poprawki: kanały Ø3, inne ułożenie na stole, klin we wsporniku X, większa oprawa J1, siodło dalej od kolumny.
+4. **Blachy.** Płyta osi Z nie ma już pogłębień, łby śrub chowają się w korpusie J1. Każda blacha to teraz samo cięcie i gwinty.
+5. **Wzorniki.** Otwory w profilach powiększone z 5,3 do 6 mm: wiertło prowadzi się w rowku, a luz wybacza trasowanie z papieru. Oba końce wszystkich czterech profili mają ten sam wzornik.
+6. **Kontrola plików.** Położenia otworów odczytane z gotowego PDF i pola konturów z DXF zgadzają się z modelem (`sprawdz_wzorniki.py`).
+
 ## Otwarte
 
-- Pomiary 1–9 z [planu](plan.md).
+- Pomiary 1–11 z [planu](plan.md).
 - Oprogramowanie.

@@ -9,10 +9,10 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 lr0gy,3,0 lu052,1,1 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,1 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;lu052:contact=-31.5,31.5,-31.5,24 -31.5,31.5,-31.5,31.5 0,32,0,0;r22xs:contact=-31.5,31.5,-10,10 -31.5,31.5,-10,10 0,32,5,32;r22xs:material=6061-T6;wydruk.grams=76.74945;arkusz.grams=2885.449;making=1rvtp54;weighed=13o9hhe,1z0r8wh kpgy7o,m9rfv;#=1yc6wk6",
+  "loads": "source=dvjj9jq2166136261;axis=z;parts=0cgmo,3,0 0yvlh,2,0 1b4jz,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6m6kj,2,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 lr0gy,3,0 lu052,1,1 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,1 rbllg,2,0 rngdq,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;lu052:contact=-31.5,31.5,-31.5,24 -31.5,31.5,-31.5,31.5 0,32,0,0;r22xs:contact=-31.5,31.5,-10,10 -31.5,31.5,-10,10 0,32,5,32;r22xs:material=6061-T6;wydruk.grams=84.57739;arkusz.grams=2885.449;making=1rvtp54;weighed=13o9hhe,1z0r8wh 13utch4,1se9rht;#=13zglsk",
   "touches": "0=0.91;0:r22xs=0.87;1=0",
   "strength": "formed=",
-  "answer": "source=dbneyek2166136261;axis=z;solid=1417956050;strength=480237990;up=[0,0,1];asked=416685391;seconds=14",
+  "answer": "source=dvjj9jq2166136261;axis=z;solid=1417956050;strength=1870283900;up=[0,0,1];asked=416685391;seconds=16",
   "edges": "1d2p9mr=x 111~111 -20.98~20.98 near max:20.98 max:20.98,y 0~0 -20.98~20.98 median min0:-10.05 max:20.98,z -45~-45 0~10 near min:0 min:0|otwor hole [0,0,-1] from [-10.05,-10.05,0] to [10.05,10.05,32] 0t7z-lpm3-305-@segm"
  },
  "partBox": [

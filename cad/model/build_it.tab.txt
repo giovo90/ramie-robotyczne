@@ -31,27 +31,29 @@
    ]
   },
   {
-   "name": "Płyta {material}, 10 mm",
+   "name": "Blacha {material}, 10 mm",
    "parts": [
     "plyta_x.part",
     "plyta_z.part"
    ],
-   "note": "Do cięcia laserem lub wodą, potem gwinty M5 i M4"
+   "note": "Cięcie laserem z plików DXF, potem gwinty M5 i M4"
   },
   {
-   "name": "Rura {material} 40×20×2",
+   "name": "Blacha {material}, 5 mm",
    "parts": [
-    "rura.part",
-    "belka_podajnika.part"
+    "blacha_kolumny.part",
+    "plyta_silnika.part",
+    "zab_tacy.part"
    ],
-   "note": "Razem 2,0 m: 4 × 394 i 1 × 352 mm"
+   "note": "Cięcie laserem z plików DXF, potem gwinty M4"
   },
   {
-   "name": "Rura {material} 20×10×1,5",
+   "name": "Profil {material} 20×40 rowek 6",
    "parts": [
-    "ramie_tacy.part"
+    "profil.part",
+    "profil_ramienia.part"
    ],
-   "note": "Razem 0,75 m"
+   "note": "Jedyny przekrój, razem 4,05 m: 2 × 1060, 4 × 394 i 1 × 352 mm. Zamówić 4,2 m"
   },
   {
    "name": "Rura precyzyjna Ø30/20 i Ø20/12",
@@ -71,19 +73,19 @@
    "note": "Szyny X, wpuszczone od góry i od spodu; razem 20 mm w blacie 32 mm"
   },
   {
-   "name": "Śruba M4×16 ISO 4762 + nakrętka młotkowa M4",
-   "count": 17,
-   "note": "Szyna Z do kolumny"
+   "name": "Śruba M4×16 ISO 4762",
+   "count": 16,
+   "note": "Szyna Z do przedniej blachy kolumny"
   },
   {
    "name": "Śruba M4×14 ISO 4762",
-   "count": 16,
-   "note": "Płyty X do wózków"
+   "count": 24,
+   "note": "Płyty X i płyta Z do wózków"
   },
   {
-   "name": "Śruba M4×10 ISO 4762",
-   "count": 8,
-   "note": "Płyta Z do wózków"
+   "name": "Śruba M5×10 ISO 7380 + podkładka + nakrętka rowkowa M5 (rowek 6)",
+   "count": 48,
+   "note": "Blachy kolumny do profili, 4 Nm"
   },
   {
    "name": "Śruba M6×110 ISO 4762 + nakrętka samohamowna + 2 podkładki",
@@ -91,19 +93,19 @@
    "note": "Siodła do płyt X, na wylot"
   },
   {
-   "name": "Śruba M6×55 ISO 4762 + podkładka + nakrętka młotkowa M6",
+   "name": "Śruba M5×50 ISO 4762 + podkładka + nakrętka rowkowa M5 (rowek 6)",
    "count": 8,
-   "note": "Siodła do boku kolumny"
+   "note": "Siodła do boku kolumny, przez tylną blachę"
   },
   {
-   "name": "Śruba M6×25 ISO 4762 + podkładka + nakrętka młotkowa M6",
-   "count": 4,
+   "name": "Śruba M5×25 ISO 4762 + podkładka + nakrętka rowkowa M5 (rowek 6)",
+   "count": 8,
    "note": "Siodła do tyłu kolumny"
   },
   {
-   "name": "Śruba M8×40 ISO 4762 + podkładka",
-   "count": 4,
-   "note": "Głowice Z do czół kolumny"
+   "name": "Śruba M6×35 ISO 4762 + podkładka",
+   "count": 8,
+   "note": "Głowice Z do czół profili, 8 Nm"
   },
   {
    "name": "Śruba M5×25 ISO 4762 + podkładka",
@@ -136,9 +138,9 @@
    "note": "Kołnierz nakrętki Tr12"
   },
   {
-   "name": "Śruba M5×100 ISO 4762 + nakrętka samohamowna + 2 podkładki",
+   "name": "Śruba M5×100 ISO 4762 + nakrętka samohamowna + 2 podkładki Ø15",
    "count": 24,
-   "note": "Nasady i końcówki, przez obie rury"
+   "note": "Nasady i końcówki, przez oba profile"
   },
   {
    "name": "Śruba M4×30 ISO 4762 + wkładka mosiężna M4×8",
@@ -146,9 +148,9 @@
    "note": "Koła J1 i J2 do nasad"
   },
   {
-   "name": "Śruba M4×55 ISO 4762 + nakrętka samohamowna + podkładka 12",
+   "name": "Śruba M4×10 ISO 4762 + podkładka + nakrętka rowkowa M4 (rowek 6)",
    "count": 8,
-   "note": "Płyty silników J2, J3 przez rury"
+   "note": "Płyty silników J2, J3 w górnych rowkach profili"
   },
   {
    "name": "Śruba M3×14 ISO 4762 + podkładka",
@@ -181,19 +183,19 @@
    "note": "Podajnik do kołnierza J3"
   },
   {
-   "name": "Śruba M4×12 ISO 4762 + nitonakrętka M4",
-   "count": 2,
-   "note": "Belka w korpusie"
+   "name": "Śruba M4×8 ISO 4762 + podkładka + nakrętka rowkowa M4 (rowek 6)",
+   "count": 4,
+   "note": "Belka w korpusie, od spodu"
   },
   {
-   "name": "Śruba M4×12 ISO 4762 + wkładka mosiężna M4×6",
-   "count": 2,
-   "note": "Ramiona tacy"
+   "name": "Śruba M4×16 ISO 4762 + podkładka",
+   "count": 4,
+   "note": "Zęby tacy, z boku w gwint w blasze"
   },
   {
-   "name": "Śruba M3×8 ISO 4762",
+   "name": "Śruba M3×8 ISO 4762 + nakrętka rowkowa M3 (rowek 6)",
    "count": 12,
-   "note": "Szyna MGN12 do belki"
+   "note": "Szyna MGN12 do rowka belki"
   },
   {
    "name": "Śruba M3×10 ISO 4762 + podkładka",
@@ -246,9 +248,14 @@
    "note": "Śruba Z nad i pod łożyskiem dolnym"
   },
   {
-   "name": "Śruba M6×16 + podkładka + nakrętka młotkowa M6",
+   "name": "Śruba M5×16 + podkładka + nakrętka rowkowa M5 (rowek 6)",
    "count": 4,
-   "note": "Szafka do kolumny"
+   "note": "Szafka do kolumny, przez tylną blachę"
+  },
+  {
+   "name": "Śruba M6×16 ISO 4762",
+   "count": 2,
+   "note": "Napinacz do czoła belki"
   },
   {
    "name": "Wkręt do drewna 3,5×16",
@@ -342,7 +349,7 @@
  "tools": [
   "Klucze imbusowe 2–6 mm, 2,5 mm długi 60 mm",
   "Klucz dynamometryczny 2–20 Nm",
-  "Wiertarka i wiertła 3,2 / 4,5 / 5,5 / 8,5 mm",
+  "Wiertarka i wiertła 3,3 / 4,2 / 5 / 6 / 9 mm, gwintowniki M4, M5, M6",
   "Przymiar i struna 6 m",
   "Suwmiarka",
   "Poziomica",
@@ -529,30 +536,49 @@
    ]
   },
   {
-   "title": "Zamontuj kolumnę",
-   "note": "Najpierw górne siodło: M6 w rowkach, 10 Nm.\nDolne siodło dokręć na końcu, po przejechaniu całej szyny. Jego rowki kasują różnicę grubości blatu.\nPion kolumny: 0,5 mm na 1 m.",
+   "title": "Skręć kolumnę na płaskim stole",
+   "note": "Czoła profili zlicuj do kątownika, w rdzeniach M6 na 18 mm.\nWsuń nakrętki rowkowe M5: po 15 w przedni i tylny rowek każdego profilu, w rowki od strony blatu po 4 na siodła.\nBlacha z gwintami M4 idzie na przód. M5×10, 4 Nm, od środka ku końcom.\nW tylnej blasze zostaw wolne 8 fasolek na siodła i 4 otwory na szafkę.",
    "moves": [
     {
-     "add": "kolumna",
+     "add": "blacha_kt",
      "on": "siodlo_g",
      "from": "-y"
+    },
+    {
+     "add": "profil_kp",
+     "on": "blacha_kt",
+     "from": "+x"
+    },
+    {
+     "add": "profil_kt",
+     "on": "blacha_kt",
+     "from": "+x"
+    },
+    {
+     "add": "blacha_kp",
+     "on": "profil_kp",
+     "from": "+x"
     }
    ]
   },
   {
+   "title": "Przykręć kolumnę do siodeł",
+   "note": "Najpierw górne siodło: M5×50 z boku i M5×25 z tyłu, 4 Nm.\nDolne siodło dokręć na końcu, po przejechaniu całej szyny. Fasolki kasują różnicę grubości blatu ±2,5 mm.\nPion kolumny: 0,5 mm na 1 m."
+  },
+  {
    "title": "Przykręć szynę Z",
-   "note": "M4×16 do nakrętek w rowku, 17 sztuk.\nRównoległość do kolumny 0,1 mm.",
+   "note": "16 × M4×16 w gwinty blachy, 2,5 Nm, klej do gwintów.\nProstość sprawdź liniałem: 0,1 mm.",
    "moves": [
     {
      "add": "szyna_z",
-     "on": "kolumna",
+     "on": "blacha_kp",
      "from": "+x"
     }
    ]
   },
   {
    "title": "Załóż wózki i płytę Z",
-   "note": "Śruby M4×10 w pogłębieniach.",
+   "note": "8 × M4×14, łby chowają się potem w korpusie J1.",
    "moves": [
     {
      "add": "wozek_zd",
@@ -589,11 +615,11 @@
   },
   {
    "title": "Zamontuj śrubę Z",
-   "note": "Łożyska 6001 w głowicach, głowice M8×40 do czół kolumny.\nWkręć śrubę w nakrętkę, pierścienie Ø12 po obu stronach dolnego łożyska.\nObrót ręką ma być lekki na całym skoku.",
+   "note": "Łożyska 6001 w głowicach, głowice 8 × M6×35 do czół profili.\nWkręć śrubę w nakrętkę, pierścienie Ø12 po obu stronach dolnego łożyska.\nObrót ręką ma być lekki na całym skoku.",
    "moves": [
     {
      "add": "glowica_zd",
-     "on": "kolumna",
+     "on": "profil_kp",
      "from": "-z"
     },
     {
@@ -609,7 +635,7 @@
     },
     {
      "add": "glowica_zg",
-     "on": "kolumna",
+     "on": "profil_kp",
      "from": "+z"
     },
     {
@@ -724,7 +750,7 @@
   },
   {
    "title": "Złóż ramię L1",
-   "note": "Nasada i końcówka między rurami, 12 × M5×100 na wylot, 5 Nm.\nKoło J1 do nasady 4 × M4×30.\nWał wchodzi w nasadę od dołu, zaciskają go śruby M5.",
+   "note": "Profile wierć według wzorników A4, Ø6.\nPrzed skręceniem wsuń w górny rowek każdego profilu 2 nakrętki M4.\nNasada i końcówka między profilami, 12 × M5×100 na wylot, podkładki Ø15, 4 Nm.\nKoło J1 do nasady 4 × M4×30.\nWał wchodzi w nasadę od dołu, zaciskają go śruby M5.",
    "moves": [
     {
      "add": "kolo_j1",
@@ -737,18 +763,18 @@
      "from": "+z"
     },
     {
-     "add": "rura_1l",
+     "add": "profil_1l",
      "on": "nasada_1",
      "from": "+z"
     },
     {
-     "add": "rura_1p",
+     "add": "profil_1p",
      "on": "nasada_1",
      "from": "+z"
     },
     {
      "add": "koncowka_1",
-     "on": "rura_1l",
+     "on": "profil_1l",
      "from": "+z"
     },
     {
@@ -788,16 +814,16 @@
   },
   {
    "title": "Zamontuj napęd J2",
-   "note": "Płyta silnika na rurach, 4 × M4×55 w fasolkach.\nPrzekładnia wisi między rurami.",
+   "note": "Płyta silnika na profilach, 4 × M4×10 w nakrętki rowkowe, oś 190 mm od J1.\nPrzekładnia wisi między profilami. Pas napinasz, przesuwając całą płytę.",
    "moves": [
     {
      "add": "przekl_j2",
-     "on": "rura_1l",
+     "on": "profil_1l",
      "from": "-z"
     },
     {
      "add": "plyta_m2",
-     "on": "rura_1l",
+     "on": "profil_1l",
      "from": "+z"
     },
     {
@@ -827,18 +853,18 @@
      "from": "+z"
     },
     {
-     "add": "rura_2l",
+     "add": "profil_2l",
      "on": "nasada_2",
      "from": "+z"
     },
     {
-     "add": "rura_2p",
+     "add": "profil_2p",
      "on": "nasada_2",
      "from": "+z"
     },
     {
      "add": "koncowka_2",
-     "on": "rura_2l",
+     "on": "profil_2l",
      "from": "+z"
     },
     {
@@ -878,16 +904,16 @@
   },
   {
    "title": "Zamontuj J3",
-   "note": "Wał Ø20 od góry przez łożyska w kołnierz, zacisk kołnierza M4 dociągnij.\nKoło J3: 2 × M4×16 w gwinty wału, nie dłuższe, środkiem idą przewody.\nPas GT2 400 mm.",
+   "note": "Wał Ø20 od góry przez łożyska w kołnierz, zacisk kołnierza M4 dociągnij.\nKoło J3: 2 × M4×16 w gwinty wału, nie dłuższe, środkiem idą przewody.\nPłyta silnika: oś 170 mm od J2, pas GT2 400 mm napinasz, przesuwając płytę.",
    "moves": [
     {
      "add": "silnik_j3",
-     "on": "rura_2l",
+     "on": "profil_2l",
      "from": "-z"
     },
     {
      "add": "plyta_m3",
-     "on": "rura_2l",
+     "on": "profil_2l",
      "from": "+z"
     },
     {
@@ -919,7 +945,7 @@
   },
   {
    "title": "Złóż podajnik",
-   "note": "Belka i ramiona tacy wchodzą w gniazda korpusu.\nSzyna MGN12: 12 × M3×8, prosto z osią belki.\nPas GT2 zaciśnij w zabieraku.",
+   "note": "Belka: 4 × M4×8 od spodu w nakrętki rowkowe. Zęby tacy: 4 × M4×16 z boku.\nSzyna MGN12: 12 × M3×8 w nakrętki w rowku od strony pasa, prosto z belką.\nNapinacz: 2 × M6×16 w czoło belki. Pas GT2 zaciśnij w zabieraku.",
    "moves": [
     {
      "add": "korpus",
@@ -944,7 +970,7 @@
     {
      "add": "szyna_u",
      "on": "belka",
-     "from": "+z"
+     "from": "+y"
     },
     {
      "add": "wozek_u",
@@ -1002,11 +1028,11 @@
   },
   {
    "title": "Powieś szafkę elektroniki",
-   "note": "4 × M6×16 do rowków kolumny.\nPrzewody J2, J3 i podajnika prowadź przez wały drążone, z zapasem na ±170°.",
+   "note": "4 × M5×16 przez tylną blachę do rowków kolumny.\nPrzewody J2, J3 i podajnika prowadź przez wały drążone, z zapasem na ±170°.",
    "moves": [
     {
      "add": "szafka",
-     "on": "kolumna",
+     "on": "blacha_kt",
      "from": "-x"
     }
    ]
@@ -1275,7 +1301,7 @@
   },
   {
    "title": "Sprawdź mechanikę bez prądu",
-   "note": "Przesuń ręką X na całej długości: brak zacięć na złączach szyn.\nPodnieś i opuść Z śrubą na pełny skok.\nObróć J1, J2, J3 do zderzaków programowych i sprawdź przewody.\nDopiero potem dokręć dolne siodło.\nStępij krawędzie blach i rur."
+   "note": "Przesuń ręką X na całej długości: brak zacięć na złączach szyn.\nPodnieś i opuść Z śrubą na pełny skok.\nObróć J1, J2, J3 do zderzaków programowych i sprawdź przewody.\nDopiero potem dokręć dolne siodło.\nStępij krawędzie blach i profili."
   },
   {
    "title": "Pierwsze uruchomienie z napędami",
@@ -1285,23 +1311,23 @@
  "making": [
   {
    "parts": [
-    "belka_podajnika.part"
+    "profil_ramienia.part"
    ],
    "inputs": [
     "method = Saw"
    ],
    "steps": [
     {
-     "title": "Wywierć i nagwintuj 12 × M3",
-     "note": "Podziałka 25 mm, pierwszy otwór 63 mm od końca przy korpusie.\nWiertło 2,5 mm, gwintownik M3. Ścianka ma 2 mm, dokręcaj lekko.",
+     "title": "Wywierć 12 otworów Ø6 na wylot",
+     "note": "Naklej wzornik A4 na oba końce, zakładka CZOŁO do uciętego końca.\nWiertarka stołowa, rowek prowadzi wiertło.\nCztery takie same profile.",
      "do": [
       {
        "tool": "drill",
-       "on": "sruby_szyny"
+       "on": "dol"
       },
       {
-       "tool": "tap",
-       "on": "sruby_szyny"
+       "tool": "drill",
+       "on": "gora"
       }
      ]
     }

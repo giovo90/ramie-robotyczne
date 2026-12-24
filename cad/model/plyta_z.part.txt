@@ -2,13 +2,13 @@ partdown 2
 part "Płyta wózków osi Z" {
   material "6061-T6"
   color "#c4c9cf"
-  made by machine
+  made by laser then thread
   // Początek: oś J1, z = 0 na płaszczyźnie roboczej narzędzia
   param grubosc: length = 10 in 6..12 "Grubość płyty"
   sketch obrys on yz(-77) { o = rect(100, 162, center: [28, -10], corner: 5) }
   plyta = extrude(obrys, grubosc)
-  // Dwa wózki HGH15CA, rozstaw 100 mm, oś szyny y = +25 względem J1
-  sruby_wozkow = hole(plyta.right, at: [[12, -73], [38, -73], [12, -47], [38, -47], [12, 27], [38, 27], [12, 53], [38, 53]], d: 4.5, counterbore_d: 8, counterbore_depth: 4.5)
+  // Dwa wózki HGH15CA, rozstaw 100 mm, oś szyny y = +25 względem J1; łby śrub chowają się w korpusie J1
+  sruby_wozkow = hole(plyta.right, at: [[12, -73], [38, -73], [12, -47], [38, -47], [12, 27], [38, 27], [12, 53], [38, 53]], d: 4.5)
   // Korpus J1, śruby M5
   sruby_korpusu = hole(plyta.right, at: [[-13, -78], [-13, -10], [-13, 13], [64, -78], [64, -10], [64, 13]], thread: "M5")
   // Oprawa nakrętki Tr12

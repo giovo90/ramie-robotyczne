@@ -2,7 +2,7 @@ partdown 2
 part "Przykładowy wydruk" {
   material "PLA"
   color "#6fae4a"
-  made by print
+  made by print(walls: 2, infill: 20)
   sketch s on xy { o = gear(28, module: 2.5) - circle(d: 24) }
   zebnik = extrude(s, 16)
   sketch h on xy { o = circle(d: 40) - circle(d: 24) }

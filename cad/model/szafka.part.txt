@@ -9,7 +9,7 @@ part "Obudowa elektroniki" {
   pudlo = extrude(obrys, 190)
   sketch wneka on pudlo.left { o = rect(100, 180, center: [0, 95], corner: 3) }
   wnetrze = cut(wneka, depth: 56)
-  mocowanie = hole(pudlo.right, at: [[-20, 30], [20, 30], [-20, 160], [20, 160]], d: 6.5)
+  mocowanie = hole(pudlo.right, at: [[-30, 20], [30, 20], [-30, 180], [30, 180]], d: 5.5)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

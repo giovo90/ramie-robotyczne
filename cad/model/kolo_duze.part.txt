@@ -2,7 +2,7 @@ partdown 2
 part "Koło zębate drukowane" {
   material "PETG"
   color "#1c9c8c"
-  made by print(walls: 6, infill: 60)
+  made by print(walls: 6, infill: 20)
   // rough: zęby pokazane jako walec; w wydruku profil HTD3M 90 z lub GT2 80 z
   param dp: length = 85.94 in 30..120 "Średnica podziałowa"
   param b: length = 22 in 8..30 "Szerokość"

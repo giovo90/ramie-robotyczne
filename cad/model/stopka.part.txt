@@ -2,7 +2,7 @@ partdown 2
 part "Stopka arkusza" {
   material "ASA" (density: 0.00107 g/mm3, modulus: 2000 MPa, yield: 40 MPa)
   color "#1c9c8c"
-  made by print(walls: 5, infill: 60)
+  made by print(walls: 6, infill: 20)
   // why: stopka jest pod arkuszem, bo głowica MK4 wystaje przed stół; nad arkusz wystaje tylko stalowa nakładka 1 mm
   param szerokosc: length = 140 in 100..200 "Szerokość stopki"
   // Belka przed krawędzią arkusza

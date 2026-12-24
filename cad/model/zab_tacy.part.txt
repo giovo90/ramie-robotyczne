@@ -1,0 +1,14 @@
+partdown 2
+part "Ząb tacy" {
+  material "6061-T6"
+  color "#aab2ba"
+  made by laser then thread
+  // Początek: koniec w korpusie, x w stronę drukarki, z = 0 w osi zęba
+  param dlugosc: length = 336 in 200..400 "Długość"
+  param grubosc: length = 5 in 4..8 "Grubość blachy"
+  sketch obrys on xz(-grubosc / 2) { o = polygon([[0, -10], [dlugosc - 12, -10], [dlugosc, 2], [dlugosc, 10], [0, 10]]) }
+  zab = extrude(obrys, grubosc)
+  // Gwinty M4 w blasze, śruby wchodzą od boku korpusu
+  sruby = hole(zab.front, at: [[7, 0], [21, 0]], thread: "M4")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

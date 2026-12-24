@@ -1,0 +1,74 @@
+{
+ "title": "Blacha kolumny pod szyną Z",
+ "format": "3.154",
+ "target": 2,
+ "maxDeflection_mm": 0.2,
+ "body": "blacha_kp",
+ "inputs": [
+  "blacha_kolumny.grubosc",
+  "main.l1 + main.l2"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=dvjj9jq2166136261;axis=z;parts=0cgmo,3,0 0yvlh,1,0 1b4jz,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6m6kj,2,0 6sczk,2,0 73q1i,2,2 7zrrg,6,2 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gy98h,4,0 gzfjw,12,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,1 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,1 ugom3,1,1 vec3i,3,2 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;73q1i:contact=0,5,0,0,5,5 -37,37,-37,-37,37,37 -530,530,-134,64,-44,154;7zrrg:contact=0,5,5,5,5,5 -37,37,-17,-17,17,17 -530,530,31.3,131.3,92.7,192.7;fdjhg:contact=0,5,0,5 -37,37,-37,-19 -530,530,80,134;m6rk6:contact=0,5,5,5 -37,37,-7.5,7.5 -530,530,-500,500;u58u5:contact=0,5,0,5 -37,37,-37,37 -530,530,-530,-530;ugom3:contact=0,5,0,5 -37,37,-37,37 -530,530,530,530;vec3i:contact=0,5,0,0,0,0 -37,37,-37,20,-20,37 -530,530,-530,-530,530,530;vec3i:material=6063-T66;blacha_kolumny.grubosc=5;main.l1 + main.l2=640;#=1b97inf",
+  "touches": "0=1;0:vec3i=1;1=1;1:m6rk6=1;2=1;2:m6rk6=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=dvjj9jq2166136261;axis=z;solid=1688964008;strength=3673184331;up=[0,0,1];asked=2000334455;seconds=10",
+  "edges": "bcqzjn=x 5~5 5~5 near min:5 min:5,y 6~6 -37~37 median min0:27.25 max1:1.65,z 425~425 -530~530 median min0:427.25 max2:391.65|profile_p hole [-1,0,0] from [0,27.25,427.25] to [5,32.75,432.75] 0t7z-t3yp-285-6jqh-kck2-@lqxu|szyna hole [-1,0,0] from [0,-1.65,448.35] to [5,1.65,451.65] 0t7z-sj1n-314-b4cu-jisn-@pzla|szyna hole [-1,0,0] from [0,-1.65,388.35] to [5,1.65,391.65] 0t7z-uqli-314-jisn-vh4k-@hv39;4m18le=x 5~5 5~5 near min:5 min:5,y 6~6 -37~37 near max0:1.65 min1:27.25,z 325~325 -530~530 near min0:328.35 max2:271.65|szyna hole [-1,0,0] from [0,-1.65,328.35] to [5,1.65,331.65] 0t7z-eneh-314-b4cu-lg5w-@pdc4|profile_p hole [-1,0,0] from [0,27.25,347.25] to [5,32.75,352.75] 0t7z-7x8w-285-l1yw-if6t-@pb09|szyna hole [-1,0,0] from [0,-1.65,268.35] to [5,1.65,271.65] 0t7z-hgkk-314-jisn-d7k9-@qyln"
+ },
+ "partBox": [
+  [0,-37,-530],
+  [5,37,530]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Śruby w rowkach profili",
+   "faces": [
+    "profile_l hole [-1,0,0] from [0,-32.75,-507.75] to [5,-27.25,-502.25] 0t7z-dz20-285-3bik-upme-@ugrx",
+    "profile_l hole [-1,0,0] from [0,-32.75,-417.75] to [5,-27.25,-412.25] 0t7z-w8mx-285-upme-ts1h-@quwm",
+    "profile_l hole [-1,0,0] from [0,-32.75,-337.75] to [5,-27.25,-332.25] 0t7z-o87e-285-k49d-3bik-@vaz3",
+    "profile_l hole [-1,0,0] from [0,-32.75,-257.75] to [5,-27.25,-252.25] 0t7z-4u77-285-upme-j49a-@aq6w",
+    "profile_l hole [-1,0,0] from [0,-32.75,-172.75] to [5,-27.25,-167.25] 0t7z-28m4-285-k49d-upme-@v5cx",
+    "profile_l hole [-1,0,0] from [0,-32.75,7.25] to [5,-27.25,12.75] 0t7z-u7zx-285-grjn-j49a-@s9l6",
+    "profile_l hole [-1,0,0] from [0,-32.75,187.25] to [5,-27.25,192.75] 0t7z-4gem-285-q3m1-bvpz-@ws9f",
+    "profile_l hole [-1,0,0] from [0,-32.75,267.25] to [5,-27.25,272.75] 0t7z-3mo7-285-bvpz-grjn-@dxvw",
+    "profile_l hole [-1,0,0] from [0,-32.75,347.25] to [5,-27.25,352.75] 0t7z-7x8w-285-q3m1-a860-@gqf9",
+    "profile_l hole [-1,0,0] from [0,-32.75,427.25] to [5,-27.25,432.75] 0t7z-t3yp-285-5ql6-bvpz-@or66",
+    "profile_l hole [-1,0,0] from [0,-32.75,502.25] to [5,-27.25,507.75] 0t7z-d6td-285-a860-bvpz-@jp9s",
+    "profile_p hole [-1,0,0] from [0,27.25,-507.75] to [5,32.75,-502.25] 0t7z-dz20-285-hea7-x3i1-@a2ch",
+    "profile_p hole [-1,0,0] from [0,27.25,-417.75] to [5,32.75,-412.25] 0t7z-w8mx-285-x3i1-j4z0-@76kq",
+    "profile_p hole [-1,0,0] from [0,27.25,-337.75] to [5,32.75,-332.25] 0t7z-o87e-285-3ss2-hea7-@bp8z",
+    "profile_p hole [-1,0,0] from [0,27.25,-257.75] to [5,32.75,-252.25] 0t7z-4u77-285-x3i1-j9eh-@suvg",
+    "profile_p hole [-1,0,0] from [0,27.25,-172.75] to [5,32.75,-167.25] 0t7z-28m4-285-3ss2-x3i1-@9drh",
+    "profile_p hole [-1,0,0] from [0,27.25,7.25] to [5,32.75,12.75] 0t7z-u7zx-285-j9eh-vbse-@5rw6",
+    "profile_p hole [-1,0,0] from [0,27.25,187.25] to [5,32.75,192.75] 0t7z-4gem-285-l1yw-kck2-@a7yn",
+    "profile_p hole [-1,0,0] from [0,27.25,267.25] to [5,32.75,272.75] 0t7z-3mo7-285-kck2-vbse-@pn6g",
+    "profile_p hole [-1,0,0] from [0,27.25,347.25] to [5,32.75,352.75] 0t7z-7x8w-285-l1yw-if6t-@pb09",
+    "profile_p hole [-1,0,0] from [0,27.25,427.25] to [5,32.75,432.75] 0t7z-t3yp-285-6jqh-kck2-@lqxu",
+    "profile_p hole [-1,0,0] from [0,27.25,502.25] to [5,32.75,507.75] 0t7z-d6td-285-if6t-kck2-@xli4"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wózek górny",
+   "faces": [
+    "blacha flat [1,0,0] from [5,-37,-530] to [5,37,530] 0t7z-lpm3-99-@rfhn"
+   ],
+   "spot": [5,6,425],
+   "newtons": [524,0,-59],
+   "supports": false
+  },
+  {
+   "name": "Wózek dolny",
+   "faces": [
+    "blacha flat [1,0,0] from [5,-37,-530] to [5,37,530] 0t7z-lpm3-99-@rfhn"
+   ],
+   "spot": [5,6,325],
+   "newtons": [-524,0,-59],
+   "supports": false
+  }
+ ]
+}

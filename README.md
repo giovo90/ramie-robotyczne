@@ -2,7 +2,7 @@
 
 Robot SCARA na szynie 5 m, który obsługuje cztery drukarki Prusa MK4: zdejmuje arkusz z wydrukiem, odkłada go na końcu stołu i zakłada czysty.
 
-**Status:** projekt v3 gotowy do sprawdzenia na prawdziwych wymiarach. Nic nie zostało zbudowane. Oprogramowanie w następnym etapie.
+**Status:** projekt v4 gotowy do sprawdzenia na prawdziwych wymiarach. Nic nie zostało zbudowane. Oprogramowanie w następnym etapie.
 
 ![Cykl wymiany](cad/animacja/podglad.jpg)
 
@@ -12,6 +12,8 @@ Robot SCARA na szynie 5 m, który obsługuje cztery drukarki Prusa MK4: zdejmuje
 | Animacja | [cykl.mp4](cad/animacja/cykl.mp4) |
 | Rysunek złożeniowy | [PDF, 3 × A1](cad/rysunki/rysunek_zlozeniowy.pdf), DXF w [cad/rysunki](cad/rysunki) |
 | BOM | [tabela](cad/bom/bom.md), [XLSX](cad/bom/bom.xlsx), [CSV](cad/bom/bom.csv) |
+| Blachy do lasera | [DXF 1:1](cad/dxf), [lista zamówienia](cad/dxf/zamowienie.md), [XLSX](cad/dxf/zamowienie.xlsx) |
+| Wzorniki wiercenia | [PDF A4, 1:1](cad/wzorniki/wzorniki_A4.pdf) |
 | Analiza wytrzymałości | [docs/analiza.md](docs/analiza.md) |
 | Pliki do wykonania | [STEP](cad/step), [STL](cad/stl), [3MF](cad/3mf) |
 
@@ -21,7 +23,9 @@ Robot SCARA na szynie 5 m, który obsługuje cztery drukarki Prusa MK4: zdejmuje
 | Zasięg | 600 mm w głąb stołu, 200 mm przed krawędź |
 | Ruch pionowy | ±400 mm od środka blatu |
 | Ładunek | wydruk 1 kg + arkusz 0,39 kg |
-| Masa jezdna | około 22 kg bez ładunku |
+| Masa jezdna | 22,4 kg bez ładunku |
+| Profil aluminiowy | jeden przekrój: 20×40 rowek 6, razem 4,05 m |
+| Wydruki | maks. 6 obrysów, 20 % wypełnienia, razem 7,8 kg |
 | Sterowanie | ESP32-S3 |
 
 - [Konstrukcja](docs/koncept.md)
@@ -30,4 +34,4 @@ Robot SCARA na szynie 5 m, który obsługuje cztery drukarki Prusa MK4: zdejmuje
 - [Ustalenia i przebieg analizy](docs/ustalenia.md)
 - [Narzędzia do przeliczenia modelu](cad/tools/README.md)
 
-Poprzednie wersje: [v2, koncept na szynie](https://github.com/giovo90/ramie-robotyczne/tree/6c92ebf), [v1, ramię stacjonarne](https://github.com/giovo90/ramie-robotyczne/tree/37171292976488a13d111c6c0ab64164f710d62c). Projekt powiązany: [mk4-print-remover](https://github.com/giovo90/mk4-print-remover).
+Poprzednie wersje: [v3, profil 40×80 i rury](https://github.com/giovo90/ramie-robotyczne/tree/12f237c), [v2, koncept na szynie](https://github.com/giovo90/ramie-robotyczne/tree/6c92ebf), [v1, ramię stacjonarne](https://github.com/giovo90/ramie-robotyczne/tree/37171292976488a13d111c6c0ab64164f710d62c). Projekt powiązany: [mk4-print-remover](https://github.com/giovo90/mk4-print-remover).

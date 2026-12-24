@@ -10,7 +10,7 @@ part "Płyta wózków osi X" {
   // Dwa wózki HGH15CA, rozstaw 200 mm
   sruby_wozkow = hole(plyta.top, at: [[-248, 17], [-222, 17], [-248, 43], [-222, 43], [-48, 17], [-22, 17], [-48, 43], [-22, 43]], d: 4.5)
   // Siodło kolumny, śruby M6
-  sruby_siodla = hole(plyta.top, at: [[-180, -12], [-157, -12], [-180, 48], [-157, 48], [-92, -8], [-92, 48]], d: 6.5)
+  sruby_siodla = hole(plyta.top, at: [[-185, -12], [-166, -12], [-185, 48], [-166, 48], [-92, -8], [-92, 48]], d: 6.5)
   // Wspornik silnika X, śruby M5
   sruby_silnika = hole(plyta.top, at: [[-262, -22], [-206, -22], [-262, 56], [-206, 56]], thread: "M5")
   // Uchwyt prowadnika kablowego

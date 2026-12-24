@@ -2,7 +2,7 @@ partdown 2
 part "Koło zębate J3 z piastą" {
   material "PETG"
   color "#1c9c8c"
-  made by print(walls: 6, infill: 100)
+  made by print(walls: 6, infill: 20)
   // rough: zęby pokazane jako walec; w wydruku profil GT2 80 z
   param dp: length = 50.93 in 40..60 "Średnica podziałowa"
   param b: length = 14 in 10..20 "Szerokość wieńca"

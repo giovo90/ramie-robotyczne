@@ -6,12 +6,12 @@ part "Płyta silnika na ramieniu" {
   param grubosc: length = 5 in 3..8 "Grubość"
   // rough: rozstaw otworów przekładni EG17-G5 niepotwierdzony; zmierzyć i wpisać (okrąg 28 mm = 19.8)
   param rozstaw_srub: length = 31 in 19.8..31 "Rozstaw śrub silnika lub przekładni"
-  // Leży na obu rurach, silnik wisi pod nią między rurami
+  // Leży na obu profilach, silnik wisi pod nią; śruby M4 w nakrętkach rowkowych, pas napina się przesuwając całą płytę
   sketch obrys on xy {
     plyta = rect(74, 92, corner: 5)
     osrodek = circle(d: 23)
     silnik = repeat(circle(d: 3.4), at: grid(center: [0, 0], count: [2, 2], step: [rozstaw_srub, rozstaw_srub]))
-    napinanie = repeat(slot(from: [-5, 0], to: [5, 0], width: 4.4), at: grid(center: [0, 0], count: [2, 2], step: [54, 72]))
+    napinanie = repeat(circle(d: 4.5), at: grid(center: [0, 0], count: [2, 2], step: [54, 72]))
     o = plyta - osrodek - silnik - napinanie
   }
   plyta = extrude(obrys, grubosc)

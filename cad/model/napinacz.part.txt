@@ -2,14 +2,13 @@ partdown 2
 part "Napinacz pasa posuwu" {
   material "PETG"
   color "#1c9c8c"
-  made by print(walls: 5, infill: 100)
-  // Wkładka w koniec belki 40x20, oś rolki M3 wystaje w bok
-  sketch wklad_obrys on yz(-20) { o = rect(35.6, 15.6, corner: 1) }
-  wklad = extrude(wklad_obrys, 20)
+  made by print(walls: 6, infill: 20)
+  // Płytka na czole belki 20x40, dwie śruby M6 w rdzenie profilu, oś rolki M3 wystaje w bok
   sketch lico_obrys on yz { o = rect(56, 20, center: [8, 0], corner: 2) }
   lico = extrude(lico_obrys, 5)
   sketch ucho_obrys on xz(-36) { o = rect(20, 18, center: [-5, 2], corner: 3) }
   ucho = extrude(ucho_obrys, 2.5)
+  do_belki = hole(lico.right, at: [[-10, 0], [10, 0]], d: 6.4)
   os = hole(ucho.back, at: [8, 4], d: 3.2, depth: 10)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(origin: [5, 0, 0], z: [1, 0, 0])

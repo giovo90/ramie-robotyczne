@@ -1,0 +1,51 @@
+{
+ "title": "Profil ramienia L1",
+ "format": "3.154",
+ "target": 2,
+ "body": "profil_1l",
+ "inputs": [
+  "profil_ramienia.rozstaw"
+ ],
+ "partMaterial": "6063-T66",
+ "madeFor": {
+  "loads": "source=d124erc52166136261;axis=z;parts=0cgmo,3,1 0yvlh,2,0 1b4jz,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6m6kj,2,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,1 f8gps,2,1 fdjhg,1,0 fgvcb,1,0 gy98h,3,0 gzfjw,12,0 i9uef,2,0 jexfi,2,1 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,1;0cgmo:contact=-37,357,289.6,350.4 -10,10,-10,-5.6 0,40,0,0;evy5w:contact=-37,357,153,227 -10,10,-10,10 0,40,40,40;f8gps:contact=-37,357,-37,44.5 -10,10,-10,8.5 0,40,0,0;jexfi:contact=-37,357,-37,63 -10,10,-10,-10 0,40,0,40;zjm2x:contact=-37,357,257,357 -10,10,-10,-10 0,40,0,40;profil_ramienia.rozstaw=320;#=gv47rl",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1712664275;yield=200",
+  "answer": "source=d124erc52166136261;axis=z;solid=360049517;strength=1361218617;up=[0,0,1];asked=2895669960;seconds=118",
+  "edges": "1suyote=x 497~497 263.35~351.65 near max:351.65 max:351.65,y 0~0 -3.8~3.8 middle min:-3.8 max:3.8,z 20~20 7.35~32.65 middle max0:17.4 min1:22.6|pret flat [0,0.71,0.71] from [-37,-6.6,14] to [357,-3.2,17.4] 0t7z-b0ih-141-6qig-68an-@rub0|pret flat [0,0.71,-0.71] from [-37,-6.6,22.6] to [357,-3.2,26] 0t7z-c520-141-0wdc-pehh-@7r66"
+ },
+ "partBox": [
+  [-37,-10,0],
+  [357,10,40]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Nasada J1",
+   "faces": [
+    "dol hole [0,1,0] from [-32,-3.8,7] to [-26,3.8,13] 0t7z-kip0-218-3mga-x3fi-@liv4",
+    "gora hole [0,1,0] from [-32,-3.8,27] to [-26,3.8,33] 0t7z-kip0-218-0hpq-0862-@tkb6",
+    "dol hole [0,1,0] from [26,-3.8,7] to [32,3.8,13] 0t7z-qfq7-218-x3fi-evl1-@i993",
+    "gora hole [0,1,0] from [26,-3.8,27] to [32,3.8,33] 0t7z-qfq7-218-0862-dych-@1fe1",
+    "dol hole [0,1,0] from [51,-3.8,7] to [57,3.8,13] 0t7z-c87e-218-3mga-evl1-@8an2",
+    "gora hole [0,1,0] from [51,-3.8,27] to [57,3.8,33] 0t7z-c87e-218-0hpq-dych-@otn8"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Połowa obciążenia",
+   "faces": [
+    "dol hole [0,1,0] from [346,-3.8,7] to [352,3.8,13] 0t7z-v3ar-218-oevs-m8yp-@k6mz",
+    "gora hole [0,1,0] from [346,-3.8,27] to [352,3.8,33] 0t7z-v3ar-218-6exo-j485-@q8dx",
+    "dol hole [0,1,0] from [288,-3.8,7] to [294,3.8,13] 0t7z-742g-218-m8yp-0nmy-@t5ys",
+    "gora hole [0,1,0] from [288,-3.8,27] to [294,3.8,33] 0t7z-742g-218-j485-xiwe-@prsu",
+    "dol hole [0,1,0] from [263,-3.8,7] to [269,3.8,13] 0t7z-vbsd-218-oevs-0nmy-@9z6d",
+    "gora hole [0,1,0] from [263,-3.8,27] to [269,3.8,33] 0t7z-vbsd-218-6exo-xiwe-@capn"
+   ],
+   "through": [497.35,0,20],
+   "newtons": [0,0,-43.3],
+   "supports": false
+  }
+ ]
+}

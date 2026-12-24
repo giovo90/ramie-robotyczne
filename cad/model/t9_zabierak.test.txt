@@ -6,10 +6,10 @@
  "inputs": [],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,1 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,1 6h3qv,4,0 6sczk,2,2 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 aefe6,1,0 bi98u,2,0 envbe,1,1 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gzfjw,12,1 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,1 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,1 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;2s0lh:contact=-14,27,-14,27 -62,62,-20,20 -39,-15,-39,-34;5d0gz:contact=-14,27,-14,27 -62,62,-6,6 -39,-15,-34,-26;6sczk:contact=-14,27,11,11,23,23 -62,62,-56,44,-44,56 -39,-15,-23,-23,-15,-15;envbe:contact=-14,27,13,21 -62,62,-38,-30 -39,-15,-39,-16;gzfjw:contact=-14,27,4.5,27 -62,62,-62,62 -39,-15,-15,-15;mx32g:contact=-14,27,-14,22.7 -62,62,-13.5,13.5 -39,-15,-31,-21;tm3f4:contact=-14,27,-14,27 -62,62,27,33 -39,-15,-39,-34.4;mx32g:material=1055 steel;#=s6zhl4",
-  "touches": "0=0;1=0.44;1:mx32g=0.34;2=1;2:6sczk=1",
+  "loads": "source=dvjj9jq2166136261;axis=z;parts=0cgmo,3,0 0yvlh,2,0 1b4jz,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,1 6h3qv,4,0 6m6kj,2,0 6sczk,2,2 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,0 aefe6,1,0 bi98u,2,0 envbe,1,1 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 gzfjw,12,1 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,1 o01s2,1,0 or6v6,12,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,1 u58u5,1,0 ugom3,1,0 vec3i,3,1 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;5d0gz:contact=-14,27,-14,27 -62,62,4,16 -39,-15,-34,-26;6sczk:contact=-14,27,11,11,23,23 -62,62,-56,44,-44,56 -39,-15,-23,-23,-15,-15;envbe:contact=-14,27,13,21 -62,62,-38,-30 -39,-15,-39,-16;gzfjw:contact=-14,27,4.5,27 -62,62,-62,62 -39,-15,-15,-15;mx32g:contact=-14,27,-14,22.7 -62,62,-3.5,23.5 -39,-15,-31,-21;tm3f4:contact=-14,27,-14,27 -62,62,27,33 -39,-15,-39,-34.4;vec3i:contact=-14,27,-14,27 -62,62,-20,20 -39,-15,-39,-34;mx32g:material=1055 steel;#=10tvw7p",
+  "touches": "0=0;1=0.43;1:mx32g=0.33;2=1;2:6sczk=1",
   "strength": "formed=",
-  "answer": "source=dbneyek2166136261;axis=z;solid=4287836234;strength=1045815115;up=[0,0,1];asked=1707959408;seconds=12",
+  "answer": "source=dvjj9jq2166136261;axis=z;solid=3452976573;strength=1816080216;up=[0,0,1];asked=3442074535;seconds=18",
   "edges": "27pu8j=x 17~17 13~21 middle min:13 max:21,y 0~0 -54~54 median max0:-29.9 max:54,z -9~-9 -21~-15 near max:-15 max:-15|pinda hole [0,0,-1] from [12.9,-38.1,-21] to [21.1,-29.9,-15] 0t7z-lpm3-230-@bzxz"
  },
  "partBox": [
@@ -23,10 +23,10 @@
   {
    "name": "Śruby M3",
    "faces": [
-    "sruby_wozka hole [0,0,-1] from [-11.7,-11.7,-21] to [-8.3,-8.3,-15] 0t7z-lbb2-314-pq2a-p6ss-@e8xd",
-    "sruby_wozka hole [0,0,-1] from [-11.7,8.3,-21] to [-8.3,11.7,-15] 0t7z-bkrc-314-djpv-89xz-@252b",
-    "sruby_wozka hole [0,0,-1] from [8.3,-11.7,-21] to [11.7,-8.3,-15] 0t7z-em1k-314-djpv-89xz-@zrh6",
-    "sruby_wozka hole [0,0,-1] from [8.3,8.3,-21] to [11.7,11.7,-15] 0t7z-seke-314-pq2a-p6ss-@nx3w"
+    "sruby_wozka hole [0,0,-1] from [-11.7,-1.7,-21] to [-8.3,1.7,-15] 0t7z-kx01-314-kayn-zm29-@e8xd",
+    "sruby_wozka concave [0,0,-1] from [-11.35,21,-21] to [-8.63,21.7,-15] 0t7z-o4ff-116-lg9g-@252b",
+    "sruby_wozka hole [0,0,-1] from [8.3,-1.7,-21] to [11.7,1.7,-15] 0t7z-rmna-314-kqei-zm29-@zrh6",
+    "sruby_wozka hole [0,0,-1] from [8.3,18.3,-21] to [11.7,21.7,-15] 0t7z-eww0-314-kayn-kqei-@nx3w"
    ]
   },
   {

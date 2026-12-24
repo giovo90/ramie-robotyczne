@@ -2,7 +2,7 @@ partdown 2
 part "Końcówka ramienia z łożyskami" {
   material "PETG"
   color "#e07b39"
-  made by print(walls: 6, infill: 80)
+  made by print(walls: 6, infill: 20)
   // Początek: oś następnego przegubu, ramię przychodzi z -x
   // why: rury idą po obu stronach łożysk i przejmują zginanie, wydruk pracuje tylko na docisk
   param odstep: length = 52 in 48..60 "Odstęp między rurami"
@@ -15,5 +15,8 @@ part "Końcówka ramienia z łożyskami" {
   przelot = hole(rdzen.top, at: [0, 0], d: loz - 5)
   sruby = hole(rdzen.front, at: [[29, 10], [29, wys - 10], [-29, 10], [-29, wys - 10], [-54, 10], [-54, wys - 10]], d: 5.3)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [-13, 0, 0], z: [0, 0, 1])
+  // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc w tym miejscu ścianka jest pełna. Kanały zostają puste
+  zbrojenie = hole(rdzen.front, at: [[25.5, 35], [25.5, 5], [25.5, 20], [33.5, 20], [33.5, 35], [33.5, 5], [-25.5, 35], [-25.5, 5], [-25.5, 20], [-33.5, 20], [-33.5, 35], [-33.5, 5]], d: 3)
+  // why: druk na boku, żeby docisk łożyska działał wzdłuż warstw
+  frame print_bed = place(origin: [-13, -26, 20], z: [0, 1, 0], x: [1, 0, 0])
 }

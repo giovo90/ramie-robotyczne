@@ -2,7 +2,7 @@ partdown 2
 part "Wspornik silnika X" {
   material "PETG"
   color "#e07b39"
-  made by print(walls: 6, infill: 100)
+  made by print(walls: 6, infill: 20)
   // Stopa leży na płycie wózków (z = 0 to wierzch płyty), śruby M5
   sketch stopa_obrys on xy { o = rect(74, 94, center: [-235, 17], corner: 5) }
   stopa = extrude(stopa_obrys, 16)
@@ -12,6 +12,9 @@ part "Wspornik silnika X" {
   // Podcięcie nad szyną: poniżej z = -19 ściana zaczyna się na y = 41
   sketch podciecie_obrys on xy(-19) { o = rect(80, 9, center: [-309, 36.5]) }
   podciecie = cut(podciecie_obrys, depth: 20)
+  // Klin przy krawędzi stopy, tam pas wyrywa ścianę
+  sketch klin_obrys on yz(-272) { o = polygon([[46, 14], [64, 14], [64, 18], [48, 40], [46, 40]]) }
+  klin = extrude(klin_obrys, 5)
   // Żebro usztywniające
   sketch zebro_obrys on xy { o = rect(12, 80, center: [-238, 8]) }
   zebro = extrude(zebro_obrys, 47)
@@ -22,5 +25,7 @@ part "Wspornik silnika X" {
   silnik = hole(sciana.back, at: grid(center: [306, 12], count: [2, 2], step: [47.14, 47.14]), d: 5.2)
   rolki = hole(sciana.back, at: [[334, -23], [278, -23]], d: 5.2)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc w tym miejscu ścianka jest pełna. Kanały zostają puste
+  zbrojenie = hole(sciana.back, at: [[262, 18], [262, 26], [262, 34], [262, 42]], d: 3)
   frame print_bed = place(origin: [-255, 48, 20], z: [0, -1, 0], x: [1, 0, 0])
 }

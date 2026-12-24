@@ -10,61 +10,61 @@ Generowany przez `tools/bom.py` z modelu. Wersja z polem na ceny: [bom.xlsx](bom
 | 2 | Szyna HGR15, 2000 mm | 2 | HIWIN HGR15 lub zamiennik, końce szlifowane do łączenia | kupić | złącza przesunięte względem siebie o 1 m |
 | 3 | Szyna HGR15, 1000 mm | 1 | HIWIN HGR15 lub zamiennik, podziałka 60 | kupić | oś Z |
 | 4 | Wózek HGH15CA | 6 | klasa C, lekkie napięcie wstępne (Z0/ZA) | kupić | 4 na X, 2 na Z |
-| 5 | Płyta wózków X | 2 | aluminium 6061-T6, 276×94×10, cięcie laserem lub wodą, gwinty M5 i M4 | zlecić | dwie takie same |
-| 6 | Siodło kolumny | 2 | PETG, 6 obrysów, 80 % | druk | dwa takie same; dolne przesuwne w rowkach |
-| 7 | Kolumna 40×80, L = 1060 mm | 1 | profil konstrukcyjny 40×80, rowek 8, gwinty M8 w czołach | kupić | długość 1060 ±1, czoła prostopadłe |
-| 8 | Głowica górna osi Z | 1 | PETG, 5 obrysów, 50 % | druk |  |
-| 9 | Głowica dolna osi Z | 1 | PETG, 5 obrysów, 50 % | druk |  |
+| 5 | Płyta wózków X | 2 | aluminium 6061-T6, 276×94×10, cięcie laserem z DXF, gwinty M5 i M4 | zlecić | dwie takie same |
+| 6 | Siodło kolumny | 2 | PETG, 6 obrysów, 20 % | druk | dwa takie same; dolne ustawia się w fasolkach blachy |
+| 7 | Profil 20×40, L = 1060 mm (kolumna) | 2 | profil konstrukcyjny 20×40 rowek 6, gwinty M6 w rdzeniach obu czół | ciąć | cały robot z jednego przekroju: razem 4,05 m, zamówić 4,2 m |
+| 8 | Głowica górna osi Z | 1 | PETG, 6 obrysów, 20 % | druk |  |
+| 9 | Głowica dolna osi Z | 1 | PETG, 6 obrysów, 20 % | druk |  |
 | 10 | Śruba Tr12×3, L = 1100 mm | 1 | stal, walcowana, końce bez obróbki | kupić | prostość min. 0,3 mm/m |
 | 11 | Nakrętka Tr12×3 z kołnierzem | 1 | brąz, korpus Ø22, kołnierz Ø38 | kupić | zmierzyć przed drukiem oprawy (poz. 25) |
 | 12 | Sprzęgło 5/12, Ø22×25 | 1 | zaciskowe | kupić |  |
-| 13 | Wspornik silnika X | 1 | PETG, 6 obrysów, 100 % | druk |  |
+| 13 | Wspornik silnika X | 1 | PETG, 6 obrysów, 20 % | druk |  |
 | 14 | Silnik X: NEMA23 z enkoderem | 1 | pętla zamknięta, min. 1,2 Nm, wał Ø8, korpus do 80 mm | kupić | ze sterownikiem STEP/DIR 24–48 V |
 | 15 | Koło HTD5M, 20 z, pas 15, otwór 8 | 1 | aluminium, 2 wkręty dociskowe | kupić | Ø podziałowa 31,83 |
 | 16 | Rolka gładka Ø22, otwór 5, pas 15 | 2 | łożyskowana, z kołnierzami | kupić | opasanie koła X |
 | 17 | Pas HTD5M-15 otwarty, z kordem stalowym | 1 | 5,6 m | kupić | w tym 2 odcinki po 50 mm do zacisków |
-| 18 | Kotwa pasa i zderzak | 2 | PETG, 6 obrysów, 80 % | druk | lewa i prawa (lustro) |
+| 18 | Kotwa pasa i zderzak | 2 | PETG, 6 obrysów, 20 % | druk | lewa i prawa (lustro) |
 | 19 | Koryto kabla, 2500 mm | 2 | PVC ok. 40×25 | kupić | pod blatem, prowadnik kablowy leży w środku |
 | 20 | Szafka elektroniki | 1 | ASA, 3 obrysy, 20 % | druk |  |
-| 21 | Płyta osi Z | 1 | aluminium 6061-T6, 162×100×10, gwinty M5, pogłębienia M4 | zlecić |  |
-| 22 | Korpus J1 | 1 | PETG, 6 obrysów, 80 % | druk | druk na boku |
+| 21 | Płyta osi Z | 1 | aluminium 6061-T6, 162×100×10, cięcie laserem z DXF, gwinty M5 | zlecić |  |
+| 22 | Korpus J1 | 1 | PETG, 6 obrysów, 20 % | druk | druk na boku |
 | 23 | Łożysko 6806-2RS | 4 | 30×42×7 | kupić | J1 i J2 |
 | 24 | Łożysko 6804-2RS | 2 | 20×32×7 | kupić | J3 |
-| 25 | Oprawa nakrętki Z | 1 | PETG, 6 obrysów, 80 % | druk | druk na boku |
+| 25 | Oprawa nakrętki Z | 1 | PETG, 6 obrysów, 20 % | druk | druk na boku |
 | 26 | Łożysko 6001-2RS | 2 | 12×28×8 | kupić | śruba Z |
 | 27 | Silnik NEMA17 z MK3 | 5 | silniki X, Y, E z dwóch zestawów | MK3 | J1, J2, J3, Z, posuw; 1 zostaje na zapas |
 | 28 | Przekładnia planetarna 5:1 | 2 | StepperOnline EG17-G5, wał 8 | kupić | zmierzyć rozstaw śrub i wpisać w rozstaw_srub (poz. 22 i 36) |
 | 29 | Koło HTD3M, 20 z, pas 15, otwór 8 | 2 | aluminium | kupić | J1, J2 |
 | 30 | Pas zamknięty HTD3M 339-3M-15 | 1 | 113 z | kupić | C = 80,0 mm |
 | 31 | Pas zamknięty HTD3M 435-3M-15 | 1 | 145 z | kupić | C = 130,7 mm |
-| 32 | Nasada ramienia | 2 | PETG, 6 obrysów, 80 % | druk |  |
-| 33 | Końcówka ramienia L1 (gniazda 6806) | 1 | PETG, 6 obrysów, 80 % | druk |  |
-| 34 | Końcówka ramienia L2 (gniazda 6804) | 1 | PETG, 6 obrysów, 80 % | druk |  |
-| 35 | Rura ramienia 40×20×2, L = 394 mm | 4 | aluminium 6060-T6 | ciąć | L1: silnik 190 mm od osi, L2: 170 mm |
-| 36 | Płyta silnika J2 | 1 | aluminium 6061-T6, 92×74×5 | zlecić |  |
-| 37 | Płyta silnika J3 | 1 | aluminium 6061-T6, 92×74×4 | zlecić |  |
+| 32 | Nasada ramienia | 2 | PETG, 6 obrysów, 20 % | druk |  |
+| 33 | Końcówka ramienia L1 (gniazda 6806) | 1 | PETG, 6 obrysów, 20 % | druk |  |
+| 34 | Końcówka ramienia L2 (gniazda 6804) | 1 | PETG, 6 obrysów, 20 % | druk |  |
+| 35 | Profil 20×40, L = 394 mm (ramię) | 4 | ten sam profil, 12 otworów Ø6 na wylot | ciąć | cztery takie same, wiercić według wzorników A4 |
+| 36 | Płyta silnika J2 i J3 | 2 | aluminium 6061-T6, 92×74×5, cięcie laserem z DXF | zlecić | dwie takie same; J2: 190 mm od osi J1, J3: 170 mm od osi J2 |
+| 37 | Blacha kolumny | 2 | aluminium 6061-T6, 1060×74×5, cięcie laserem z DXF, 16 gwintów M4 w jednej sztuce | zlecić | dwie takie same, przód i tył kolumny |
 | 38 | Wał J1 Ø30/20, L = 145 mm | 1 | rura precyzyjna, Ø30 h7 | ciąć | środkiem idą przewody |
 | 39 | Wał J2 Ø30/20, L = 112 mm | 1 | rura precyzyjna, Ø30 h7 | ciąć |  |
 | 40 | Wał J3 Ø20/12, L = 132 mm | 1 | rura precyzyjna Ø20 h7, 2 gwinty M4 w ściance | ciąć |  |
-| 41 | Koło HTD3M, 90 z, pas 15 | 2 | PETG, 6 obrysów, 60 % | druk | J1, J2 |
+| 41 | Koło HTD3M, 90 z, pas 15 | 2 | PETG, 6 obrysów, 20 % | druk | J1, J2 |
 | 42 | Pierścień zaciskowy Ø30 | 2 | stal, dwudzielny | kupić | kasuje luz osiowy J1, J2 |
 | 43 | Koło GT2, 16 z, otwór 5 | 2 | z osi X i Y MK3 | MK3 | J3, posuw |
 | 44 | Pas zamknięty GT2-6, 400 mm | 1 | 200 z | kupić | C = 150,6 mm |
-| 45 | Koło J3 GT2, 80 z, z piastą | 1 | PETG, 6 obrysów, 100 % | druk |  |
-| 46 | Kołnierz J3 (ISO 9409-1-50-4-M6) | 1 | PETG, 6 obrysów, 80 % | druk | przyłącze innych narzędzi |
-| 47 | Korpus podajnika | 1 | PETG, 6 obrysów, 60 % | druk |  |
-| 48 | Belka podajnika 40×20×2, L = 352 mm | 1 | aluminium 6060-T6 | ciąć | 12 otworów M3 pod szynę |
+| 45 | Koło J3 GT2, 80 z, z piastą | 1 | PETG, 6 obrysów, 20 % | druk |  |
+| 46 | Kołnierz J3 (ISO 9409-1-50-4-M6) | 1 | PETG, 6 obrysów, 20 % | druk | przyłącze innych narzędzi |
+| 47 | Korpus podajnika | 1 | PETG, 6 obrysów, 20 % | druk |  |
+| 48 | Profil 20×40, L = 352 mm (belka) | 1 | ten sam profil, 2 gwinty M6 w jednym czole | ciąć | bez wiercenia, szyna MGN12 na nakrętkach w rowku |
 | 49 | Szyna MGN12, 300 mm | 1 | podziałka 25 | kupić | posuw |
 | 50 | Wózek MGN12H | 1 | rozstaw śrub 20×20 | kupić |  |
-| 51 | Ramię tacy 20×10×1,5, L = 336 mm | 2 | aluminium 6060-T6 | ciąć |  |
-| 52 | Zabierak | 1 | PETG, 6 obrysów, 100 % | druk |  |
+| 51 | Ząb tacy | 2 | aluminium 6061-T6, 336×20×5, cięcie laserem z DXF, 2 gwinty M4 | zlecić | dwa takie same |
+| 52 | Zabierak | 1 | PETG, 6 obrysów, 20 % | druk |  |
 | 53 | Kołek Ø8 ze stożkiem | 2 | stal, toczony | zlecić | wchodzi od dołu w stopkę arkusza |
-| 54 | Napinacz posuwu | 1 | PETG, 5 obrysów, 100 % | druk |  |
+| 54 | Napinacz posuwu | 1 | PETG, 6 obrysów, 20 % | druk |  |
 | 55 | Rolka GT2 na łożysku | 1 | 2 × 623-2RS z podkładkami | kupić |  |
 | 56 | Pas GT2-6 otwarty | 1 | 0,85 m, z osi X MK3 | MK3 | posuw |
 | 57 | Czujnik PINDA | 1 | z MK3 | MK3 | wykrywa arkusz na tacy |
 | 58 | Arkusz stalowy PEI | 12 | po 1 na drukarkę + do 8 czystych | jest / dokupić | minimum 5, układ mieści 12 |
-| 59 | Stopka arkusza | 12 | ASA, 5 obrysów, 60 % | druk | po 1 na arkusz |
+| 59 | Stopka arkusza | 12 | ASA, 6 obrysów, 20 % | druk | po 1 na arkusz |
 | 60 | Nakładka stopki | 12 | stal sprężynowa 1.4310, 1 mm, 35×120 | zlecić | po 1 na arkusz, klejona do arkusza |
 | 61 | Bok regału | 2 | sklejka 15 mm, frezowanie | zlecić | lewy i prawy |
 | 62 | Łącznik regału | 2 | sklejka 15 mm | ciąć |  |
@@ -76,31 +76,31 @@ Generowany przez `tools/bom.py` z modelu. Wersja z polem na ceny: [bom.xlsx](bom
 |---|---|---|---|---|---|
 | 101 | Śruba M4×20 ISO 4762 | 166 |  | kupić | szyny X do blatu: po 50 + 33 otwory na stronę |
 | 102 | Wkładka gwintowana do drewna M4×10 (typ E) | 166 |  | kupić | szyny X, wpuszczone od góry i od spodu; razem 20 mm w blacie 32 mm |
-| 103 | Śruba M4×16 ISO 4762 + nakrętka młotkowa M4 | 17 |  | kupić | szyna Z do kolumny |
-| 104 | Śruba M4×14 ISO 4762 | 16 |  | kupić | płyty X do wózków |
-| 105 | Śruba M4×10 ISO 4762 | 8 |  | kupić | płyta Z do wózków |
+| 103 | Śruba M4×16 ISO 4762 | 16 |  | kupić | szyna Z do przedniej blachy kolumny |
+| 104 | Śruba M4×14 ISO 4762 | 24 |  | kupić | płyty X i płyta Z do wózków |
+| 105 | Śruba M5×10 ISO 7380 + podkładka + nakrętka rowkowa M5 (rowek 6) | 48 |  | kupić | blachy kolumny do profili, 4 Nm |
 | 106 | Śruba M6×110 ISO 4762 + nakrętka samohamowna + 2 podkładki | 12 |  | kupić | siodła do płyt X, na wylot |
-| 107 | Śruba M6×55 ISO 4762 + podkładka + nakrętka młotkowa M6 | 8 |  | kupić | siodła do boku kolumny |
-| 108 | Śruba M6×25 ISO 4762 + podkładka + nakrętka młotkowa M6 | 4 |  | kupić | siodła do tyłu kolumny |
-| 109 | Śruba M8×40 ISO 4762 + podkładka | 4 |  | kupić | głowice Z do czół kolumny |
+| 107 | Śruba M5×50 ISO 4762 + podkładka + nakrętka rowkowa M5 (rowek 6) | 8 |  | kupić | siodła do boku kolumny, przez tylną blachę |
+| 108 | Śruba M5×25 ISO 4762 + podkładka + nakrętka rowkowa M5 (rowek 6) | 8 |  | kupić | siodła do tyłu kolumny |
+| 109 | Śruba M6×35 ISO 4762 + podkładka | 8 |  | kupić | głowice Z do czół profili, 8 Nm |
 | 110 | Śruba M5×25 ISO 4762 + podkładka | 4 |  | kupić | wspornik silnika X do płyty |
 | 111 | Śruba M5×25 ISO 4762 + nakrętka samohamowna | 4 |  | kupić | silnik X do wspornika |
 | 112 | Śruba M5×40 ISO 4762 + nakrętka samohamowna | 2 |  | kupić | osie rolek X |
 | 113 | Śruba M5×20 ISO 4762 | 5 |  | kupić | korpus J1 do płyty Z |
 | 114 | Śruba M5×30 ISO 4762 | 2 |  | kupić | oprawa nakrętki do płyty Z |
 | 115 | Śruba M3×16 ISO 4762 + wkładka mosiężna M3 | 2 |  | kupić | kołnierz nakrętki Tr12 |
-| 116 | Śruba M5×100 ISO 4762 + nakrętka samohamowna + 2 podkładki | 24 |  | kupić | nasady i końcówki, przez obie rury |
+| 116 | Śruba M5×100 ISO 4762 + nakrętka samohamowna + 2 podkładki Ø15 | 24 |  | kupić | nasady i końcówki, przez oba profile |
 | 117 | Śruba M4×30 ISO 4762 + wkładka mosiężna M4×8 | 8 |  | kupić | koła J1 i J2 do nasad |
-| 118 | Śruba M4×55 ISO 4762 + nakrętka samohamowna + podkładka 12 | 8 |  | kupić | płyty silników J2, J3 przez rury |
+| 118 | Śruba M4×10 ISO 4762 + podkładka + nakrętka rowkowa M4 (rowek 6) | 8 |  | kupić | płyty silników J2, J3 w górnych rowkach profili |
 | 119 | Śruba M3×14 ISO 4762 + podkładka | 4 |  | kupić | przekładnia J1 |
 | 120 | Śruba M3×10 ISO 4762 | 12 |  | kupić | przekładnia J2, silnik J3, silnik posuwu |
 | 121 | Śruba M3×14 ISO 4762 (klucz min. 60 mm) | 4 |  | kupić | silnik Z, od dołu głowicy |
 | 122 | Śruba M4×16 ISO 4762 | 2 |  | kupić | koło J3 do wału |
 | 123 | Śruba M4×25 ISO 4762 + nakrętka samohamowna | 1 |  | kupić | zacisk kołnierza J3 |
 | 124 | Śruba M6×20 ISO 4762 + wkładka mosiężna M6×10 | 4 |  | kupić | podajnik do kołnierza J3 |
-| 125 | Śruba M4×12 ISO 4762 + nitonakrętka M4 | 2 |  | kupić | belka w korpusie |
-| 126 | Śruba M4×12 ISO 4762 + wkładka mosiężna M4×6 | 2 |  | kupić | ramiona tacy |
-| 127 | Śruba M3×8 ISO 4762 | 12 |  | kupić | szyna MGN12 do belki |
+| 125 | Śruba M4×8 ISO 4762 + podkładka + nakrętka rowkowa M4 (rowek 6) | 4 |  | kupić | belka w korpusie, od spodu |
+| 126 | Śruba M4×16 ISO 4762 + podkładka | 4 |  | kupić | zęby tacy, z boku w gwint w blasze |
+| 127 | Śruba M3×8 ISO 4762 + nakrętka rowkowa M3 (rowek 6) | 12 |  | kupić | szyna MGN12 do rowka belki |
 | 128 | Śruba M3×10 ISO 4762 + podkładka | 4 |  | kupić | zabierak do wózka MGN12 |
 | 129 | Śruba M3×20 ISO 4762 + 2 nakrętki | 1 |  | kupić | oś rolki posuwu |
 | 130 | Śruba M3×8 z niskim łbem ISO 7380 + wkładka mosiężna M3×5 | 48 |  | kupić | nakładki do stopek, 4 na arkusz |
@@ -111,7 +111,8 @@ Generowany przez `tools/bom.py` z modelu. Wersja z polem na ceny: [bom.xlsx](bom
 | 135 | Płaskownik stalowy 15×2×60 | 2 |  | kupić | docisk pasa |
 | 136 | Odbój gumowy M6, Ø20 | 2 |  | kupić | zderzaki końców X |
 | 137 | Pierścień zaciskowy Ø12 | 2 |  | kupić | śruba Z nad i pod łożyskiem dolnym |
-| 138 | Śruba M6×16 + podkładka + nakrętka młotkowa M6 | 4 |  | kupić | szafka do kolumny |
+| 138 | Śruba M5×16 + podkładka + nakrętka rowkowa M5 (rowek 6) | 4 |  | kupić | szafka do kolumny, przez tylną blachę |
+| 142 | Śruba M6×16 ISO 4762 | 2 |  | kupić | napinacz do czoła belki |
 | 139 | Wkręt do drewna 3,5×16 | 20 |  | kupić | koryta kabla |
 | 140 | Wkręt do drewna 4×35 | 24 |  | kupić | regał i półki |
 | 141 | Kątownik stalowy 100×100 z kołkami i śrubami | 4 |  | kupić | stół do ściany lub podłogi, żeby się nie przechylił |

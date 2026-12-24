@@ -2,16 +2,16 @@ partdown 2
 part "Zabierak arkusza" {
   material "PETG"
   color "#1c9c8c"
-  made by print(walls: 6, infill: 100)
-  // Początek: środek wózka MGN12, z = 0 to spód arkusza
+  made by print(walls: 6, infill: 20)
+  // Początek: oś narzędzia; wózek MGN12 stoi 10 mm w bok, nad rowkiem belki, z = 0 to spód arkusza
   sketch plyta_obrys on xy(-21) { o = rect(28, 40, center: [0, 0], corner: 3) + rect(20, 124, center: [17, 0], corner: 4) + rect(26, 15, center: [0, 28.5], corner: 2) }
   plyta = extrude(plyta_obrys, 6)
   // Zacisk pasa GT2 przy boku belki
-  sketch zacisk_obrys on xy(-39) { o = rect(18, 13, center: [-4, 29.5], corner: 2) }
+  sketch zacisk_obrys on xy(-39) { o = rect(18, 11.5, center: [-4, 30.25], corner: 2) }
   zacisk = extrude(zacisk_obrys, 19)
   sketch rowek_pasa on xz(-26.5) { o = rect(30, 1.8, center: [0, -34.9]) }
   pas = cut(rowek_pasa, depth: 9.5)
-  sruby_wozka = hole(plyta.top, at: grid(center: [0, 0], count: [2, 2], step: [20, 20]), d: 3.4)
+  sruby_wozka = hole(plyta.top, at: grid(center: [0, 10], count: [2, 2], step: [20, 20]), d: 3.4)
   // Kołki stalowe 8 mm i czujnik PINDA
   kolki = hole(plyta.top, at: [[17, -50], [17, 50]], d: 8)
   pinda = hole(plyta.top, at: [17, -34], d: 8.2)

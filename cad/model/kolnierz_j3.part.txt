@@ -2,7 +2,7 @@ partdown 2
 part "Kołnierz narzędzia ISO 9409-1-50" {
   material "PETG"
   color "#1c9c8c"
-  made by print(walls: 6, infill: 80)
+  made by print(walls: 6, infill: 20)
   // why: układ ISO 9409-1-50-4-M6 pozwala zakładać inne narzędzia
   sketch talerz_obrys on xy { o = circle(d: 63) }
   talerz = extrude(talerz_obrys, 10)

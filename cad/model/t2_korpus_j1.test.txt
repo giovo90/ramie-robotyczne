@@ -9,14 +9,14 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,1 1b4jz,1,0 24q60,4,0 2s0lh,1,0 2u7fn,10,2 321ip,8,0 32l5x,1,0 3wxhs,5,1 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,1 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gzfjw,12,0 i9uef,2,1 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 or6v6,12,0 plfel,1,1 qruhz,4,0 r22xs,3,1 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;0cgmo:contact=-67,40,-31,31 -110,72,-31,31 -86,23,-58.5,-50.5;2u7fn:contact=-67,40,-21,-21,21,21 -110,72,-21,-21,21,21 -86,23,-50,16,-43,23;3wxhs:contact=-67,40,-21.1,21.1 -110,72,-101.1,-58.9 -86,23,-80,-16;9eco7:contact=-67,40,-67,-66 -110,72,-65,-27 -86,23,-50,-18;fdjhg:contact=-67,40,-67,-67 -110,72,-66,6 -86,23,-42,12;i9uef:contact=-67,40,-21,21 -110,72,-101,-59 -86,23,-40,23;plfel:contact=-67,40,-67,-67 -110,72,-22,72 -86,23,-86,23;r22xs:contact=-67,40,-21.1,21.1 -110,72,-21.1,21.1 -86,23,-58,23;plfel:material=6061-T6;r22xs:material=6061-T6;main.l1 + main.l2=640;korpus_j1.d_oprawy=80;#=4funr1",
-  "touches": "0=0;1=0;2=0;3=0;4=0;5=0.99;5:plfel=0.93;6=1;6:2u7fn=1;7=1;7:2u7fn=1;8=1;8:2u7fn=1",
+  "loads": "source=dvjj9jq2166136261;axis=z;parts=0cgmo,3,1 0yvlh,2,0 1b4jz,1,0 2u7fn,10,2 321ip,8,0 32l5x,1,0 3wxhs,5,1 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6m6kj,2,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,12,0 9eco7,1,1 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,1 fgvcb,1,0 gy98h,4,0 gzfjw,12,0 i9uef,2,1 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 or6v6,12,0 plfel,1,1 qruhz,4,0 r22xs,3,1 rbllg,2,0 rngdq,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;0cgmo:contact=-67,42,-31,31 -110,72,-31,31 -86,23,-58.5,-50.5;2u7fn:contact=-67,42,-21,-21,21,21 -110,72,-21,-21,21,21 -86,23,-50,16,-43,23;3wxhs:contact=-67,42,-21.1,21.1 -110,72,-101.1,-58.9 -86,23,-80,-16;9eco7:contact=-67,42,-67,-66 -110,72,-65,-27 -86,23,-50,-18;fdjhg:contact=-67,42,-67,-67 -110,72,-66,6 -86,23,-42,12;i9uef:contact=-67,42,-21,21 -110,72,-101,-59 -86,23,-40,23;plfel:contact=-67,42,-67,-67 -110,72,-22,72 -86,23,-86,23;r22xs:contact=-67,42,-21.1,21.1 -110,72,-21.1,21.1 -86,23,-58,23;plfel:material=6061-T6;r22xs:material=6061-T6;main.l1 + main.l2=640;korpus_j1.d_oprawy=84;#=1okk1tl",
+  "touches": "0=0;1=0;2=0;3=0;4=0;5=0.99;5:plfel=0.95;6=1;6:2u7fn=1;7=1;7:2u7fn=1;8=1;8:2u7fn=1",
   "strength": "formed=",
-  "answer": "source=dbneyek2166136261;axis=z;solid=1664993380;strength=1836242590;up=[0,0,1];asked=3196250215;seconds=25"
+  "answer": "source=dvjj9jq2166136261;axis=z;solid=3590124313;strength=1454911868;up=[0,0,1];asked=1397970895;seconds=143"
  },
  "partBox": [
   [-67,-110,-86],
-  [40,72,23]
+  [42,72,23]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -25,13 +25,13 @@
   {
    "name": "Śruba 1",
    "faces": [
-    "mocowanie hole [-1,0,0] from [-67,-18.75,-80.75] to [-55,-13.25,-75.25] 0t7z-k4dz-314-xnc8-vr36-@kz0t"
+    "mocowanie hole [-1,0,0] from [-67,-18.75,-80.75] to [-55,-13.25,-75.25] 0t7z-k4dz-314-vr36-xnc8-@kz0t"
    ]
   },
   {
    "name": "Śruba 2",
    "faces": [
-    "mocowanie hole [-1,0,0] from [-67,-18.75,-12.75] to [37.74,-13.25,-7.25] 0t7z-vipd-269-e1ge-ic90-@hd5i"
+    "mocowanie hole [-1,0,0] from [-67,-18.75,-12.75] to [41,-13.25,-7.25] 0t7z-vipd-274-e1ge-ic90-@hd5i"
    ]
   },
   {
@@ -55,7 +55,7 @@
   {
    "name": "Płyta Z",
    "faces": [
-    "oprawa flat [-1,0,0] from [-67,-34,-86] to [-67,72,23] 0t7z-lpm3-95-@4gd3"
+    "oprawa flat [-1,0,0] from [-67,-31,-86] to [-67,72,23] 0t7z-lpm3-94-@4gd3"
    ],
    "rests": true
   }
@@ -66,21 +66,21 @@
    "faces": [
     "loz_gora hole [0,0,-1] from [-21.02,-21.02,16] to [21.02,21.02,23] 0t7z-lpm3-52-@rd8k"
    ],
-   "newtons": [610,0,0]
+   "newtons": [653,0,0]
   },
   {
    "name": "Łożysko dolne",
    "faces": [
     "loz_dol hole [0,0,-1] from [-21.02,-21.02,-50] to [21.02,21.02,-43] 0t7z-lpm3-52-@htie"
    ],
-   "newtons": [-610,0,0]
+   "newtons": [-653,0,0]
   },
   {
    "name": "Ciężar ramienia",
    "faces": [
     "loz_gora flat [0,0,1] from [-21.02,-21.02,16] to [21.02,21.02,16] 0t7z-lpm3-21-@1q3q"
    ],
-   "newtons": [0,0,-80.8]
+   "newtons": [0,0,-86.7]
   }
  ]
 }

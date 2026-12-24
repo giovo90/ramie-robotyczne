@@ -1,0 +1,24 @@
+partdown 2
+part "Profil 20x40 rowek 6" {
+  material "6063-T66" (density: 0.0027 g/mm3, modulus: 69000 MPa, yield: 200 MPa)
+  color "#c4c9cf"
+  made by saw then thread
+  designation "Profil aluminiowy 20x40 rowek 6, L = {dlugosc} mm"
+  // why: jedyny przekrój profilu w robocie (życzenie użytkownika): kolumna, ramię i belka podajnika
+  // Początek w środku długości, bok 40 wzdłuż x, bok 20 wzdłuż y
+  param dlugosc: length = 1060 in 200..1300 "Długość"
+  // rough: rowki i komora uproszczone; A i momenty bezwładności dopasowane do katalogu (290 mm2, 4.64 i 1.20 cm4)
+  sketch profil on xy(-dlugosc / 2) {
+    rowek_1 = polygon([[-13.1, 10.2], [-6.9, 10.2], [-6.9, 8.5], [-4.25, 8.5], [-4.25, 6.7], [-6.6, 3.8], [-13.4, 3.8], [-15.75, 6.7], [-15.75, 8.5], [-13.1, 8.5]])
+    rowek_2 = polygon([[-6.9, -10.2], [-13.1, -10.2], [-13.1, -8.5], [-15.75, -8.5], [-15.75, -6.7], [-13.4, -3.8], [-6.6, -3.8], [-4.25, -6.7], [-4.25, -8.5], [-6.9, -8.5]])
+    rowek_3 = polygon([[6.9, 10.2], [13.1, 10.2], [13.1, 8.5], [15.75, 8.5], [15.75, 6.7], [13.4, 3.8], [6.6, 3.8], [4.25, 6.7], [4.25, 8.5], [6.9, 8.5]])
+    rowek_4 = polygon([[13.1, -10.2], [6.9, -10.2], [6.9, -8.5], [4.25, -8.5], [4.25, -6.7], [6.6, -3.8], [13.4, -3.8], [15.75, -6.7], [15.75, -8.5], [13.1, -8.5]])
+    rowek_5 = polygon([[20.2, 3.1], [20.2, -3.1], [18.5, -3.1], [18.5, -5.75], [16.7, -5.75], [13.8, -3.4], [13.8, 3.4], [16.7, 5.75], [18.5, 5.75], [18.5, 3.1]])
+    rowek_6 = polygon([[-20.2, -3.1], [-20.2, 3.1], [-18.5, 3.1], [-18.5, 5.75], [-16.7, 5.75], [-13.8, 3.4], [-13.8, -3.4], [-16.7, -5.75], [-18.5, -5.75], [-18.5, -3.1]])
+    komora = polygon([[-6, -3.2], [-2.6, -6.6], [2.6, -6.6], [6, -3.2], [6, 3.2], [2.6, 6.6], [-2.6, 6.6], [-6, 3.2]])
+    rdzenie = repeat(circle(d: 5), at: [[-10, 0], [10, 0]])
+    o = rect(40, 20, corner: 1) - rowek_1 - rowek_2 - rowek_3 - rowek_4 - rowek_5 - rowek_6 - komora - rdzenie
+  }
+  pret = extrude(profil, dlugosc)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

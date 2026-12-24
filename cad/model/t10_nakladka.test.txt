@@ -9,10 +9,10 @@
  ],
  "partMaterial": "1.4310 spring steel",
  "madeFor": {
-  "loads": "source=dbneyek2166136261;axis=z;parts=0cgmo,3,0 1b4jz,1,0 24q60,4,0 2s0lh,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,11,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gzfjw,12,1 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,1 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 rpu2o,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 y0i09,1,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;gzfjw:contact=-24,11,-24,-0.2 -60,60,-60,60 0.5,1.5,0.5,0.5;or6v6:contact=-24,11,0,11 -60,60,-60,60 0.5,1.5,0.5,0.5;or6v6:material=1018 steel;nakladka.grubosc=1;arkusz.grubosc=0.5;#=1x8djop",
+  "loads": "source=dvjj9jq2166136261;axis=z;parts=0cgmo,3,0 0yvlh,2,0 1b4jz,1,0 2u7fn,10,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 6h3qv,4,0 6m6kj,2,0 6sczk,2,0 73q1i,2,0 7zrrg,6,0 80dyi,2,0 8hglx,11,0 9eco7,1,0 9n16t,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 gzfjw,12,1 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,12,1 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,2,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 ygowm,2,0 z0j2o,4,0 z4040,1,0 zjm2x,2,0;gzfjw:contact=-24,11,-24,-0.2 -60,60,-60,60 0.5,1.5,0.5,0.5;or6v6:contact=-24,11,0,11 -60,60,-60,60 0.5,1.5,0.5,0.5;or6v6:material=1018 steel;nakladka.grubosc=1;arkusz.grubosc=0.5;#=kexl",
   "touches": "0=1;0:or6v6=1;1=1;1:gzfjw=1",
   "strength": "formed=;settings=1o5yncp;layers=;figures=536646924;yield=900",
-  "answer": "source=dbneyek2166136261;axis=z;solid=1785346172;strength=3580791725;up=[0,0,1];asked=1725333672;seconds=10",
+  "answer": "source=dvjj9jq2166136261;axis=z;solid=1785346172;strength=3580791725;up=[0,0,1];asked=1725333672;seconds=10",
   "edges": "1hefng1=x -12.7~-12.7 -20.6~-4.4 middle min:-20.6 max:-4.4,y 0~0 -31.6~31.6 middle min:-31.6 max:31.6,z -8~-8 0.5~1.5 near min:0.5 min:0.5"
  },
  "partBox": [

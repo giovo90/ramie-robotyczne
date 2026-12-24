@@ -1,0 +1,23 @@
+partdown 2
+part "Blacha kolumny" {
+  material "6061-T6"
+  color "#aab2ba"
+  made by laser then thread
+  // why: dwie takie same blachy zamykają dwa profile 20x40 w skrzynkę; bez tylnej blachy kolumna skręcałaby się przy wyciąganiu arkusza
+  param grubosc: length = 5 in 4..8 "Grubość"
+  param dlugosc: length = 1060 in 700..1300 "Długość"
+  // why: szerokość 74, żeby siodło miało w narożu promień 3 mm
+  // Lico na x = 0, grubość w stronę +x, środek kolumny na y = 0, z = 0
+  sketch obrys on yz {
+    // Fasolki siodeł: ±2.5 mm na tolerancję grubości blatu
+    fasolki = repeat(slot(from: [0, -2.5], to: [0, 2.5], width: 5.5), at: [[-30, -116], [-30, -62], [-30, 82], [-30, 136], [30, -116], [30, -62], [30, 82], [30, 136]])
+    o = rect(74, dlugosc, corner: 2) - fasolki
+  }
+  blacha = extrude(obrys, grubosc)
+  // Gwinty M4 szyny Z (w tylnej blasze zostają otworami 3.3)
+  szyna = hole(blacha.right, at: row(from: [0, -450], to: [0, 450], count: 16), thread: "M4")
+  // Śruby M5 do nakrętek w rowkach profili
+  profile_l = hole(blacha.right, at: [[-30, -505], [-30, -415], [-30, -335], [-30, -255], [-30, -170], [-30, 10], [-30, 190], [-30, 270], [-30, 350], [-30, 430], [-30, 505]], d: 5.5)
+  profile_p = hole(blacha.right, at: [[30, -505], [30, -415], [30, -335], [30, -255], [30, -170], [30, 10], [30, 190], [30, 270], [30, 350], [30, 430], [30, 505]], d: 5.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

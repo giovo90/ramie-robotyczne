@@ -13,6 +13,8 @@
 | 7 | Nakrętka Tr12×3: korpus, kołnierz | Ø22, Ø38 | `oprawa_nakretki.part` |
 | 8 | Moment silnika MK3 przy 300 obr./min | min. 0,20 Nm | przełożenie J1, J2 |
 | 9 | Skład obu zestawów po MK3 | 6 silników, 2 PINDA, koła i paski GT2 | BOM |
+| 10 | Profil 20×40: średnica rdzeni pod gwint M6, szerokość rowka | Ø5, 6,2 mm | `profil.part` |
+| 11 | Najmniejszy otwór, który firma wytnie laserem w 5 i 10 mm | wszystkie z DXF | jeśli nie: wiercić według wzorników, strony 4 i 5 |
 
 ## Kolejność
 

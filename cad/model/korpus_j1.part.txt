@@ -2,14 +2,14 @@ partdown 2
 part "Korpus osi J1" {
   material "PETG"
   color "#e07b39"
-  made by print(walls: 6, infill: 80)
+  made by print(walls: 6, infill: 20)
   // Początek: oś J1, z = 0 na płaszczyźnie roboczej narzędzia
-  param d_oprawy: length = 80 in 60..84 "Średnica oprawy łożysk"
+  param d_oprawy: length = 84 in 60..84 "Średnica oprawy łożysk"
   param rozstaw_pasa: length = 80 in 74..90 "Odległość osi silnika J1"
   // rough: rozstaw otworów przekładni EG17-G5 niepotwierdzony; zmierzyć i wpisać (okrąg 28 mm = 19.8)
   param rozstaw_srub: length = 31 in 19.8..31 "Rozstaw śrub przekładni"
   // Oprawa dwóch łożysk 6806
-  sketch oprawa_obrys on xy(-50) { o = circle(d: d_oprawy) + rect(60, 68, center: [-37, 0]) }
+  sketch oprawa_obrys on xy(-50) { o = circle(d: d_oprawy) + rect(108, 78, center: [-13, 0], corner: 8) }
   oprawa = extrude(oprawa_obrys, 73)
   // Kołnierz do płyty osi Z
   sketch kolnierz_obrys on yz(-67) { o = rect(94, 109, center: [25, -31.5], corner: 4) }
@@ -37,6 +37,12 @@ part "Korpus osi J1" {
   // Śruby M5 x 20 do płyty osi Z
   frame przod = place(origin: [-55, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   mocowanie = hole(przod, at: [[-16, -78], [-16, -10], [66, -78], [66, -10], [66, 13]], d: 5.5, depth: 12)
+  // Gniazda na łby M4 śrub wózka osi Z
+  frame tyl = place(origin: [-67, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  lby = hole(tyl, at: [[-12, -73], [-38, -73], [-12, -47], [-38, -47]], d: 9, depth: 5)
+  // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc w tym miejscu ścianka jest pełna. Kanały zostają puste
+  frame bok = place(origin: [0, 39, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  zbrojenie = hole(bok, at: [[-26.5, 19.5], [-26.5, 11.5], [-26.5, -46.5], [-26.5, -38.5], [-33, 15.5], [-33, -42.5], [26.5, -46.5]], d: 3, depth: 78)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   // why: druk na boku, żeby moment ramienia działał wzdłuż warstw
   frame print_bed = place(origin: [-10, -110, -30], z: [0, 1, 0], x: [1, 0, 0])
