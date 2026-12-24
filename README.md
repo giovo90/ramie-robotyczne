@@ -22,4 +22,4 @@ Ramię robotyczne na szynie 5 m, które obsługuje cztery drukarki Prusa MK4: zd
 - [Ustalenia i przebieg analizy](docs/ustalenia.md)
 - Obliczenia: [skrypt](tools/ramie.py), [wynik](docs/obliczenia.txt); rysunki: [skrypt](tools/rysunki.py)
 
-Wersja 1 (ramię stacjonarne, zasięg 400 mm): tag `v1-ramie-stacjonarne`. Projekt powiązany: [mk4-print-remover](https://github.com/giovo90/mk4-print-remover).
+Wersja 1 (ramię stacjonarne, zasięg 400 mm): [commit 3717129](https://github.com/giovo90/ramie-robotyczne/tree/37171292976488a13d111c6c0ab64164f710d62c). Projekt powiązany: [mk4-print-remover](https://github.com/giovo90/mk4-print-remover).
