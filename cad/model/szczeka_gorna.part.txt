@@ -1,20 +1,20 @@
-partdown 2
+partdown 3
 part "Szczęka górna" {
-  material "6061-T6"
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
   color "#e07b39"
   made by laser
   // why: serwo ciągnie jeden róg dźwigni, wydruk się przy tym skręcał i pękał; blacha 5 mm wytrzymuje
-  param grubosc: length = 5 in 4..6 "Grubość blachy"
+  param grubosc: length = 5 mm in 4..6 mm "Grubość blachy"
   // Dźwignia na osi Ø5 (x = 8, z = -2): sprężyny pod ogonem zamykają, serwo ciągnie ogon w dół i otwiera
   // why: wycięcie w środku ogona omija talerz J3, gdy posuw jest cofnięty
-  sketch plan on xy(3.5) { o = rect(51, 108, center: [15.5, 0], corner: 3) - rect(26, 44, center: [-2, 0], corner: 3) + rect(12, 28, center: [-5, -62], corner: 2) + rect(20, 124, center: [31, 0], corner: 3) }
+  sketch plan on xy(3.5 mm) { o = rect(51 mm, 108 mm, center: [15.5 mm, 0], corner: 3 mm) - rect(26 mm, 44 mm, center: [-2 mm, 0], corner: 3 mm) + rect(12 mm, 28 mm, center: [-5 mm, -62 mm], corner: 2 mm) + rect(20 mm, 124 mm, center: [31 mm, 0], corner: 3 mm) }
   dzwignia = extrude(plan, grubosc)
   // Cięgno serwa M3
-  ciegno = hole(dzwignia.top, at: [-7, -70.5], d: 3.6)
+  ciegno = hole(dzwignia.top, at: [-7 mm, -70.5 mm], d: 3.6 mm)
   // Śruby M3 z nakrętkami, ich łby pod blachą trzymają sprężyny na miejscu
-  sprezyny = hole(dzwignia.top, at: [[-5, -30], [-5, 30]], d: 3.2)
+  sprezyny = hole(dzwignia.top, at: [[-5 mm, -30 mm], [-5 mm, 30 mm]], d: 3.2 mm)
   // Oprawki osi, śruby M3 z góry
-  oprawki = hole(dzwignia.top, at: [[1.2, -48], [14.8, -48], [1.2, 48], [14.8, 48]], d: 3.4)
+  oprawki = hole(dzwignia.top, at: [[1.2 mm, -48 mm], [14.8 mm, -48 mm], [1.2 mm, 48 mm], [14.8 mm, 48 mm]], d: 3.4 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame os_ = place(origin: [8, 0, -2], z: [0, -1, 0], x: [1, 0, 0])
+  frame os_ = place(origin: [8 mm, 0, -2 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

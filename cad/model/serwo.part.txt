@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Serwo 25 kg·cm" {
   material "Motor" (density: 0.0014 g/mm3)
   color "#2d3136"
@@ -7,11 +7,11 @@ part "Serwo 25 kg·cm" {
   mass 65 g
   // Początek: oś wału na licu kołnierza, wał w +z, korpus w +x
   // rough: wymiary standardowego serwa 40 × 20, sprawdzić przed drukiem
-  sketch korpus_obrys on xy(-28) { o = rect(40, 20, center: [10, 0], corner: 1) }
-  korpus = extrude(korpus_obrys, 38)
-  sketch ucho_obrys on xy(-2.5) { o = rect(54.5, 18, center: [10, 0], corner: 1) - circle(d: 4.3, center: [-14.5, -5]) - circle(d: 4.3, center: [-14.5, 5]) - circle(d: 4.3, center: [34.5, -5]) - circle(d: 4.3, center: [34.5, 5]) }
-  ucho = extrude(ucho_obrys, 2.5)
-  sketch orczyk_obrys on xy(10) { o = slot(from: [0, 0], to: [-9, 0], width: 7) }
-  orczyk = extrude(orczyk_obrys, 3)
+  sketch korpus_obrys on xy(-28 mm) { o = rect(40 mm, 20 mm, center: [10 mm, 0], corner: 1 mm) }
+  korpus = extrude(korpus_obrys, 38 mm)
+  sketch ucho_obrys on xy(-2.5 mm) { o = rect(54.5 mm, 18 mm, center: [10 mm, 0], corner: 1 mm) - circle(d: 4.3 mm, center: [-14.5 mm, -5 mm]) - circle(d: 4.3 mm, center: [-14.5 mm, 5 mm]) - circle(d: 4.3 mm, center: [34.5 mm, -5 mm]) - circle(d: 4.3 mm, center: [34.5 mm, 5 mm]) }
+  ucho = extrude(ucho_obrys, 2.5 mm)
+  sketch orczyk_obrys on xy(10 mm) { o = slot(from: [0, 0], to: [-9 mm, 0], width: 7 mm) }
+  orczyk = extrude(orczyk_obrys, 3 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,15 +1,17 @@
-partdown 2
+partdown 3
 part "Obudowa elektroniki" {
   material "ASA" (density: 0.00107 g/mm3, modulus: 2000 MPa, yield: 40 MPa)
-  color "#3a4047"
+  color "#3f4a55"
   made by print(walls: 3, infill: 20)
   mass 900 g
   // rough: miejsce na ESP32, sterowniki TMC2209 i zabezpieczenia; zasilacz stoi pod blatem
-  sketch obrys on xy { o = rect(60, 110, center: [-30, 0], corner: 5) }
-  pudlo = extrude(obrys, 190)
-  sketch wneka on pudlo.left { o = rect(100, 180, center: [0, 95], corner: 3) }
-  wnetrze = cut(wneka, depth: 56)
-  mocowanie = hole(pudlo.right, at: [[-30, 20], [30, 20], [-30, 180], [30, 180]], d: 5.5)
+  sketch obrys on xy { o = rect(60 mm, 110 mm, center: [30 mm, 15 mm], corner: 5 mm) }
+  pudlo = extrude(obrys, 190 mm)
+  sketch wneka on pudlo.right { o = rect(100 mm, 180 mm, center: [15 mm, 95 mm], corner: 3 mm) }
+  wnetrze = cut(wneka, depth: 56 mm)
+  mocowanie = hole(pudlo.left, at: [[-30 mm, 71 mm], [30 mm, 71 mm], [-30 mm, 156 mm], [30 mm, 156 mm]], d: 5.5 mm)
+  // Przepusty na przewody od spodu i z góry
+  przepusty = hole(pudlo.bottom, at: [[30 mm, 20 mm], [30 mm, 0], [30 mm, -40 mm]], d: 16 mm, depth: 6 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

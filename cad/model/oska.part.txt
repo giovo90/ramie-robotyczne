@@ -1,9 +1,9 @@
-partdown 2
+partdown 3
 part "Oś szczęki Ø5" {
   material "304 stainless"
   color "#c4c9cf"
   made by cut
-  sketch obrys on xy(-67) { o = circle(d: 5) }
-  os_ = extrude(obrys, 134)
+  sketch obrys on xy(-67 mm) { o = circle(d: 5 mm) }
+  os_ = extrude(obrys, 134 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

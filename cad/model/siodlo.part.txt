@@ -1,33 +1,35 @@
-partdown 2
+partdown 3
 part "Siodło kolumny" {
   material "PETG"
   color "#e07b39"
   made by print(walls: 6, infill: 20)
-  // why: bryła jest graniastosłupem, więc górne i dolne siodło to ten sam wydruk
-  param wysokosc: length = 90 in 60..90 "Wysokość siodła"
-  param scianka: length = 18 in 10..20 "Ścianka za kolumną"
-  // why: kolumna odsunięta o 40 mm, żeby minęła otwarte drzwi H2D
-  param odsuniecie: length = 40 in 0..60 "Odsunięcie kolumny od blatu"
-  // Kolumna 50 x 80 przylega do dwóch ścian: x = -155 i y = -45 - odsuniecie
+  param wysokosc: length = 90 mm in 60..90 mm "Wysokość siodła"
+  param scianka: length = 18 mm in 10..20 mm "Ścianka za kolumną"
+  param odsuniecie: length = 40 mm in 0..60 mm "Odsunięcie kolumny od blatu"
+  // why: górne siodło ma z tyłu wycięcie, bo zaczep płyty na wysuniętym stole MK4 wystaje do 58 od krawędzi blatu; 0 = siodło dolne, pełne
+  param wyciecie: length = 0 in 0..70 mm "Obniżenie tyłu siodła"
+  // Kolumna 50 x 80 przylega do dwóch ścian: x = 155 i y = -45 - odsuniecie
   sketch obrys on xy {
-    lewy = rect(41, 181 + odsuniecie, center: [-175.5, -34.5 - odsuniecie / 2], corner: 4)
-    tyl = rect(111, scianka, center: [-140.5, -45 - odsuniecie + scianka / 2 + 0.01], corner: 2)
-    zebro = rect(16, 88 + odsuniecie, center: [-93, 12 - odsuniecie / 2], corner: 3)
-    tylny_pas = rect(111, 12, center: [-140.5, 50], corner: 3)
-    o = lewy + tyl + zebro + tylny_pas
+    prawy = rect(41 mm, 181 mm + odsuniecie, center: [175.5 mm, -34.5 mm - odsuniecie / 2], corner: 4 mm)
+    tyl = rect(111 mm, scianka, center: [140.5 mm, -45 mm - odsuniecie + scianka / 2 + 0.01 mm], corner: 2 mm)
+    zebro = rect(16 mm, 88 mm + odsuniecie, center: [93 mm, 12 mm - odsuniecie / 2], corner: 3 mm)
+    tylny_pas = rect(111 mm, 12 mm, center: [140.5 mm, 50 mm], corner: 3 mm)
+    o = prawy + tyl + zebro + tylny_pas
   }
   bryla = extrude(obrys, wysokosc)
-  naroza = fillet(edges(bryla.sides, concave), 3)
+  naroza = fillet(edges(bryla.sides, concave), 3 mm)
   // Śruby M6 pionowo przez całą wysokość: tulejują wydruk na ściskanie
-  pionowe = hole(bryla.top, at: [[-185, -12], [-166, -12], [-185, 48], [-166, 48], [-92, -8], [-92, 48]], d: 6.5)
-  // Śruby M5 do rowków kolumny: dwie w boku (przez tylną blachę) i dwie w tyle na każdym z dwóch poziomów
-  frame z_boku = place(origin: [-196, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
-  boczne = hole(z_boku, at: grid(center: [85 + odsuniecie, wysokosc / 2], count: [2, 2], step: [60, wysokosc - 36]), d: 5.5, depth: 45, counterbore_d: 11, counterbore_depth: 2)
-  frame z_tylu = place(origin: [0, -45 - odsuniecie + scianka, 0], z: [0, 1, 0], x: [-1, 0, 0])
-  tylne = hole(z_tylu, at: [[120, 18], [140, 18], [120, wysokosc - 18], [140, wysokosc - 18]], d: 5.5, depth: scianka)
+  pionowe = hole(bryla.top, at: [[185 mm, -12 mm], [166 mm, -12 mm], [185 mm, 48 mm], [166 mm, 48 mm], [92 mm, -8 mm], [92 mm, 48 mm]], d: 6.5 mm)
+  sketch wyciecie_obrys on xy(wysokosc + 1 mm) { o = rect(140 mm, 30 mm, center: [140 mm, 49 mm]) }
+  obnizenie = cut(wyciecie_obrys, depth: wyciecie + 1 mm)
+  // Śruby M5 do rowków kolumny: dwie w boku (przez tylną blachę) i dwie w tyle na każdym z dwóch poziomów; otwory 6 pozwalają wypionować kolumnę podkładkami
+  frame z_boku = place(origin: [196 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  boczne = hole(z_boku, at: grid(center: [-85 mm - odsuniecie, wysokosc / 2], count: [2, 2], step: [60 mm, wysokosc - 36 mm]), d: 6 mm, depth: 45 mm, counterbore_d: 11 mm, counterbore_depth: 2 mm)
+  frame z_tylu = place(origin: [0, -45 mm - odsuniecie + scianka, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  tylne = hole(z_tylu, at: [[-120 mm, 18 mm], [-140 mm, 18 mm], [-120 mm, wysokosc - 18 mm], [-140 mm, wysokosc - 18 mm]], d: 6 mm, depth: scianka)
   // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc w tym miejscu ścianka jest pełna. Kanały zostają puste
-  zbrojenie = hole(bryla.top, at: [[-160.5, -147], [-160.5, -132], [-160.5, -118], [-160.5, -103], [-160.5, -87], [-160.5, -74], [-190.5, -147], [-190.5, -125], [-190.5, -103], [-190.5, -87], [-190.5, -74]], d: 3)
+  zbrojenie = hole(bryla.top, at: [[160.5 mm, -147 mm], [160.5 mm, -132 mm], [160.5 mm, -118 mm], [160.5 mm, -103 mm], [160.5 mm, -87 mm], [160.5 mm, -74 mm], [190.5 mm, -147 mm], [190.5 mm, -125 mm], [190.5 mm, -103 mm], [190.5 mm, -87 mm], [190.5 mm, -74 mm]], d: 3 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   // why: druk na stojąco, wtedy obrysy biegną dookoła siodła w płaszczyźnie sił od kolumny
-  frame print_bed = place(origin: [-140, -54, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [140 mm, -54 mm, 0], z: [0, 0, 1])
 }

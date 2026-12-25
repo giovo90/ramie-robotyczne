@@ -1,0 +1,15 @@
+partdown 3
+part "Śruby: nasady ramion, przez oba profile; zaciskają wał" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M5×100 ISO 4762"
+  // 6 szt., nasady ramion, przez oba profile; zaciskają wał; do każdej: nakrętka samohamowna, 2 podkładki Ø15
+  sketch trzpien_1_o on xz(-54 mm) { o = repeat(circle(d: 4.1 mm), at: [[-29 mm, 10 mm], [-29 mm, 30 mm], [29 mm, 10 mm], [29 mm, 30 mm], [54 mm, 10 mm], [54 mm, 30 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 100.2 mm)
+  sketch leb_1_o on xz(46 mm) { o = repeat(circle(d: 7.5 mm), at: [[-29 mm, 10 mm], [-29 mm, 30 mm], [29 mm, 10 mm], [29 mm, 30 mm], [54 mm, 10 mm], [54 mm, 30 mm]]) }
+  leb_1 = extrude(leb_1_o, 5 mm)
+  sketch nakretka_1_o on xz(-50.2 mm) { o = repeat(polygon([[4.000 mm, 2.309 mm], [0.000, 4.619 mm], [-4.000 mm, 2.309 mm], [-4.000 mm, -2.309 mm], [-0.000, -4.619 mm], [4.000 mm, -2.309 mm]]), at: [[-29 mm, 10 mm], [-29 mm, 30 mm], [29 mm, 10 mm], [29 mm, 30 mm], [54 mm, 10 mm], [54 mm, 30 mm]]) }
+  nakretka_1 = extrude(nakretka_1_o, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

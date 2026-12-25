@@ -1,0 +1,14 @@
+partdown 3
+part "Dystans łożysko–koło" {
+  material "6061-T6"
+  color "#d3d7db"
+  made by saw then turn
+  // why: opiera się tylko o bieżnię wewnętrzną łożyska i o koło zębate; ciężar ramienia idzie z koła przez dystans na łożysko, nic nie trze o korpus
+  // Luz osiowy kasują podkładki DIN 988 wkładane pod dystans
+  param d: length = 30.2 mm in 8..40 mm "Średnica wewnętrzna"
+  param dz: length = 35 mm in 12..46 mm "Średnica zewnętrzna"
+  param b: length = 5 mm in 2..12 mm "Wysokość"
+  sketch profil on xy { o = circle(d: dz) - circle(d: d) }
+  pierscien = extrude(profil, b)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

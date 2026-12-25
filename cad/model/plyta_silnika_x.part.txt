@@ -1,17 +1,17 @@
-partdown 2
+partdown 3
 part "Płyta silnika X" {
-  material "6061-T6"
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
   color "#c4c9cf"
-  made by laser
-  // why: zastępuje drukowany wspornik; leży na dolnej płycie wózków pod tymi samymi śrubami M6 co siodło
-  param grubosc: length = 5 in 4..8 "Grubość blachy"
-  // Układ jak w płycie wózków; oś silnika x = -238, y = -25
-  sketch obrys on xy { o = rect(71, 63, center: [-238.5, -26.5], corner: 5) + rect(135, 26, center: [-147.5, -9], corner: 5) + rect(48, 80, center: [-176, 18], corner: 5) + rect(20, 26, center: [-206, -9]) }
+  made by laser then thread
+  // why: leży na dolnej płycie wózków pod tymi samymi śrubami M6 co siodło
+  param grubosc: length = 5 mm in 4..8 mm "Grubość blachy"
+  // Układ jak w płycie wózków; oś silnika x = 238, y = -25
+  sketch obrys on xy { o = rect(71 mm, 63 mm, center: [238.5 mm, -26.5 mm], corner: 5 mm) + rect(135 mm, 26 mm, center: [147.5 mm, -9 mm], corner: 5 mm) + rect(48 mm, 80 mm, center: [176 mm, 18 mm], corner: 5 mm) + rect(20 mm, 26 mm, center: [206 mm, -9 mm]) }
   plyta = extrude(obrys, grubosc)
-  centrowanie = hole(plyta.top, at: [-238, -25], d: 38.3)
-  silnik = hole(plyta.top, at: grid(center: [-238, -25], count: [2, 2], step: [47.14, 47.14]), d: 5.2)
-  // Osie rolek M5, nakrętki pod płytą
-  rolki = hole(plyta.top, at: [[-266, -6.9], [-210, -6.9]], d: 5.2)
-  sruby_siodla = hole(plyta.top, at: [[-185, -12], [-166, -12], [-185, 48], [-166, 48], [-92, -8]], d: 6.5)
+  centrowanie = hole(plyta.top, at: [238 mm, -25 mm], d: 38.3 mm)
+  silnik = hole(plyta.top, at: grid(center: [238 mm, -25 mm], count: [2, 2], step: [47.14 mm, 47.14 mm]), d: 5.2 mm, countersink_d: 10.4 mm)
+  // Osie rolek M5 w gwincie, pod płytą jest silnik
+  rolki = hole(plyta.top, at: [[266 mm, -6.9 mm], [210 mm, -6.9 mm]], thread: "M5")
+  sruby_siodla = hole(plyta.top, at: [[185 mm, -12 mm], [166 mm, -12 mm], [185 mm, 48 mm], [166 mm, 48 mm], [92 mm, -8 mm]], d: 6.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

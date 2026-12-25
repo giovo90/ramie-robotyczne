@@ -1,42 +1,50 @@
-partdown 2
+partdown 3
 part "Korpus podajnika" {
   material "PETG"
-  color "#1c9c8c"
+  color "#e07b39"
   made by print(walls: 6, infill: 20)
   // Początek: oś J3 przy poziomym chwytaku, z = 0 to spód płyty, x w stronę drukarki
-  sketch blok_obrys on xy(-57) { o = rect(50, 54, center: [-13, -3], corner: 3) }
-  blok = extrude(blok_obrys, 62)
+  sketch blok_obrys on xy(-61 mm) { o = rect(50 mm, 57 mm, center: [-13 mm, -1.5 mm], corner: 3 mm) }
+  blok = extrude(blok_obrys, 66 mm)
   // Ucho osi pochylenia, między bokami wideł
-  sketch ucho_obrys on xz(-40) { o = polygon([[-46, -14], [-20, -14], [-20, 14], [-27, 28], [-43, 28], [-46, 25]]) }
-  ucho = extrude(ucho_obrys, 80)
+  sketch ucho_obrys on xz(-40 mm) { o = polygon([[-46 mm, -14 mm], [-14 mm, -14 mm], [-14 mm, 14 mm], [-27 mm, 28 mm], [-43 mm, 28 mm], [-46 mm, 25 mm]]) }
+  ucho = extrude(ucho_obrys, 80 mm)
   // Poprzeczka z gniazdami ramion tacy
-  sketch poprzeczka_obrys on xy(-26) { o = rect(36, 204, center: [-6, 0], corner: 4) }
-  poprzeczka = extrude(poprzeczka_obrys, 31)
-  zaokraglenie = fillet(edges(ucho.sides, blok.top, concave), 4)
-  // Ściana silnika posuwu, lico na y = 20
-  sketch sciana_obrys on xz(-24) { o = rect(66, 46, center: [-55, -38], corner: 4) }
-  sciana = extrude(sciana_obrys, 4)
-  // Gniazdo belki 40x20 i dwóch zębów tacy z blachy 5 mm
-  sketch gniazda_obrys on yz(12) { o = rect(40.3, 20.3, center: [0, -44]) }
-  gniazdo_belki = cut(gniazda_obrys, depth: 50)
-  sketch gniazda_tacy on yz(12) { o = rect(5.3, 20.3, center: [-90, -10]) + rect(5.3, 20.3, center: [90, -10]) }
-  gniazdo_tacy = cut(gniazda_tacy, depth: 30)
+  sketch poprzeczka_obrys on xy(-26 mm) { o = rect(36 mm, 204 mm, center: [-6 mm, 0], corner: 4 mm) }
+  poprzeczka = extrude(poprzeczka_obrys, 31 mm)
+  zaokraglenie = fillet(edges(ucho.sides, blok.top, concave), 6 mm)
+  // why: półka za osią opiera się o śruby 15 stopni w widłach i osłania przekładnię
+  sketch ogon_obrys on xz(-40 mm) { o = polygon([[-94 mm, -18.5 mm], [-30 mm, -18.5 mm], [-30 mm, 0], [-44 mm, 24 mm], [-58 mm, 14 mm], [-78 mm, -5 mm], [-94 mm, -5 mm]]) }
+  ogon = extrude(ogon_obrys, 80 mm)
+  // Ściana przekładni posuwu, lico na y = 20
+  sketch sciana_obrys on xz(-26 mm) { o = rect(66 mm, 50 mm, center: [-55 mm, -39 mm], corner: 4 mm) }
+  sciana = extrude(sciana_obrys, 6 mm)
+  // Gniazdo belki 40x20 i dwóch zębów tacy z blachy 5
+  sketch gniazda_obrys on yz(12 mm) { o = rect(40.3 mm, 20.3 mm, center: [0, -44 mm]) }
+  gniazdo_belki = cut(gniazda_obrys, depth: 50 mm)
+  sketch gniazda_tacy on yz(12 mm) { o = rect(5.3 mm, 20.3 mm, center: [-90 mm, -10 mm]) + rect(5.3 mm, 20.3 mm, center: [90 mm, -10 mm]) }
+  gniazdo_tacy = cut(gniazda_tacy, depth: 30 mm)
   // why: tulejki ślizgowe z kołnierzem 10/12, luz osi pochylenia jest w tulejce, nie w wydruku
-  frame bok_osi = place(origin: [0, 40, 0], z: [0, 1, 0], x: [1, 0, 0])
-  os_pochylenia = hole(bok_osi, at: [-35, -17], d: 12.05)
-  // Silnik MK3 posuwu
-  centrowanie = hole(sciana.back, at: [62, -40], d: 22.5)
-  silnik = hole(sciana.back, at: grid(center: [62, -40], count: [2, 2], step: [31, 31]), d: 3.4)
+  frame bok_osi = place(origin: [0, 40 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  os_pochylenia = hole(bok_osi, at: [-35 mm, -17 mm], d: 12.05 mm)
+  // Przekładnia EG17-G5 na fasolkach: napinanie pasa posuwu 4 w obie strony
+  // rough: rozstaw śrub przekładni niepotwierdzony, zmierzyć
+  sketch silnik_obrys on sciana.front at [-62 mm, 0, -41.3 mm] {
+    srodek = slot(from: [-3 mm, 0], to: [3 mm, 0], width: 22.6 mm)
+    sruby = repeat(slot(from: [-3 mm, 0], to: [3 mm, 0], width: 3.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [31 mm, 31 mm]))
+    o = srodek + sruby
+  }
+  silnik = cut(silnik_obrys, depth: 6 mm)
   // Śruby belki i tacy
-  sruby_belki = hole(blok.bottom, at: [[-28, -10], [2, -10], [-28, 10], [2, 10]], d: 4.5, depth: 5)
-  // why: śruby M4 idą z boku w gwint zęba, więc ząb nie wisi na gwincie w wydruku
-  frame bok_l = place(origin: [0, 102, -10], z: [0, 1, 0], x: [1, 0, 0])
-  frame bok_p = place(origin: [0, -102, -10], z: [0, -1, 0], x: [1, 0, 0])
-  tacy_l = hole(bok_l, at: [[-9, 0], [5, 0]], d: 4.5, depth: 10)
-  tacy_p = hole(bok_p, at: [[-9, 0], [5, 0]], d: 4.5, depth: 10)
+  sruby_belki = hole(blok.bottom, at: [[-28 mm, -10 mm], [2 mm, -10 mm], [-28 mm, 10 mm], [2 mm, 10 mm]], d: 4.5 mm, depth: 9 mm)
+  // why: śruby M4 idą z boku w gwint zęba, więc ząb nie wisi na gwincie w wydruku; fasolki dają regulację wysokości zębów
+  frame bok_l = place(origin: [0, 102 mm, -10 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bok_p = place(origin: [0, -102 mm, -10 mm], z: [0, -1, 0], x: [1, 0, 0])
+  tacy_l = hole(bok_l, at: [[-9 mm, 0], [5 mm, 0]], d: 4.8 mm, depth: 10 mm)
+  tacy_p = hole(bok_p, at: [[-9 mm, 0], [5 mm, 0]], d: 4.8 mm, depth: 10 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame os_ = place(origin: [-35, 0, 17], z: [0, 1, 0], x: [1, 0, 0])
+  frame os_ = place(origin: [-35 mm, 0, 17 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame posuw = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
   // why: druk na czole x = 24, żeby warstwy leżały w płaszczyźnie zginania tacy
-  frame print_bed = place(origin: [24, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [24 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
 }

@@ -1,0 +1,11 @@
+partdown 3
+part "Przewód: krańcówka J3" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#5a6d80"
+  bought
+  designation "Przewód Ø2.4: krańcówka J3"
+  param l_: length = 320 mm in 260..380 mm "Długość ramienia"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[l_ + 67.5 mm, 16 mm, 43.6 mm], [l_ + 76 mm, 16 mm, 43.6 mm], [l_ + 76 mm, 16 mm, 102 mm], [l_, 10 mm, 102 mm]], d: 2.4 mm, bend: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: szafka do kolumny, przez tylną blachę" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M5×14 ISO 4762"
+  // 4 szt., szafka do kolumny, przez tylną blachę; do każdej: podkładka, nakrętka rowkowa M5
+  sketch trzpien_1_o on yz(-10 mm) { o = repeat(circle(d: 4.1 mm), at: [[-30 mm, 71 mm], [30 mm, 71 mm], [-30 mm, 156 mm], [30 mm, 156 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 14.2 mm)
+  sketch leb_1_o on yz(4 mm) { o = repeat(circle(d: 7.5 mm), at: [[-30 mm, 71 mm], [30 mm, 71 mm], [-30 mm, 156 mm], [30 mm, 156 mm]]) }
+  leb_1 = extrude(leb_1_o, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

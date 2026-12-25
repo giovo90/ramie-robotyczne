@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: silnik Z" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Przewód Ø5: silnik Z"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[107 mm, -196 mm, 545 mm], [128 mm, -196 mm, 545 mm], [128 mm, -174 mm, 545 mm], [128 mm, -174 mm, -100 mm], [128 mm, -174 mm, -216 mm], [166 mm, -174 mm, -216 mm], [166 mm, -165.5 mm, -216 mm]], d: 5 mm, bend: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

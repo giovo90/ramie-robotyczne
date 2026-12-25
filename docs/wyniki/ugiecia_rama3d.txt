@@ -1,0 +1,7 @@
+{'os_x': 15.25, 'os_z': 3.38, 'j1': 2.41, 'j2': 2.04, 'j3': 0.74, 'pochylenie': 1.96, 'posuw': 0.38, 'szczeki': 0.08}
+Opad środka płyty H2D [mm]: rama 3D / obciążenia jednostkowe
+H2D, płyta na tacy w komorze: ciężar własny 11.9 / 10.2, ładunek 1,48 kg 6.0 / 5.7, razem 18.0 / 15.9, pochylenie płyty 1.92 stopnia
+przejazd z płytą H2D: ciężar własny 10.5 / 9.6, ładunek 1,48 kg 5.4 / 5.1, razem 15.9 / 14.7, pochylenie płyty 1.62 stopnia
+przed krawędzią, +400: ciężar własny 14.8 / 14.8, ładunek 1,48 kg 6.6 / 6.6, razem 21.4 / 21.4, pochylenie płyty 2.18 stopnia
+przed krawędzią, -400: ciężar własny 14.9 / 14.9, ładunek 1,48 kg 6.6 / 6.6, razem 21.4 / 21.5, pochylenie płyty 2.18 stopnia
+pełny wysięg w głąb, +226: ciężar własny 13.9 / 14.6, ładunek 1,48 kg 6.2 / 6.8, razem 20.1 / 21.4, pochylenie płyty 2.06 stopnia

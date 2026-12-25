@@ -1,0 +1,15 @@
+partdown 3
+part "Śruby: zacisk piasty J3" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M4×35 ISO 4762"
+  // 1 szt., zacisk piasty J3; do każdej: nakrętka samohamowna
+  sketch trzpien_1_o on xz(-22 mm) { o = repeat(circle(d: 3.2 mm), at: [[31 mm, 8 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 35.2 mm)
+  sketch leb_1_o on xz(13 mm) { o = repeat(circle(d: 6 mm), at: [[31 mm, 8 mm]]) }
+  leb_1 = extrude(leb_1_o, 4 mm)
+  sketch nakretka_1_o on xz(-16.4 mm) { o = repeat(polygon([[3.500 mm, 2.021 mm], [0.000, 4.041 mm], [-3.500 mm, 2.021 mm], [-3.500 mm, -2.021 mm], [-0.000, -4.041 mm], [3.500 mm, -2.021 mm]]), at: [[31 mm, 8 mm]]) }
+  nakretka_1 = extrude(nakretka_1_o, 3.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

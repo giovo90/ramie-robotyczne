@@ -1,0 +1,13 @@
+partdown 3
+part "Uchwyt stały prowadnika Z" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: oś kolumny na jej przednim licu (y = 0), z = środek; śruby M5 w rowku profilu, wysokość dowolna
+  sketch plyta_obrys on xz { o = rect(83 mm, 44 mm, center: [41.5 mm, 0], corner: 3 mm) }
+  plyta = extrude(plyta_obrys, 6 mm)
+  kolumna = hole(plyta.front, at: [[10 mm, -12 mm], [10 mm, 12 mm]], d: 5.5 mm)
+  prowadnik = hole(plyta.front, at: [[50 mm, 0], [70 mm, 0]], d: 5.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [37 mm, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

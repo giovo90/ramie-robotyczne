@@ -1,0 +1,26 @@
+partdown 3
+part "Uchwyt prowadnika X i czujnika" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek jak w dolnej płycie wózków, z = 0 na jej górnej powierzchni; y rośnie w głąb stołu
+  // Obejma czujnika indukcyjnego PINDA z MK3: wysokość ustawia się, wsuwając czujnik i dociskając śrubą M3
+  sketch stopa_obrys on xy { o = rect(44 mm, 17 mm, center: [65 mm, 56.2 mm], corner: 2 mm) }
+  stopa = extrude(stopa_obrys, 6 mm)
+  sketch slupek_obrys on xy(-14 mm) { o = rect(44 mm, 9 mm, center: [65 mm, 69 mm], corner: 1 mm) }
+  slupek = extrude(slupek_obrys, 20 mm)
+  sketch polka_obrys on xy(-14 mm) { o = rect(44 mm, 56 mm, center: [65 mm, 93 mm], corner: 3 mm) }
+  polka = extrude(polka_obrys, 7 mm)
+  sketch obejma_obrys on xy(-14 mm) { o = rect(24 mm, 18 mm, center: [36 mm, 73.5 mm], corner: 3 mm) }
+  obejma = extrude(obejma_obrys, 20 mm)
+  czujnik = hole(obejma.top, at: [35 mm, 73 mm], d: 8.2 mm)
+  sketch szczelina_obrys on obejma.top { o = rect(12 mm, 1.6 mm, center: [28 mm, 73 mm]) }
+  szczelina = cut(szczelina_obrys)
+  frame przod = place(origin: [0, 63 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  docisk = hole(przod, at: [[28 mm, -4 mm]], d: 2.7 mm, depth: 25 mm)
+  sruby = hole(stopa.top, at: [[56 mm, 52 mm], [74 mm, 52 mm]], d: 4.5 mm)
+  sketch fasolki on xy(-6.9 mm) { o = slot(from: [60 mm, 90 mm], to: [60 mm, 110 mm], width: 4.4 mm) + slot(from: [74 mm, 90 mm], to: [74 mm, 110 mm], width: 4.4 mm) }
+  prowadnik = cut(fasolki, depth: 7.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [87 mm, 80 mm, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

@@ -1,11 +1,12 @@
-partdown 2
+partdown 3
 part "Pas posuwu GT2" {
   material "Neoprene belt" (density: 0.00125 g/mm3)
   color "#23262a"
   bought
-  designation "GT2 6 mm otwarty, L = 800 mm"
-  param rozstaw: length = 370 in 200..400 "Odległość osi"
-  sketch profil on xz { o = slot(from: [0, 0], to: [rozstaw, 0], width: 11.2) - slot(from: [0, 0], to: [rozstaw, 0], width: 8.6) }
-  pas = extrude(profil, 6)
+  designation "GT2 9 mm otwarty, kord stalowy, L = 800 mm"
+  param rozstaw: length = 370 mm in 200..400 mm "Odległość osi"
+  param dp: length = 12.73 mm in 8..20 mm "Średnica podziałowa kół"
+  sketch profil on xz { o = slot(from: [0, 0], to: [rozstaw, 0], width: dp + 1.2 mm) - slot(from: [0, 0], to: [rozstaw, 0], width: dp - 1.2 mm) }
+  pas = extrude(profil, 9 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,0 +1,15 @@
+partdown 3
+part "Wieszak koryta" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: spód blatu, y od przedniej krawędzi; otwarty od przodu, żeby przechodził uchwyt jadący z bazą
+  // why: lewa połowa koryta wisi wyżej o grubość prowadnika, bo tam leży tylko jego górny odcinek
+  param opuszczenie: length = 113 mm in 80..130 mm "Dno koryta poniżej blatu"
+  sketch obrys on yz(-9 mm) { o = polygon([[128 mm, 0], [166 mm, 0], [166 mm, -7 mm], [142 mm, -7 mm], [142 mm, 0 - opuszczenie + 12 mm], [130 mm, 0 - opuszczenie - 7 mm], [68 mm, 0 - opuszczenie - 7 mm], [68 mm, 0 - opuszczenie], [133 mm, 0 - opuszczenie], [133 mm, -7 mm], [128 mm, -7 mm]]) }
+  wieszak = extrude(obrys, 18 mm)
+  wkrety = hole(wieszak.top, at: [[0, 149 mm], [0, 159 mm]], d: 4.5 mm, depth: 7 mm)
+  do_koryta = hole(wieszak.top.near([0, 100 mm, 0 - opuszczenie]), at: [[0, 80 mm], [0, 120 mm]], d: 3.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-9 mm, 110 mm, -60 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: wiązka ramienia, wchodzi w wał J1 od dołu" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Wiązka Ø9: wiązka ramienia, wchodzi w wał J1 od dołu"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[190 mm, -107 mm, -24 mm], [190 mm, -107 mm, 28 mm], [75.5 mm, -107 mm, 28 mm], [75.5 mm, -107 mm, -110 mm], [75.5 mm, -60 mm, -110 mm], [0, -60 mm, -110 mm], [0, 0, -110 mm], [0, 0, -83 mm]], d: 9 mm, bend: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,23 +1,28 @@
-partdown 2
-part "Koło zębate J3 z piastą" {
+partdown 3
+part "Koło zębate J3 GT2" {
   material "PETG"
   color "#1c9c8c"
   made by print(walls: 6, infill: 20)
-  // rough: zęby pokazane jako walec; w wydruku profil GT2 80 z
-  param dp: length = 50.93 in 40..60 "Średnica podziałowa"
-  param b: length = 14 in 10..20 "Szerokość wieńca"
-  sketch profil on xy { o = circle(d: dp + 3) }
-  walec = extrude(profil, b)
-  sketch rowek_plan on xy(b - 2) { o = circle(d: dp + 6) - circle(d: dp - 2.2) }
-  rowek = cut(rowek_plan, depth: 7)
-  // Piasta nad wieńcem, dwie śruby M4 w gwintach ścianki wału; środek wału zostaje wolny na przewody
-  sketch piasta_plan on walec.top { o = circle(d: 38) }
-  piasta = extrude(piasta_plan, 12)
-  otwor = hole(piasta.top, at: [0, 0], d: 20.1)
-  frame z_przodu = place(origin: [0, -19, b + 6], z: [0, -1, 0], x: [1, 0, 0])
-  frame z_tylu = place(origin: [0, 19, b + 6], z: [0, 1, 0], x: [-1, 0, 0])
-  sruba_1 = hole(z_przodu, at: [[0, 0]], d: 4.3, depth: 9.5)
-  sruba_2 = hole(z_tylu, at: [[0, 0]], d: 4.3, depth: 9.5)
+  // why: jak w J1 i J2: przykręcane od spodu do piasty, leży na dystansie i bieżni wewnętrznej łożyska
+  param zeby: count = 80 in 60..100 "Liczba zębów GT2"
+  param b: length = 16 mm in 12..24 mm "Wysokość koła"
+  param otwor: length = 20.2 mm in 8..30 mm "Otwór"
+  param sruby_d: length = 35 mm in 32..38 mm "Okrąg śrub M4"
+  let r = zeby * 2 mm / pi / 2 - 0.254 mm
+  // Krawędź sterująca krańcówką: pół obwodu ma promień o 4 większy. Stan przełącznika mówi, po której stronie zera jest ramię, a zmiana stanu to punkt odniesienia
+  param kat: angle = 0 deg in -180 deg..180 deg "Obrót krzywki krańcówki"
+  sketch krzywka_obrys on xy {
+    kolo_ = circle(r: 44.5 mm)
+    pol = circle(r: 48.5 mm) & polygon([[0, 0], [58.7 mm, -12.5 mm], [58.7 mm, -60 mm], [-58.7 mm, -60 mm], [-58.7 mm, -12.5 mm]])
+    najazd = polygon([[0, 0], [44.5 mm, 0], [47.44 mm, -10.08 mm]]) + polygon([[0, 0], [-47.44 mm, -10.08 mm], [-44.5 mm, 0]])
+    o = turn(kolo_ + pol + najazd, kat) - circle(d: otwor)
+  }
+  krzywka = extrude(krzywka_obrys, 3 mm)
+  sketch tarcza_obrys on xy { o = circle(d: 56 mm) - circle(d: otwor) }
+  tarcza = extrude(tarcza_obrys, 7 mm)
+  sketch zeby_obrys on xy { o = circle(r: r) - spin(circle(d: 1.2 mm, center: [r - 0.18 mm, 0]), count: zeby) - circle(d: otwor) }
+  wieniec = extrude(zeby_obrys, b)
+  sruby = hole(krzywka.bottom, at: ring(center: [0, 0], d: sruby_d, count: 4, start: 45 deg), d: 4.4 mm, counterbore_d: 8 mm, counterbore_depth: 5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

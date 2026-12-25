@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: silnik posuwu" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Przewód Ø5: silnik posuwu"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[20.5 mm, -32.5 mm, 16 mm], [20.5 mm, -32.5 mm, -38 mm], [20.5 mm, -55 mm, -38 mm], [-40.5 mm, -55 mm, -38 mm]], d: 5 mm, bend: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: szyna MGN12 do rowka belki" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M3×10 ISO 4762"
+  // 12 szt., szyna MGN12 do rowka belki; do każdej: nakrętka rowkowa M3
+  sketch trzpien_1_o on xy(-6 mm) { o = repeat(circle(d: 2.4 mm), at: [[12.5 mm, 0], [37.5 mm, 0], [62.5 mm, 0], [87.5 mm, 0], [112.5 mm, 0], [137.5 mm, 0], [162.5 mm, 0], [187.5 mm, 0], [212.5 mm, 0], [237.5 mm, 0], [262.5 mm, 0], [287.5 mm, 0]]) }
+  trzpien_1 = extrude(trzpien_1_o, 9.7 mm)
+  sketch leb_1_o on xy(3.5 mm) { o = repeat(circle(d: 4.5 mm), at: [[12.5 mm, 0], [37.5 mm, 0], [62.5 mm, 0], [87.5 mm, 0], [112.5 mm, 0], [137.5 mm, 0], [162.5 mm, 0], [187.5 mm, 0], [212.5 mm, 0], [237.5 mm, 0], [262.5 mm, 0], [287.5 mm, 0]]) }
+  leb_1 = extrude(leb_1_o, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

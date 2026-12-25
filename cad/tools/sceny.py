@@ -2,7 +2,8 @@
 """Zapisuje zakładkę Try it: pełny cykl wymiany arkusza i przejazd +-400 mm z tych samych trajektorii co kontrola kolizji."""
 import json,sys
 from cykl import *
-N={'os_x':'400 N','os_z':'800 N','j1':'60 N·m','j2':'40 N·m','j3':'20 N·m','posuw':'120 N','pochylenie':'60 N·m','szczeki':'20 N·m','plyta':'20 N·m','d_x1':'20 N·m','d_h2d':'20 N·m'}
+# Granice sił są z zapasem: scena trwa najwyżej 30 s, więc ruch bywa kilka razy szybszy niż na maszynie
+N={'os_x':'1500 N','os_z':'800 N','j1':'60 N·m','j2':'40 N·m','j3':'20 N·m','posuw':'180 N','pochylenie':'60 N·m','szczeki':'20 N·m','plyta':'20 N·m','d_x1':'20 N·m','d_h2d':'20 N·m'}
 TOL={'os_x':1.5,'os_z':1.2,'posuw':2,'j1':.5,'j2':.5,'j3':.5,'pochylenie':.4,'plyta':.4,'szczeki':.4,'d_x1':.6,'d_h2d':.6}
 def uprosc(P,tol):
     """Douglas i Peucker na przebiegu (czas, położenie), odchyłka liczona w osi położenia"""
@@ -58,14 +59,14 @@ def scena(tytul,lst,props,widok0):
     return {'title':tytul,'seconds':round(T+1),'expect':[],'inputs':['main.l1 = 320 mm','main.l2 = 320 mm','main.h_blatu = 890 mm'],
        'joints':{j:{'start':round(v,2)} for j,v in st.items()},'props':props,'steps':sorted(dr+ch,key=lambda s:s['t'])}
 def main(kat):
-    c=wymiana('mk4_2','polka_1','regal',1); i=[j for j,s in enumerate(c) if 'regał' in s[0]][0]; h=[j for j,s in enumerate(c) if 'Złożenie' in s[0]]; m,po=STACJE['mk4_2'],STACJE['polka_1']
-    p=przejazd400(100); s2=p[0][1]; d2,_,T2=kroki(p)
-    tab={'title':'Try it','show':'world','format':'3.154','physics':8,'result':'simulated','place':'garage','scaleProp':False,
+    c=wymiana('mk4_2','polka_1','regal',1); i=[j for j,s in enumerate(c) if 'regał' in s[0]][0]; h=[j for j,s in enumerate(c) if 'Cofnięcie do' in s[0]]; m,po=STACJE['mk4_2'],STACJE['polka_1']
+    p=przejazd400(100); s2=q(p[0][1]); d2,_,T2=kroki(p)
+    tab={'title':'Try it','show':'world','format':'3.154','physics':8,'result':'simulated','place':'garage','floor':{'z':0},'scaleProp':False,
      'design':{'fixed':True,'flexible':['all'],'standIns':{}},
-     'camera':{'from':[20,24],'at':['plyta_z',60,120,20],'span':1500},
+     'camera':{'from':[20,24],'at':['plyta_z',-250,150,0],'span':2000},
      'scenes':[
       scena('Zdjęcie płyty z MK4',c[:h[0]+1],{'z_drukarki':ark(m,True)},0),
-      scena('Odłożenie na półkę',c[h[0]-1:i],{'na_polce':dict(ark(po,True),opacity=0)},0),
+      scena('Odłożenie na półkę',c[h[0]:i],{'na_polce':dict(ark(po,True),opacity=0)},0),
       scena('Czysta płyta z regału do MK4',c[i-1:],{'na_polce':ark(po,True),'nowy':dict(ark(m,False),opacity=0)},0),
       scena('Otwarcie drzwi X1',drzwi('x1'),{},0),
       {'title':'Przejazd 400 mm','seconds':round(T2+1),'expect':[],'inputs':['main.l1 = 320 mm','main.l2 = 320 mm','main.h_blatu = 890 mm'],

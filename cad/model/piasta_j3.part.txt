@@ -1,0 +1,17 @@
+partdown 3
+part "Piasta koła J3" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 20)
+  // Górna część węzła J3: zaciska się na rurze, koło wisi pod nią na czterech M4 we wkładkach
+  sketch obrys on xy { o = circle(d: 50 mm) + rect(20 mm, 26 mm, center: [28 mm, 0], corner: 2 mm) }
+  bryla = extrude(obrys, 16 mm)
+  otwor = hole(bryla.top, at: [0, 0], d: 20.1 mm)
+  sketch szczelina_obrys on bryla.top { o = rect(32 mm, 2.5 mm, center: [24 mm, 0]) }
+  szczelina = cut(szczelina_obrys)
+  sruby_kola = hole(bryla.bottom, at: ring(center: [0, 0], d: 35 mm, count: 4, start: 45 deg), d: 5.6 mm, depth: 10 mm)
+  frame bok = place(origin: [0, -13 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  zacisk = hole(bok, at: [[31 mm, 8 mm]], d: 4.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 16 mm], z: [0, 0, -1])
+}

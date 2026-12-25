@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Wózek HGH15CA" {
   material "1055 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 560 MPa)
   color "#8d949c"
@@ -6,8 +6,8 @@ part "Wózek HGH15CA" {
   designation "HGH15CA, klasa Z0"
   mass 180 g
   // rough: bryła według katalogu HIWIN: H = 28, W = 34, L = 61.4, otwory M4 26 x 26
-  sketch bok on yz(-30.7) { o = rect(34, 23.7, center: [0, 16.15], corner: 1.5) - rect(15.6, 12, center: [0, 9.4]) }
-  korpus = extrude(bok, 61.4)
-  gwinty = hole(korpus.top, at: grid(center: [0, 0], count: [2, 2], step: [26, 26]), thread: "M4", depth: 6)
+  sketch bok on yz(-30.7 mm) { o = rect(34 mm, 23.7 mm, center: [0, 16.15 mm], corner: 1.5 mm) - rect(15.6 mm, 12 mm, center: [0, 9.4 mm]) }
+  korpus = extrude(bok, 61.4 mm)
+  gwinty = hole(korpus.top, at: grid(center: [0, 0], count: [2, 2], step: [26 mm, 26 mm]), thread: "M4", depth: 6 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

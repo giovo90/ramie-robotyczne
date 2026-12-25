@@ -2,9 +2,9 @@
  "title": "Ugięcie robota",
  "about": "Ugięcie i naprężenia przy zmianie ładunku i wysięgu",
  "show": "model",
- "format": "3.154",
- "headline": "Taca opada o {w4 as length (mm):1}",
- "note": "Obliczenie z podatności części, bez luzów. Kolor pokazuje ugięcie albo naprężenie.",
+ "format": "4.158",
+ "headline": "Płyta opada o {w4 as length (mm):1}",
+ "note": "Obliczenie z podatności części, bez luzów. Ciężar własny z pełzaniem, ładunek sprężyście.",
  "let": {
   "c1": "cos(j1)",
   "s1": "sin(j1)",
@@ -16,69 +16,107 @@
   "y2": "main.l1 * s1",
   "x3": "x2 + main.l2 * c2",
   "y3": "y2 + main.l2 * s2",
-  "px": "x3 + 242 * c3",
-  "py": "y3 + 242 * s3",
-  "f0": "2400 * newtons_per_gram",
-  "f1": "1760 * newtons_per_gram",
-  "f2": "2090 * newtons_per_gram",
-  "f3": "ladunek * newtons_per_gram",
-  "f4": "2640 * newtons_per_gram",
-  "f5": "14330 * newtons_per_gram",
-  "rx0": "x3 + 45 * c3",
-  "ry0": "y3 + 45 * s3",
-  "rx1": "x2 + 139 * c2",
-  "ry1": "y2 + 139 * s2",
-  "rx2": "148 * c1",
-  "ry2": "148 * s1",
-  "rx3": "px",
-  "ry3": "py",
-  "rx4": "-39",
-  "ry4": "-16",
-  "rx5": "-138",
-  "ry5": "63",
-  "mx3": "f0 * (rx0 - (x3)) + f3 * (rx3 - (x3))",
-  "my3": "f0 * (ry0 - (y3)) + f3 * (ry3 - (y3))",
-  "mx2": "f0 * (rx0 - (x2)) + f1 * (rx1 - (x2)) + f3 * (rx3 - (x2))",
-  "my2": "f0 * (ry0 - (y2)) + f1 * (ry1 - (y2)) + f3 * (ry3 - (y2))",
-  "mx1": "f0 * (rx0 - (0)) + f1 * (rx1 - (0)) + f2 * (rx2 - (0)) + f3 * (rx3 - (0))",
-  "my1": "f0 * (ry0 - (0)) + f1 * (ry1 - (0)) + f2 * (ry2 - (0)) + f3 * (ry3 - (0))",
-  "mx12": "f0 * (rx0 - (x2 / 2)) + f1 * (rx1 - (x2 / 2)) + f3 * (rx3 - (x2 / 2))",
-  "my12": "f0 * (ry0 - (y2 / 2)) + f1 * (ry1 - (y2 / 2)) + f3 * (ry3 - (y2 / 2))",
-  "mx23": "f0 * (rx0 - ((x2 + x3) / 2)) + f3 * (rx3 - ((x2 + x3) / 2))",
-  "my23": "f0 * (ry0 - ((y2 + y3) / 2)) + f3 * (ry3 - ((y2 + y3) / 2))",
-  "mx0": "f0 * (rx0 - (-135)) + f1 * (rx1 - (-135)) + f2 * (rx2 - (-135)) + f3 * (rx3 - (-135)) + f4 * (rx4 - (-135))",
-  "my0": "f0 * (ry0 - (25)) + f1 * (ry1 - (25)) + f2 * (ry2 - (25)) + f3 * (ry3 - (25)) + f4 * (ry4 - (25))",
-  "mx9": "f0 * (rx0 - (-135)) + f1 * (rx1 - (-135)) + f2 * (rx2 - (-135)) + f3 * (rx3 - (-135)) + f4 * (rx4 - (-135)) + f5 * (rx5 - (-135))",
-  "my9": "f0 * (ry0 - (180)) + f1 * (ry1 - (180)) + f2 * (ry2 - (180)) + f3 * (ry3 - (180)) + f4 * (ry4 - (180)) + f5 * (ry5 - (180))",
-  "kol": "abs(os_z - 109) / 69000",
-  "tz_x": "kol / 390130 * mx0 + 8.086e-08 * mx9",
-  "tz_y": "kol / 775902 * my0 + 8.42e-08 * my9",
-  "t1_x": "tz_x + 3.424e-07 * mx1",
-  "t1_y": "tz_y + 3.424e-07 * my1",
-  "b1": "5.199e-08 * (mx12 * c1 + my12 * s1)",
-  "t1": "2.678e-07 * (my12 * c1 - mx12 * s1)",
-  "g1_x": "b1 * c1 - t1 * s1",
-  "g1_y": "b1 * s1 + t1 * c1",
-  "b2": "5.199e-08 * (mx23 * c2 + my23 * s2)",
-  "t2": "2.678e-07 * (my23 * c2 - mx23 * s2)",
-  "g2_x": "b2 * c2 - t2 * s2",
-  "g2_y": "b2 * s2 + t2 * c2",
-  "w0": "0.0027 * (f3 + 23200 * newtons_per_gram)",
-  "w1": "w0 + tz_x * 135 - tz_y * 25 - 155 * 8.42e-08 * my9",
-  "w2": "w1 + t1_x * x2 + t1_y * y2 + (g1_x * x2 + g1_y * y2) / 2",
-  "t2_x": "t1_x + g1_x + 3.354e-07 * mx2",
-  "t2_y": "t1_y + g1_y + 3.354e-07 * my2",
-  "w3": "w2 + t2_x * (x3 - x2) + t2_y * (y3 - y2) + (g2_x * (x3 - x2) + g2_y * (y3 - y2)) / 2",
-  "t3_x": "t2_x + g2_x + 5.478e-06 * mx3",
-  "t3_y": "t2_y + g2_y + 5.478e-06 * my3",
-  "w4": "w3 + t3_x * 242 * c3 + t3_y * 242 * s3",
-  "wk": "w3 + t3_x * 320 * c3 + t3_y * 320 * s3",
-  "sr1": "sqrt(mx1^2 + my1^2) / (2 * 2230)",
-  "sr2": "sqrt(mx2^2 + my2^2) / (2 * 2230)",
-  "swal": "sqrt(mx1^2 + my1^2) / 2127",
-  "swal2": "sqrt(mx2^2 + my2^2) / 2127",
-  "swal3": "sqrt(mx3^2 + my3^2) / 684",
-  "skol": "(abs(mx0) * 25 / 390130 + abs(my0) * 40 / 775902)"
+  "px": "x3 + 242 mm * c3",
+  "py": "y3 + 242 mm * s3",
+  "ox": "x3 - 35 mm * c3",
+  "oy": "y3 - 35 mm * s3",
+  "f_tool": "3.16 kg * gravity",
+  "f_l2": "2.04 kg * gravity",
+  "f_l1": "2.41 kg * gravity",
+  "f_z": "3.38 kg * gravity",
+  "f_x": "15.25 kg * gravity",
+  "f_p": "ladunek * gravity",
+  "rx_tool": "24 mm * c3 - -4 mm * s3 + x3",
+  "ry_tool": "24 mm * s3 + -4 mm * c3 + y3",
+  "rx_l2": "150.5 mm * c2 - 0.9 mm * s2 + x2",
+  "ry_l2": "150.5 mm * s2 + 0.9 mm * c2 + y2",
+  "rx_l1": "151.4 mm * c1 - 0.6 mm * s1",
+  "ry_l1": "151.4 mm * s1 + 0.6 mm * c1",
+  "rx_z": "38.6 mm",
+  "ry_z": "-18.6 mm",
+  "rx_x": "138.8 mm",
+  "ry_x": "63 mm",
+  "rx_p": "px",
+  "ry_p": "py",
+  "mpx": "f_tool * (rx_tool - (ox))",
+  "npx": "f_p * (rx_p - (ox))",
+  "mpy": "f_tool * (ry_tool - (oy))",
+  "npy": "f_p * (ry_p - (oy))",
+  "m3x": "f_tool * (rx_tool - (x3))",
+  "n3x": "f_p * (rx_p - (x3))",
+  "m3y": "f_tool * (ry_tool - (y3))",
+  "n3y": "f_p * (ry_p - (y3))",
+  "mb2x": "f_tool * (rx_tool - ((x2 + x3) / 2))",
+  "nb2x": "f_p * (rx_p - ((x2 + x3) / 2))",
+  "mb2y": "f_tool * (ry_tool - ((y2 + y3) / 2))",
+  "nb2y": "f_p * (ry_p - ((y2 + y3) / 2))",
+  "m2x": "f_tool * (rx_tool - (x2)) + f_l2 * (rx_l2 - (x2))",
+  "n2x": "f_p * (rx_p - (x2))",
+  "m2y": "f_tool * (ry_tool - (y2)) + f_l2 * (ry_l2 - (y2))",
+  "n2y": "f_p * (ry_p - (y2))",
+  "mb1x": "f_tool * (rx_tool - (x2 / 2)) + f_l2 * (rx_l2 - (x2 / 2))",
+  "nb1x": "f_p * (rx_p - (x2 / 2))",
+  "mb1y": "f_tool * (ry_tool - (y2 / 2)) + f_l2 * (ry_l2 - (y2 / 2))",
+  "nb1y": "f_p * (ry_p - (y2 / 2))",
+  "m1x": "f_tool * (rx_tool - (0 mm)) + f_l2 * (rx_l2 - (0 mm)) + f_l1 * (rx_l1 - (0 mm))",
+  "n1x": "f_p * (rx_p - (0 mm))",
+  "m1y": "f_tool * (ry_tool - (0 mm)) + f_l2 * (ry_l2 - (0 mm)) + f_l1 * (ry_l1 - (0 mm))",
+  "n1y": "f_p * (ry_p - (0 mm))",
+  "mkx": "f_tool * (rx_tool - (130 mm)) + f_l2 * (rx_l2 - (130 mm)) + f_l1 * (rx_l1 - (130 mm)) + f_z * (rx_z - (130 mm))",
+  "nkx": "f_p * (rx_p - (130 mm))",
+  "mky": "f_tool * (ry_tool - (25 mm)) + f_l2 * (ry_l2 - (25 mm)) + f_l1 * (ry_l1 - (25 mm)) + f_z * (ry_z - (25 mm))",
+  "nky": "f_p * (ry_p - (25 mm))",
+  "mtx": "f_tool * (rx_tool - (135 mm)) + f_l2 * (rx_l2 - (135 mm)) + f_l1 * (rx_l1 - (135 mm)) + f_z * (rx_z - (135 mm)) + f_x * (rx_x - (135 mm))",
+  "ntx": "f_p * (rx_p - (135 mm))",
+  "mty": "f_tool * (ry_tool - (180 mm)) + f_l2 * (ry_l2 - (180 mm)) + f_l1 * (ry_l1 - (180 mm)) + f_z * (ry_z - (180 mm)) + f_x * (ry_x - (180 mm))",
+  "nty": "f_p * (ry_p - (180 mm))",
+  "lk": "(max(0 mm, os_z - 109 mm, -89 mm - os_z) + 60 mm) / 1 mm",
+  "gkx": "3.666e-08 rad/N/mm * mkx + 2.012e-08 rad/N/mm * nkx",
+  "gcx": "lk * 3.715e-11 rad/N/mm * (mkx + nkx)",
+  "gky": "6.681e-08 rad/N/mm * mky + 5.687e-08 rad/N/mm * nky",
+  "gcy": "lk * 1.868e-11 rad/N/mm * (mky + nky)",
+  "gt": "2.2e-08 rad/N/mm * (mty + nty)",
+  "gax": "gkx",
+  "gay": "gt + gky",
+  "gzx": "gax + gcx",
+  "gzy": "gay + gcy",
+  "sb1x": "mb1x + nb1x",
+  "sb1y": "mb1y + nb1y",
+  "gb1x": "((sb1x * c1 + sb1y * s1) * 5.199e-08 rad/N/mm * c1 - (sb1y * c1 - sb1x * s1) * 2.678e-07 rad/N/mm * s1)",
+  "gb1y": "((sb1x * c1 + sb1y * s1) * 5.199e-08 rad/N/mm * s1 + (sb1y * c1 - sb1x * s1) * 2.678e-07 rad/N/mm * c1)",
+  "sb2x": "mb2x + nb2x",
+  "sb2y": "mb2y + nb2y",
+  "gb2x": "((sb2x * c2 + sb2y * s2) * 5.199e-08 rad/N/mm * c2 - (sb2y * c2 - sb2x * s2) * 2.678e-07 rad/N/mm * s2)",
+  "gb2y": "((sb2x * c2 + sb2y * s2) * 5.199e-08 rad/N/mm * s2 + (sb2y * c2 - sb2x * s2) * 2.678e-07 rad/N/mm * c2)",
+  "g1x": "gzx + 2.431e-07 rad/N/mm * m1x + 1.447e-07 rad/N/mm * n1x",
+  "g1y": "gzy + 2.431e-07 rad/N/mm * m1y + 1.447e-07 rad/N/mm * n1y",
+  "g2x": "g1x + gb1x + 3.206e-07 rad/N/mm * m2x + 1.941e-07 rad/N/mm * n2x",
+  "g2y": "g1y + gb1y + 3.206e-07 rad/N/mm * m2y + 1.941e-07 rad/N/mm * n2y",
+  "g3x": "g2x + gb2x + 1.57e-06 rad/N/mm * m3x + 7.528e-07 rad/N/mm * n3x",
+  "g3y": "g2y + gb2y + 1.57e-06 rad/N/mm * m3y + 7.528e-07 rad/N/mm * n3y",
+  "tp": "2.358e-06 rad/N/mm * (mpx * c3 + mpy * s3) + 2.036e-06 rad/N/mm * (npx * c3 + npy * s3)",
+  "gpx": "g3x + tp * c3",
+  "gpy": "g3y + tp * s3",
+  "w0": "0.0027 mm/N * (f_tool + f_l2 + f_l1 + f_z + f_x + f_p)",
+  "wk": "w0 + gt * -155 mm / 1 rad",
+  "w1": "wk + (gzx * (-130 mm) + gzy * (-25 mm)) / 1 rad",
+  "w2": "w1 + (g1x * (x2) + g1y * (y2)) / 1 rad + (gb1x * (x2 / 2) + gb1y * (y2 / 2)) / 1 rad",
+  "w3": "w2 + (g2x * (x3 - x2) + g2y * (y3 - y2)) / 1 rad + (gb2x * ((x3 - x2) / 2) + gb2y * ((y3 - y2) / 2)) / 1 rad",
+  "wo": "w3 + (g3x * (ox - x3) + g3y * (oy - y3)) / 1 rad",
+  "w4": "wo + (gpx * (px - ox) + gpy * (py - oy)) / 1 rad",
+  "h1x": "g1x + gb1x / 2",
+  "e1x": "g1x + gb1x",
+  "h1y": "g1y + gb1y / 2",
+  "e1y": "g1y + gb1y",
+  "h2x": "g2x + gb2x / 2",
+  "e2x": "g2x + gb2x",
+  "h2y": "g2y + gb2y / 2",
+  "e2y": "g2y + gb2y",
+  "nach": "sqrt(gpx^2 + gpy^2)",
+  "sr1": "sqrt((m1x + n1x)^2 + (m1y + n1y)^2) / 4460 mm^3",
+  "sr2": "sqrt((m2x + n2x)^2 + (m2y + n2y)^2) / 4460 mm^3",
+  "swal": "sqrt((m1x + n1x)^2 + (m1y + n1y)^2) / 2127 mm^3",
+  "skol": "abs(mkx + nkx) * 25 mm / 390130 mm^4 + abs(mky + nky) * 40 mm / 775902 mm^4"
  },
  "look": [
   -0.6,
@@ -86,14 +124,6 @@
   0.7
  ],
  "hide": [
-  "noga_p1",
-  "noga_t1",
-  "noga_p2",
-  "noga_t2",
-  "noga_p3",
-  "noga_t3",
-  "noga_p4",
-  "noga_t4",
   "szyna_g1",
   "szyna_g2",
   "szyna_d1",
@@ -105,10 +135,19 @@
   "kotwa_p",
   "koryto_l",
   "koryto_p",
+  "wieszak_1",
+  "wieszak_2",
+  "wieszak_3",
+  "wieszak_4",
+  "wieszak_5",
+  "wieszak_6",
+  "wieszak_7",
+  "wieszak_8",
+  "wieszak_9",
+  "wieszak_10",
   "mk4_1",
   "mk4_2",
   "x1",
-  "podstawa",
   "h2d",
   "drzwi_x1",
   "ucho_x1",
@@ -146,13 +185,103 @@
   "zaczep_h2",
   "arkusz_h3",
   "zaczep_h3",
-  "polka_1",
-  "polka_2",
-  "polka_3",
-  "polka_4",
+  "polka_1l",
+  "polka_1p",
+  "ogranicznik_1",
+  "polka_2l",
+  "polka_2p",
+  "ogranicznik_2",
+  "polka_3l",
+  "polka_3p",
+  "ogranicznik_3",
+  "polka_4l",
+  "polka_4p",
+  "ogranicznik_4",
   "arkusz_p4",
   "zaczep_p4",
-  "wydruk_p4"
+  "wydruk_p4",
+  "flaga_mk4_1",
+  "flaga_mk4_2",
+  "flaga_x1",
+  "flaga_h2d",
+  "flaga_regal",
+  "flaga_regal_h",
+  "flaga_polka_1",
+  "flaga_polka_2",
+  "flaga_polka_3",
+  "flaga_polka_4",
+  "flaga_baza",
+  "prow_x",
+  "zl_szyna_3000_1",
+  "zl_szyna_3000_2",
+  "zl_szyna_2000_1",
+  "zl_szyna_2000_2",
+  "zl_kotwa_m8_1",
+  "zl_kotwa_m8_2",
+  "zl_kotwa_m5_1",
+  "zl_kotwa_m5_2",
+  "zl_kotwa_docisk_1",
+  "zl_kotwa_docisk_2",
+  "zl_wieszak_1",
+  "zl_wieszak_2",
+  "zl_wieszak_3",
+  "zl_wieszak_4",
+  "zl_wieszak_5",
+  "zl_wieszak_6",
+  "zl_wieszak_7",
+  "zl_wieszak_8",
+  "zl_wieszak_9",
+  "zl_wieszak_10",
+  "zl_flaga_1",
+  "zl_flaga_2",
+  "zl_flaga_3",
+  "zl_flaga_4",
+  "zl_flaga_5",
+  "zl_flaga_6",
+  "zl_flaga_7",
+  "zl_flaga_8",
+  "zl_flaga_9",
+  "zl_flaga_10",
+  "zl_flaga_11",
+  "zl_flaga_cel_1",
+  "zl_flaga_cel_2",
+  "zl_flaga_cel_3",
+  "zl_flaga_cel_4",
+  "zl_flaga_cel_5",
+  "zl_flaga_cel_6",
+  "zl_flaga_cel_7",
+  "zl_flaga_cel_8",
+  "zl_flaga_cel_9",
+  "zl_flaga_cel_10",
+  "zl_flaga_cel_11",
+  "zl_regal_1",
+  "zl_regal_2",
+  "zl_regal_h_1",
+  "zl_regal_h_2",
+  "zl_regal_stopa_1",
+  "zl_regal_stopa_2",
+  "zl_regal_stopa_3",
+  "zl_regal_stopa_4",
+  "zl_regal_poziom_1",
+  "zl_regal_poziom_2",
+  "zl_regal_poziom_3",
+  "zl_regal_poziom_4",
+  "zl_polka_wkret_1",
+  "zl_polka_wkret_2",
+  "zl_polka_wkret_3",
+  "zl_polka_wkret_4",
+  "zl_polka_wkret_5",
+  "zl_polka_wkret_6",
+  "zl_polka_skret_1",
+  "zl_polka_skret_2",
+  "zl_polka_skret_3",
+  "zl_polka_h_wkret_1",
+  "zl_polka_h_wkret_2",
+  "zl_polka_h_skret",
+  "zl_ogranicznik_1",
+  "zl_ogranicznik_2",
+  "zl_ogranicznik_3",
+  "zl_ogranicznik_4"
  ],
  "rows": [
   {
@@ -160,9 +289,9 @@
    "slider": "ladunek",
    "range": [
     0,
-    3000
+    "3 kg"
    ],
-   "start": 1480,
+   "start": "1.48 kg",
    "shownAs": "mass",
    "value": "{ladunek as mass (kg):2}"
   },
@@ -170,68 +299,76 @@
    "name": "Obrót J1",
    "slider": "j1",
    "range": [
-    -95,
-    100
+    "80 deg",
+    "280 deg"
    ],
-   "value": "{j1:0}°"
+   "shownAs": "angle"
   },
   {
    "name": "Obrót J2",
    "slider": "j2",
    "range": [
-    -150,
-    150
+    "-150 deg",
+    "150 deg"
    ],
-   "value": "{j2:0}°"
+   "shownAs": "angle"
   },
   {
    "name": "Oś Z",
    "slider": "os_z",
    "range": [
-    -400,
-    412
+    "-400 mm",
+    "412 mm"
    ],
-   "value": "{os_z:0} mm"
+   "shownAs": "length (mm)"
   },
   {
    "name": "Powiększenie",
    "slider": "skala",
    "range": [
     0,
-    30
+    20
    ],
-   "start": 10,
+   "start": 5,
    "step": 1,
    "value": "{skala:0}x"
   },
   {
+   "name": "Pochylenie płyty",
+   "value": "{nach as angle:2}"
+  },
+  {
+   "name": "Przegub J3",
+   "value": "{w3 as length (mm):1}"
+  },
+  {
    "name": "Profile L1",
    "value": "{sr1 as stress (MPa):1}",
-   "bar": "sr1 / 200",
-   "warn": "sr1 - 100"
+   "bar": "sr1 / 200 MPa",
+   "warn": "(sr1 - 100 MPa) / 1 MPa"
   },
   {
    "name": "Wał J1",
    "value": "{swal as stress (MPa):1}",
-   "bar": "swal / 276",
-   "warn": "swal - 138"
+   "bar": "swal / 276 MPa",
+   "warn": "(swal - 138 MPa) / 1 MPa"
   },
   {
    "name": "Kolumna",
    "value": "{skol as stress (MPa):1}",
-   "bar": "skol / 200",
-   "warn": "skol - 100"
+   "bar": "skol / 200 MPa",
+   "warn": "(skol - 100 MPa) / 1 MPa"
   }
  ],
  "charts": [
   {
-   "name": "Ugięcie tacy",
+   "name": "Ugięcie płyty",
    "shownAs": "length (mm)",
    "x": "ladunek",
    "label": "Ładunek",
    "lines": [
     {
-     "name": "Taca",
+     "name": "Płyta",
      "y": "w4"
     },
     {
@@ -248,164 +385,352 @@
    "shownAs": "length (mm)",
    "range": [
     0,
-    25
+    "25 mm"
    ],
    "parts": [
-    "plyta_z",
-    "korpus_j1",
-    "przekl_j1",
-    "silnik_j1",
-    "nasada_1",
-    "kolo_j1",
-    "pas_j1",
-    "loz_j1g",
-    "loz_j1d"
+    "plyta_g",
+    "wozek_g1",
+    "wozek_d1",
+    "wozek_g2",
+    "wozek_d2",
+    "plyta_g2",
+    "plyta_d",
+    "plyta_d2",
+    "siodlo_g",
+    "siodlo_d",
+    "plyta_mx",
+    "silnik_x",
+    "kolo_x",
+    "rolka_x1",
+    "rolka_x2",
+    "profil_kp",
+    "profil_kt",
+    "blacha_kp",
+    "blacha_kt",
+    "szyna_z",
+    "glowica_zg",
+    "glowica_zd",
+    "sruba_z",
+    "loz_zg",
+    "loz_zd",
+    "sprzeglo",
+    "silnik_z",
+    "szafka",
+    "uchwyt_zg",
+    "kranc_zg",
+    "uchwyt_zd",
+    "kranc_zd",
+    "uchwyt_x",
+    "pinda_x",
+    "uchwyt_pz",
+    "prow_z",
+    "k_wiazka_x",
+    "k_pinda_x",
+    "k_silnik_x",
+    "k_silnik_z",
+    "k_kranc_zg",
+    "k_kranc_zd",
+    "k_szafka_z",
+    "zl_wozki_x",
+    "zl_wozki_xd",
+    "zl_siodlo_g",
+    "zl_siodlo_gt",
+    "zl_siodlo_d",
+    "zl_kolumna_bok_1",
+    "zl_kolumna_bok_2",
+    "zl_kolumna_tyl_1",
+    "zl_kolumna_tyl_2",
+    "zl_silnik_x",
+    "zl_rolki_x",
+    "zl_blacha_p",
+    "zl_blacha_t",
+    "zl_szafka",
+    "zl_szyna_z",
+    "zl_glowica_g",
+    "zl_glowica_d",
+    "zl_silnik_z",
+    "zl_uchwyt_x",
+    "zl_pinda_x",
+    "zl_uchwyt_pz",
+    "zl_krancowka_5",
+    "zl_krancowka_6",
+    "zl_mikro_zg",
+    "zl_mikro_zd"
    ],
-   "value": "w1"
+   "value": "wk + (gax * (x - (os_x + 130 mm)) + gay * (y - (25 mm - 150 mm))) / 1 rad"
   },
   {
    "name": "Ugięcie",
    "shownAs": "length (mm)",
    "range": [
     0,
-    25
+    "25 mm"
+   ],
+   "parts": [
+    "plyta_z",
+    "plyta_z2",
+    "wozek_zd",
+    "wozek_zg",
+    "korpus_j1",
+    "pokrywa_j1",
+    "oprawa_nakretki",
+    "nakretka",
+    "loz_j1g",
+    "loz_j1d",
+    "plyta_m1",
+    "przekl_j1",
+    "silnik_j1",
+    "kolo_j1m",
+    "pas_j1",
+    "uchwyt_s1",
+    "kranc_j1",
+    "ramie_pz",
+    "k_glowna_j1",
+    "k_silnik_j1",
+    "k_kranc_j1",
+    "zl_wozki_z",
+    "zl_korpus_j1",
+    "zl_oprawa",
+    "zl_nakretka",
+    "zl_ramie_pz",
+    "zl_plyta_m1",
+    "zl_przekl_j1",
+    "zl_krancowka_1",
+    "zl_mikro_s1"
+   ],
+   "value": "w1 + (gzx * (x - (os_x + 0 mm)) + gzy * (y - (0 mm - 150 mm))) / 1 rad"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    "25 mm"
+   ],
+   "parts": [
+    "nasada_1",
+    "wal_j1",
+    "dystans_j1",
+    "kolo_j1",
+    "zl_nasada_1",
+    "zl_kolo_duze_1"
+   ],
+   "value": "w1 + (g1x * (x - (os_x + 0 mm)) + g1y * (y - (0 mm - 150 mm))) / 1 rad"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    "25 mm"
    ],
    "parts": [
     "profil_1l",
     "profil_1p",
     "plyta_m2",
     "przekl_j2",
-    "silnik_j2"
+    "silnik_j2",
+    "kolo_j2m",
+    "k_l1",
+    "k_silnik_j2",
+    "zl_plyta_m_1",
+    "zl_silnik_m_1"
    ],
-   "value": "(w1 + w2) / 2"
+   "value": "w1 + (h1x * (x - (os_x + 0 mm)) + h1y * (y - (0 mm - 150 mm))) / 1 rad"
   },
   {
    "name": "Ugięcie",
    "shownAs": "length (mm)",
    "range": [
     0,
-    25
+    "25 mm"
    ],
    "parts": [
-    "koncowka_1",
-    "nasada_2",
-    "kolo_j2",
-    "pas_j2",
+    "koncowka_1l",
+    "koncowka_1p",
     "loz_j2g",
-    "loz_j2d"
+    "loz_j2d",
+    "pas_j2",
+    "uchwyt_s2",
+    "kranc_j2",
+    "k_kranc_j2",
+    "zl_koncowka_1",
+    "zl_krancowka_2",
+    "zl_mikro_s2"
    ],
-   "value": "w2"
+   "value": "w2 + (e1x * (x - (os_x + x2)) + e1y * (y - (y2 - 150 mm))) / 1 rad"
   },
   {
    "name": "Ugięcie",
    "shownAs": "length (mm)",
    "range": [
     0,
-    25
+    "25 mm"
+   ],
+   "parts": [
+    "nasada_2",
+    "wal_j2",
+    "dystans_j2",
+    "kolo_j2",
+    "zl_nasada_2",
+    "zl_kolo_duze_2"
+   ],
+   "value": "w2 + (g2x * (x - (os_x + x2)) + g2y * (y - (y2 - 150 mm))) / 1 rad"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    "25 mm"
    ],
    "parts": [
     "profil_2l",
     "profil_2p",
     "plyta_m3",
-    "silnik_j3"
+    "silnik_j3",
+    "kolo_j3m",
+    "pas_j3",
+    "k_l2",
+    "k_silnik_j3",
+    "zl_plyta_m_2",
+    "zl_silnik_m_2"
    ],
-   "value": "(w2 + w3) / 2"
+   "value": "w2 + (h2x * (x - (os_x + x2)) + h2y * (y - (y2 - 150 mm))) / 1 rad"
   },
   {
    "name": "Ugięcie",
    "shownAs": "length (mm)",
    "range": [
     0,
-    25
+    "25 mm"
    ],
    "parts": [
-    "koncowka_2",
+    "koncowka_2l",
+    "koncowka_2p",
+    "loz_j3g",
+    "loz_j3d",
+    "uchwyt_s3",
+    "kranc_j3",
+    "k_kranc_j3",
+    "zl_koncowka_2",
+    "zl_krancowka_3",
+    "zl_mikro_s3"
+   ],
+   "value": "w3 + (e2x * (x - (os_x + x3)) + e2y * (y - (y3 - 150 mm))) / 1 rad"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    "25 mm"
+   ],
+   "parts": [
     "kolnierz",
+    "wal_j3",
+    "dystans_j3",
+    "kolo_j3",
+    "piasta_j3",
     "widelki",
     "policzek_l",
     "policzek_p",
     "os_poch",
+    "klocek",
+    "uchwyt_t0",
+    "kranc_t0",
+    "uchwyt_t15",
+    "kranc_t15",
+    "k_kranc_t0",
+    "k_kranc_t15",
+    "zl_kolo_j3",
+    "zl_piasta_j3",
+    "zl_kolnierz",
+    "zl_krancowka_4",
+    "zl_krancowka_t0",
+    "zl_mikro_t0",
+    "zl_mikro_t15",
+    "zl_widelki",
+    "zl_policzek_l",
+    "zl_policzek_p",
+    "zl_klocek",
+    "zl_zderzak",
+    "zl_opor15"
+   ],
+   "value": "w3 + (g3x * (x - (os_x + x3)) + g3y * (y - (y3 - 150 mm))) / 1 rad"
+  },
+  {
+   "name": "Ugięcie",
+   "shownAs": "length (mm)",
+   "range": [
+    0,
+    "25 mm"
+   ],
+   "parts": [
     "korpus",
-    "kolo_j3",
-    "pas_j3"
-   ],
-   "value": "w3"
-  },
-  {
-   "name": "Ugięcie",
-   "shownAs": "length (mm)",
-   "range": [
-    0,
-    25
-   ],
-   "parts": [
-    "szczeka_d",
-    "nosnik",
-    "wsp_rolki",
-    "rolka_k",
-    "serwo",
-    "wozek_u",
-    "szczeka_g",
-    "oprawka_1",
-    "oprawka_2"
-   ],
-   "value": "(w3 + w4) / 2"
-  },
-  {
-   "name": "Ugięcie",
-   "shownAs": "length (mm)",
-   "range": [
-    0,
-    25
-   ],
-   "parts": [
     "belka",
+    "szyna_u",
+    "napinacz",
     "taca_l",
     "taca_p",
-    "szyna_u",
+    "przekl_u",
+    "silnik_u",
+    "kolo_um",
+    "rolka_u",
+    "pas_u",
+    "szczeka_d",
+    "nosnik",
+    "popychacz",
+    "wozek_u",
+    "pinda",
+    "serwo",
+    "os_szczek",
+    "guma_d1",
+    "guma_d2",
+    "sprezyna_1",
+    "sprezyna_2",
+    "ciegno",
+    "szczeka_g",
+    "guma_g1",
+    "guma_g2",
+    "oprawka_1",
+    "oprawka_2",
     "arkusz_r",
     "zaczep_r",
-    "wydruk_r"
+    "wydruk_r",
+    "uchwyt_us",
+    "uchwyt_ur",
+    "prow_u",
+    "k_narzedzie",
+    "k_silnik_u",
+    "k_serwo",
+    "k_pinda",
+    "zl_belka",
+    "zl_taca_l",
+    "zl_taca_p",
+    "zl_przekl_u",
+    "zl_napinacz",
+    "zl_rolka_u",
+    "zl_szyna_u",
+    "zl_wozek_u",
+    "zl_szczeka",
+    "zl_szczeka_stopy",
+    "zl_popychacz",
+    "zl_kowadelko",
+    "zl_oprawki",
+    "zl_sprezyny",
+    "zl_serwo_l",
+    "zl_serwo_p",
+    "zl_uchwyt_us"
    ],
-   "value": "w4"
-  },
-  {
-   "name": "Ugięcie",
-   "shownAs": "length (mm)",
-   "range": [
-    0,
-    25
-   ],
-   "parts": [
-    "napinacz"
-   ],
-   "value": "wk"
-  },
-  {
-   "name": "Ugięcie",
-   "shownAs": "length (mm)",
-   "range": [
-    0,
-    25
-   ],
-   "parts": [
-    "profil_kp",
-    "profil_kt",
-    "blacha_kp",
-    "blacha_kt",
-    "szyna_z",
-    "siodlo_g",
-    "siodlo_d",
-    "plyta_g"
-   ],
-   "value": "w0"
+   "value": "wo + (gpx * (x - (os_x + ox)) + gpy * (y - (oy - 150 mm))) / 1 rad"
   },
   {
    "name": "Naprężenie",
    "shownAs": "stress (MPa)",
    "range": [
     0,
-    40
+    "40 MPa"
    ],
    "parts": [
     "profil_1l",
@@ -418,7 +743,7 @@
    "shownAs": "stress (MPa)",
    "range": [
     0,
-    40
+    "40 MPa"
    ],
    "parts": [
     "profil_2l",
@@ -431,7 +756,7 @@
    "shownAs": "stress (MPa)",
    "range": [
     0,
-    40
+    "40 MPa"
    ],
    "parts": [
     "wal_j1"
@@ -443,31 +768,7 @@
    "shownAs": "stress (MPa)",
    "range": [
     0,
-    40
-   ],
-   "parts": [
-    "wal_j2"
-   ],
-   "value": "swal2"
-  },
-  {
-   "name": "Naprężenie",
-   "shownAs": "stress (MPa)",
-   "range": [
-    0,
-    40
-   ],
-   "parts": [
-    "wal_j3"
-   ],
-   "value": "swal3"
-  },
-  {
-   "name": "Naprężenie",
-   "shownAs": "stress (MPa)",
-   "range": [
-    0,
-    40
+    "40 MPa"
    ],
    "parts": [
     "profil_kp",
@@ -481,20 +782,407 @@
  "moves": [
   {
    "parts": [
-    "plyta_z",
-    "korpus_j1",
-    "przekl_j1",
-    "silnik_j1",
-    "nasada_1",
-    "kolo_j1",
-    "pas_j1",
-    "loz_j1g",
-    "loz_j1d"
+    "plyta_g",
+    "wozek_g1",
+    "wozek_d1",
+    "wozek_g2",
+    "wozek_d2",
+    "plyta_g2",
+    "plyta_d",
+    "plyta_d2",
+    "siodlo_g",
+    "siodlo_d",
+    "plyta_mx",
+    "silnik_x",
+    "kolo_x",
+    "rolka_x1",
+    "rolka_x2",
+    "profil_kp",
+    "profil_kt",
+    "blacha_kp",
+    "blacha_kt",
+    "szyna_z",
+    "glowica_zg",
+    "glowica_zd",
+    "sruba_z",
+    "loz_zg",
+    "loz_zd",
+    "sprzeglo",
+    "silnik_z",
+    "szafka",
+    "uchwyt_zg",
+    "kranc_zg",
+    "uchwyt_zd",
+    "kranc_zd",
+    "uchwyt_x",
+    "pinda_x",
+    "uchwyt_pz",
+    "prow_z",
+    "k_wiazka_x",
+    "k_pinda_x",
+    "k_silnik_x",
+    "k_silnik_z",
+    "k_kranc_zg",
+    "k_kranc_zd",
+    "k_szafka_z",
+    "zl_wozki_x",
+    "zl_wozki_xd",
+    "zl_siodlo_g",
+    "zl_siodlo_gt",
+    "zl_siodlo_d",
+    "zl_kolumna_bok_1",
+    "zl_kolumna_bok_2",
+    "zl_kolumna_tyl_1",
+    "zl_kolumna_tyl_2",
+    "zl_silnik_x",
+    "zl_rolki_x",
+    "zl_blacha_p",
+    "zl_blacha_t",
+    "zl_szafka",
+    "zl_szyna_z",
+    "zl_glowica_g",
+    "zl_glowica_d",
+    "zl_silnik_z",
+    "zl_uchwyt_x",
+    "zl_pinda_x",
+    "zl_uchwyt_pz",
+    "zl_krancowka_5",
+    "zl_krancowka_6",
+    "zl_mikro_zg",
+    "zl_mikro_zd"
+   ],
+   "turn": "-(gay) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + 130 mm",
+    "25 mm - 150 mm",
+    "main.h_blatu + 28 mm"
+   ]
+  },
+  {
+   "parts": [
+    "plyta_g",
+    "wozek_g1",
+    "wozek_d1",
+    "wozek_g2",
+    "wozek_d2",
+    "plyta_g2",
+    "plyta_d",
+    "plyta_d2",
+    "siodlo_g",
+    "siodlo_d",
+    "plyta_mx",
+    "silnik_x",
+    "kolo_x",
+    "rolka_x1",
+    "rolka_x2",
+    "profil_kp",
+    "profil_kt",
+    "blacha_kp",
+    "blacha_kt",
+    "szyna_z",
+    "glowica_zg",
+    "glowica_zd",
+    "sruba_z",
+    "loz_zg",
+    "loz_zd",
+    "sprzeglo",
+    "silnik_z",
+    "szafka",
+    "uchwyt_zg",
+    "kranc_zg",
+    "uchwyt_zd",
+    "kranc_zd",
+    "uchwyt_x",
+    "pinda_x",
+    "uchwyt_pz",
+    "prow_z",
+    "k_wiazka_x",
+    "k_pinda_x",
+    "k_silnik_x",
+    "k_silnik_z",
+    "k_kranc_zg",
+    "k_kranc_zd",
+    "k_szafka_z",
+    "zl_wozki_x",
+    "zl_wozki_xd",
+    "zl_siodlo_g",
+    "zl_siodlo_gt",
+    "zl_siodlo_d",
+    "zl_kolumna_bok_1",
+    "zl_kolumna_bok_2",
+    "zl_kolumna_tyl_1",
+    "zl_kolumna_tyl_2",
+    "zl_silnik_x",
+    "zl_rolki_x",
+    "zl_blacha_p",
+    "zl_blacha_t",
+    "zl_szafka",
+    "zl_szyna_z",
+    "zl_glowica_g",
+    "zl_glowica_d",
+    "zl_silnik_z",
+    "zl_uchwyt_x",
+    "zl_pinda_x",
+    "zl_uchwyt_pz",
+    "zl_krancowka_5",
+    "zl_krancowka_6",
+    "zl_mikro_zg",
+    "zl_mikro_zd"
+   ],
+   "turn": "gax * skala",
+   "axis": "y",
+   "about": [
+    "os_x + 130 mm",
+    "25 mm - 150 mm",
+    "main.h_blatu + 28 mm"
+   ]
+  },
+  {
+   "parts": [
+    "plyta_g",
+    "wozek_g1",
+    "wozek_d1",
+    "wozek_g2",
+    "wozek_d2",
+    "plyta_g2",
+    "plyta_d",
+    "plyta_d2",
+    "siodlo_g",
+    "siodlo_d",
+    "plyta_mx",
+    "silnik_x",
+    "kolo_x",
+    "rolka_x1",
+    "rolka_x2",
+    "profil_kp",
+    "profil_kt",
+    "blacha_kp",
+    "blacha_kt",
+    "szyna_z",
+    "glowica_zg",
+    "glowica_zd",
+    "sruba_z",
+    "loz_zg",
+    "loz_zd",
+    "sprzeglo",
+    "silnik_z",
+    "szafka",
+    "uchwyt_zg",
+    "kranc_zg",
+    "uchwyt_zd",
+    "kranc_zd",
+    "uchwyt_x",
+    "pinda_x",
+    "uchwyt_pz",
+    "prow_z",
+    "k_wiazka_x",
+    "k_pinda_x",
+    "k_silnik_x",
+    "k_silnik_z",
+    "k_kranc_zg",
+    "k_kranc_zd",
+    "k_szafka_z",
+    "zl_wozki_x",
+    "zl_wozki_xd",
+    "zl_siodlo_g",
+    "zl_siodlo_gt",
+    "zl_siodlo_d",
+    "zl_kolumna_bok_1",
+    "zl_kolumna_bok_2",
+    "zl_kolumna_tyl_1",
+    "zl_kolumna_tyl_2",
+    "zl_silnik_x",
+    "zl_rolki_x",
+    "zl_blacha_p",
+    "zl_blacha_t",
+    "zl_szafka",
+    "zl_szyna_z",
+    "zl_glowica_g",
+    "zl_glowica_d",
+    "zl_silnik_z",
+    "zl_uchwyt_x",
+    "zl_pinda_x",
+    "zl_uchwyt_pz",
+    "zl_krancowka_5",
+    "zl_krancowka_6",
+    "zl_mikro_zg",
+    "zl_mikro_zd"
    ],
    "by": [
-    "0",
-    "0",
-    "-w1 * skala"
+    0,
+    0,
+    "-(wk) * skala"
+   ]
+  },
+  {
+   "parts": [
+    "plyta_z",
+    "plyta_z2",
+    "wozek_zd",
+    "wozek_zg",
+    "korpus_j1",
+    "pokrywa_j1",
+    "oprawa_nakretki",
+    "nakretka",
+    "loz_j1g",
+    "loz_j1d",
+    "plyta_m1",
+    "przekl_j1",
+    "silnik_j1",
+    "kolo_j1m",
+    "pas_j1",
+    "uchwyt_s1",
+    "kranc_j1",
+    "ramie_pz",
+    "k_glowna_j1",
+    "k_silnik_j1",
+    "k_kranc_j1",
+    "zl_wozki_z",
+    "zl_korpus_j1",
+    "zl_oprawa",
+    "zl_nakretka",
+    "zl_ramie_pz",
+    "zl_plyta_m1",
+    "zl_przekl_j1",
+    "zl_krancowka_1",
+    "zl_mikro_s1"
+   ],
+   "turn": "-(gzy) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + 0 mm",
+    "0 mm - 150 mm",
+    "main.h_blatu - 16 mm + os_z + -15 mm"
+   ]
+  },
+  {
+   "parts": [
+    "plyta_z",
+    "plyta_z2",
+    "wozek_zd",
+    "wozek_zg",
+    "korpus_j1",
+    "pokrywa_j1",
+    "oprawa_nakretki",
+    "nakretka",
+    "loz_j1g",
+    "loz_j1d",
+    "plyta_m1",
+    "przekl_j1",
+    "silnik_j1",
+    "kolo_j1m",
+    "pas_j1",
+    "uchwyt_s1",
+    "kranc_j1",
+    "ramie_pz",
+    "k_glowna_j1",
+    "k_silnik_j1",
+    "k_kranc_j1",
+    "zl_wozki_z",
+    "zl_korpus_j1",
+    "zl_oprawa",
+    "zl_nakretka",
+    "zl_ramie_pz",
+    "zl_plyta_m1",
+    "zl_przekl_j1",
+    "zl_krancowka_1",
+    "zl_mikro_s1"
+   ],
+   "turn": "gzx * skala",
+   "axis": "y",
+   "about": [
+    "os_x + 0 mm",
+    "0 mm - 150 mm",
+    "main.h_blatu - 16 mm + os_z + -15 mm"
+   ]
+  },
+  {
+   "parts": [
+    "plyta_z",
+    "plyta_z2",
+    "wozek_zd",
+    "wozek_zg",
+    "korpus_j1",
+    "pokrywa_j1",
+    "oprawa_nakretki",
+    "nakretka",
+    "loz_j1g",
+    "loz_j1d",
+    "plyta_m1",
+    "przekl_j1",
+    "silnik_j1",
+    "kolo_j1m",
+    "pas_j1",
+    "uchwyt_s1",
+    "kranc_j1",
+    "ramie_pz",
+    "k_glowna_j1",
+    "k_silnik_j1",
+    "k_kranc_j1",
+    "zl_wozki_z",
+    "zl_korpus_j1",
+    "zl_oprawa",
+    "zl_nakretka",
+    "zl_ramie_pz",
+    "zl_plyta_m1",
+    "zl_przekl_j1",
+    "zl_krancowka_1",
+    "zl_mikro_s1"
+   ],
+   "by": [
+    0,
+    0,
+    "-(w1) * skala"
+   ]
+  },
+  {
+   "parts": [
+    "nasada_1",
+    "wal_j1",
+    "dystans_j1",
+    "kolo_j1",
+    "zl_nasada_1",
+    "zl_kolo_duze_1"
+   ],
+   "turn": "-(g1y) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + 0 mm",
+    "0 mm - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 67 mm"
+   ]
+  },
+  {
+   "parts": [
+    "nasada_1",
+    "wal_j1",
+    "dystans_j1",
+    "kolo_j1",
+    "zl_nasada_1",
+    "zl_kolo_duze_1"
+   ],
+   "turn": "g1x * skala",
+   "axis": "y",
+   "about": [
+    "os_x + 0 mm",
+    "0 mm - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 67 mm"
+   ]
+  },
+  {
+   "parts": [
+    "nasada_1",
+    "wal_j1",
+    "dystans_j1",
+    "kolo_j1",
+    "zl_nasada_1",
+    "zl_kolo_duze_1"
+   ],
+   "by": [
+    0,
+    0,
+    "-(w1) * skala"
    ]
   },
   {
@@ -503,27 +1191,172 @@
     "profil_1p",
     "plyta_m2",
     "przekl_j2",
-    "silnik_j2"
+    "silnik_j2",
+    "kolo_j2m",
+    "k_l1",
+    "k_silnik_j2",
+    "zl_plyta_m_1",
+    "zl_silnik_m_1"
    ],
-   "by": [
-    "0",
-    "0",
-    "-(w1 + w2) / 2 * skala"
+   "turn": "-(h1y) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + 0 mm",
+    "0 mm - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 67 mm"
    ]
   },
   {
    "parts": [
-    "koncowka_1",
-    "nasada_2",
-    "kolo_j2",
-    "pas_j2",
-    "loz_j2g",
-    "loz_j2d"
+    "profil_1l",
+    "profil_1p",
+    "plyta_m2",
+    "przekl_j2",
+    "silnik_j2",
+    "kolo_j2m",
+    "k_l1",
+    "k_silnik_j2",
+    "zl_plyta_m_1",
+    "zl_silnik_m_1"
+   ],
+   "turn": "h1x * skala",
+   "axis": "y",
+   "about": [
+    "os_x + 0 mm",
+    "0 mm - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 67 mm"
+   ]
+  },
+  {
+   "parts": [
+    "profil_1l",
+    "profil_1p",
+    "plyta_m2",
+    "przekl_j2",
+    "silnik_j2",
+    "kolo_j2m",
+    "k_l1",
+    "k_silnik_j2",
+    "zl_plyta_m_1",
+    "zl_silnik_m_1"
    ],
    "by": [
-    "0",
-    "0",
-    "-w2 * skala"
+    0,
+    0,
+    "-(w1) * skala"
+   ]
+  },
+  {
+   "parts": [
+    "koncowka_1l",
+    "koncowka_1p",
+    "loz_j2g",
+    "loz_j2d",
+    "pas_j2",
+    "uchwyt_s2",
+    "kranc_j2",
+    "k_kranc_j2",
+    "zl_koncowka_1",
+    "zl_krancowka_2",
+    "zl_mikro_s2"
+   ],
+   "turn": "-(e1y) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + x2",
+    "y2 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 67 mm"
+   ]
+  },
+  {
+   "parts": [
+    "koncowka_1l",
+    "koncowka_1p",
+    "loz_j2g",
+    "loz_j2d",
+    "pas_j2",
+    "uchwyt_s2",
+    "kranc_j2",
+    "k_kranc_j2",
+    "zl_koncowka_1",
+    "zl_krancowka_2",
+    "zl_mikro_s2"
+   ],
+   "turn": "e1x * skala",
+   "axis": "y",
+   "about": [
+    "os_x + x2",
+    "y2 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 67 mm"
+   ]
+  },
+  {
+   "parts": [
+    "koncowka_1l",
+    "koncowka_1p",
+    "loz_j2g",
+    "loz_j2d",
+    "pas_j2",
+    "uchwyt_s2",
+    "kranc_j2",
+    "k_kranc_j2",
+    "zl_koncowka_1",
+    "zl_krancowka_2",
+    "zl_mikro_s2"
+   ],
+   "by": [
+    0,
+    0,
+    "-(w2) * skala"
+   ]
+  },
+  {
+   "parts": [
+    "nasada_2",
+    "wal_j2",
+    "dystans_j2",
+    "kolo_j2",
+    "zl_nasada_2",
+    "zl_kolo_duze_2"
+   ],
+   "turn": "-(g2y) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + x2",
+    "y2 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 131 mm"
+   ]
+  },
+  {
+   "parts": [
+    "nasada_2",
+    "wal_j2",
+    "dystans_j2",
+    "kolo_j2",
+    "zl_nasada_2",
+    "zl_kolo_duze_2"
+   ],
+   "turn": "g2x * skala",
+   "axis": "y",
+   "about": [
+    "os_x + x2",
+    "y2 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 131 mm"
+   ]
+  },
+  {
+   "parts": [
+    "nasada_2",
+    "wal_j2",
+    "dystans_j2",
+    "kolo_j2",
+    "zl_nasada_2",
+    "zl_kolo_duze_2"
+   ],
+   "by": [
+    0,
+    0,
+    "-(w2) * skala"
    ]
   },
   {
@@ -531,155 +1364,435 @@
     "profil_2l",
     "profil_2p",
     "plyta_m3",
-    "silnik_j3"
+    "silnik_j3",
+    "kolo_j3m",
+    "pas_j3",
+    "k_l2",
+    "k_silnik_j3",
+    "zl_plyta_m_2",
+    "zl_silnik_m_2"
    ],
-   "by": [
-    "0",
-    "0",
-    "-(w2 + w3) / 2 * skala"
+   "turn": "-(h2y) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + x2",
+    "y2 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 131 mm"
    ]
   },
   {
    "parts": [
-    "koncowka_2",
+    "profil_2l",
+    "profil_2p",
+    "plyta_m3",
+    "silnik_j3",
+    "kolo_j3m",
+    "pas_j3",
+    "k_l2",
+    "k_silnik_j3",
+    "zl_plyta_m_2",
+    "zl_silnik_m_2"
+   ],
+   "turn": "h2x * skala",
+   "axis": "y",
+   "about": [
+    "os_x + x2",
+    "y2 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 131 mm"
+   ]
+  },
+  {
+   "parts": [
+    "profil_2l",
+    "profil_2p",
+    "plyta_m3",
+    "silnik_j3",
+    "kolo_j3m",
+    "pas_j3",
+    "k_l2",
+    "k_silnik_j3",
+    "zl_plyta_m_2",
+    "zl_silnik_m_2"
+   ],
+   "by": [
+    0,
+    0,
+    "-(w2) * skala"
+   ]
+  },
+  {
+   "parts": [
+    "koncowka_2l",
+    "koncowka_2p",
+    "loz_j3g",
+    "loz_j3d",
+    "uchwyt_s3",
+    "kranc_j3",
+    "k_kranc_j3",
+    "zl_koncowka_2",
+    "zl_krancowka_3",
+    "zl_mikro_s3"
+   ],
+   "turn": "-(e2y) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + x3",
+    "y3 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 131 mm"
+   ]
+  },
+  {
+   "parts": [
+    "koncowka_2l",
+    "koncowka_2p",
+    "loz_j3g",
+    "loz_j3d",
+    "uchwyt_s3",
+    "kranc_j3",
+    "k_kranc_j3",
+    "zl_koncowka_2",
+    "zl_krancowka_3",
+    "zl_mikro_s3"
+   ],
+   "turn": "e2x * skala",
+   "axis": "y",
+   "about": [
+    "os_x + x3",
+    "y3 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 131 mm"
+   ]
+  },
+  {
+   "parts": [
+    "koncowka_2l",
+    "koncowka_2p",
+    "loz_j3g",
+    "loz_j3d",
+    "uchwyt_s3",
+    "kranc_j3",
+    "k_kranc_j3",
+    "zl_koncowka_2",
+    "zl_krancowka_3",
+    "zl_mikro_s3"
+   ],
+   "by": [
+    0,
+    0,
+    "-(w3) * skala"
+   ]
+  },
+  {
+   "parts": [
     "kolnierz",
+    "wal_j3",
+    "dystans_j3",
+    "kolo_j3",
+    "piasta_j3",
     "widelki",
     "policzek_l",
     "policzek_p",
     "os_poch",
-    "korpus",
+    "klocek",
+    "uchwyt_t0",
+    "kranc_t0",
+    "uchwyt_t15",
+    "kranc_t15",
+    "k_kranc_t0",
+    "k_kranc_t15",
+    "zl_kolo_j3",
+    "zl_piasta_j3",
+    "zl_kolnierz",
+    "zl_krancowka_4",
+    "zl_krancowka_t0",
+    "zl_mikro_t0",
+    "zl_mikro_t15",
+    "zl_widelki",
+    "zl_policzek_l",
+    "zl_policzek_p",
+    "zl_klocek",
+    "zl_zderzak",
+    "zl_opor15"
+   ],
+   "turn": "-(g3y) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + x3",
+    "y3 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 80 mm"
+   ]
+  },
+  {
+   "parts": [
+    "kolnierz",
+    "wal_j3",
+    "dystans_j3",
     "kolo_j3",
-    "pas_j3"
+    "piasta_j3",
+    "widelki",
+    "policzek_l",
+    "policzek_p",
+    "os_poch",
+    "klocek",
+    "uchwyt_t0",
+    "kranc_t0",
+    "uchwyt_t15",
+    "kranc_t15",
+    "k_kranc_t0",
+    "k_kranc_t15",
+    "zl_kolo_j3",
+    "zl_piasta_j3",
+    "zl_kolnierz",
+    "zl_krancowka_4",
+    "zl_krancowka_t0",
+    "zl_mikro_t0",
+    "zl_mikro_t15",
+    "zl_widelki",
+    "zl_policzek_l",
+    "zl_policzek_p",
+    "zl_klocek",
+    "zl_zderzak",
+    "zl_opor15"
    ],
-   "by": [
-    "0",
-    "0",
-    "-w3 * skala"
+   "turn": "g3x * skala",
+   "axis": "y",
+   "about": [
+    "os_x + x3",
+    "y3 - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 80 mm"
    ]
   },
   {
    "parts": [
-    "szczeka_d",
-    "nosnik",
-    "wsp_rolki",
-    "rolka_k",
-    "serwo",
-    "wozek_u",
-    "szczeka_g",
-    "oprawka_1",
-    "oprawka_2"
+    "kolnierz",
+    "wal_j3",
+    "dystans_j3",
+    "kolo_j3",
+    "piasta_j3",
+    "widelki",
+    "policzek_l",
+    "policzek_p",
+    "os_poch",
+    "klocek",
+    "uchwyt_t0",
+    "kranc_t0",
+    "uchwyt_t15",
+    "kranc_t15",
+    "k_kranc_t0",
+    "k_kranc_t15",
+    "zl_kolo_j3",
+    "zl_piasta_j3",
+    "zl_kolnierz",
+    "zl_krancowka_4",
+    "zl_krancowka_t0",
+    "zl_mikro_t0",
+    "zl_mikro_t15",
+    "zl_widelki",
+    "zl_policzek_l",
+    "zl_policzek_p",
+    "zl_klocek",
+    "zl_zderzak",
+    "zl_opor15"
    ],
    "by": [
-    "0",
-    "0",
-    "-(w3 + w4) / 2 * skala"
+    0,
+    0,
+    "-(w3) * skala"
    ]
   },
   {
    "parts": [
+    "korpus",
     "belka",
+    "szyna_u",
+    "napinacz",
     "taca_l",
     "taca_p",
-    "szyna_u",
-    "arkusz_r",
-    "zaczep_r",
-    "wydruk_r"
-   ],
-   "by": [
-    "0",
-    "0",
-    "-w4 * skala"
-   ]
-  },
-  {
-   "parts": [
-    "napinacz"
-   ],
-   "by": [
-    "0",
-    "0",
-    "-wk * skala"
-   ]
-  },
-  {
-   "parts": [
-    "wal_j1",
-    "pierscien_j1",
-    "kolo_j1m",
-    "oprawa_nakretki",
-    "nakretka",
-    "wozek_zd",
-    "wozek_zg"
-   ],
-   "by": [
-    "0",
-    "0",
-    "-w1 * skala"
-   ]
-  },
-  {
-   "parts": [
-    "wal_j2",
-    "pierscien_j2",
-    "kolo_j2m"
-   ],
-   "by": [
-    "0",
-    "0",
-    "-w2 * skala"
-   ]
-  },
-  {
-   "parts": [
-    "kolo_j3m"
-   ],
-   "by": [
-    "0",
-    "0",
-    "-(w2 + w3) / 2 * skala"
-   ]
-  },
-  {
-   "parts": [
-    "wal_j3",
-    "loz_j3g",
-    "loz_j3d",
+    "przekl_u",
     "silnik_u",
     "kolo_um",
-    "pas_u"
-   ],
-   "by": [
-    "0",
-    "0",
-    "-w3 * skala"
-   ]
-  },
-  {
-   "parts": [
+    "rolka_u",
+    "pas_u",
+    "szczeka_d",
+    "nosnik",
+    "popychacz",
+    "wozek_u",
+    "pinda",
+    "serwo",
     "os_szczek",
-    "ciegno",
     "guma_d1",
     "guma_d2",
-    "guma_g1",
-    "guma_g2",
     "sprezyna_1",
     "sprezyna_2",
-    "pinda"
+    "ciegno",
+    "szczeka_g",
+    "guma_g1",
+    "guma_g2",
+    "oprawka_1",
+    "oprawka_2",
+    "arkusz_r",
+    "zaczep_r",
+    "wydruk_r",
+    "uchwyt_us",
+    "uchwyt_ur",
+    "prow_u",
+    "k_narzedzie",
+    "k_silnik_u",
+    "k_serwo",
+    "k_pinda",
+    "zl_belka",
+    "zl_taca_l",
+    "zl_taca_p",
+    "zl_przekl_u",
+    "zl_napinacz",
+    "zl_rolka_u",
+    "zl_szyna_u",
+    "zl_wozek_u",
+    "zl_szczeka",
+    "zl_szczeka_stopy",
+    "zl_popychacz",
+    "zl_kowadelko",
+    "zl_oprawki",
+    "zl_sprezyny",
+    "zl_serwo_l",
+    "zl_serwo_p",
+    "zl_uchwyt_us"
    ],
-   "by": [
-    "0",
-    "0",
-    "-(w3 + w4) / 2 * skala"
+   "turn": "-(gpy) * skala",
+   "axis": "x",
+   "about": [
+    "os_x + ox",
+    "oy - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 17 mm"
    ]
   },
   {
    "parts": [
-    "rolka_u"
+    "korpus",
+    "belka",
+    "szyna_u",
+    "napinacz",
+    "taca_l",
+    "taca_p",
+    "przekl_u",
+    "silnik_u",
+    "kolo_um",
+    "rolka_u",
+    "pas_u",
+    "szczeka_d",
+    "nosnik",
+    "popychacz",
+    "wozek_u",
+    "pinda",
+    "serwo",
+    "os_szczek",
+    "guma_d1",
+    "guma_d2",
+    "sprezyna_1",
+    "sprezyna_2",
+    "ciegno",
+    "szczeka_g",
+    "guma_g1",
+    "guma_g2",
+    "oprawka_1",
+    "oprawka_2",
+    "arkusz_r",
+    "zaczep_r",
+    "wydruk_r",
+    "uchwyt_us",
+    "uchwyt_ur",
+    "prow_u",
+    "k_narzedzie",
+    "k_silnik_u",
+    "k_serwo",
+    "k_pinda",
+    "zl_belka",
+    "zl_taca_l",
+    "zl_taca_p",
+    "zl_przekl_u",
+    "zl_napinacz",
+    "zl_rolka_u",
+    "zl_szyna_u",
+    "zl_wozek_u",
+    "zl_szczeka",
+    "zl_szczeka_stopy",
+    "zl_popychacz",
+    "zl_kowadelko",
+    "zl_oprawki",
+    "zl_sprezyny",
+    "zl_serwo_l",
+    "zl_serwo_p",
+    "zl_uchwyt_us"
+   ],
+   "turn": "gpx * skala",
+   "axis": "y",
+   "about": [
+    "os_x + ox",
+    "oy - 150 mm",
+    "main.h_blatu - 16 mm + os_z + 17 mm"
+   ]
+  },
+  {
+   "parts": [
+    "korpus",
+    "belka",
+    "szyna_u",
+    "napinacz",
+    "taca_l",
+    "taca_p",
+    "przekl_u",
+    "silnik_u",
+    "kolo_um",
+    "rolka_u",
+    "pas_u",
+    "szczeka_d",
+    "nosnik",
+    "popychacz",
+    "wozek_u",
+    "pinda",
+    "serwo",
+    "os_szczek",
+    "guma_d1",
+    "guma_d2",
+    "sprezyna_1",
+    "sprezyna_2",
+    "ciegno",
+    "szczeka_g",
+    "guma_g1",
+    "guma_g2",
+    "oprawka_1",
+    "oprawka_2",
+    "arkusz_r",
+    "zaczep_r",
+    "wydruk_r",
+    "uchwyt_us",
+    "uchwyt_ur",
+    "prow_u",
+    "k_narzedzie",
+    "k_silnik_u",
+    "k_serwo",
+    "k_pinda",
+    "zl_belka",
+    "zl_taca_l",
+    "zl_taca_p",
+    "zl_przekl_u",
+    "zl_napinacz",
+    "zl_rolka_u",
+    "zl_szyna_u",
+    "zl_wozek_u",
+    "zl_szczeka",
+    "zl_szczeka_stopy",
+    "zl_popychacz",
+    "zl_kowadelko",
+    "zl_oprawki",
+    "zl_sprezyny",
+    "zl_serwo_l",
+    "zl_serwo_p",
+    "zl_uchwyt_us"
    ],
    "by": [
-    "0",
-    "0",
-    "-wk * skala"
+    0,
+    0,
+    "-(wo) * skala"
    ]
   }
  ]

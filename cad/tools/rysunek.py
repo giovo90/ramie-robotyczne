@@ -4,7 +4,7 @@ Cztery arkusze A1 (DXF do edycji, PDF, SVG). Krawędzie liczy HLR z bryły STEP,
 import sys,json,math,os,datetime,subprocess
 import numpy as np
 from robot import Robot
-from zloz import ik,ZR,STACJE
+from zloz import ik,ZR,STACJE,DRZWI
 from cykl import wymiana,q as stan_q,theta
 DRUK=[STACJE[k]['x'] for k in('mk4_1','mk4_2','x1','h2d')]; REGAL=[STACJE[k]['x'] for k in('regal','regal_h')]; POLKI=[STACJE[f'polka_{i}']['x'] for i in range(1,5)]
 import cadquery as cq
@@ -20,17 +20,19 @@ from ezdxf.enums import TextEntityAlignment as TA
 def trsf(M):
     t=gp_Trsf(); t.SetValues(*[float(v) for v in M[:3,:4].ravel()]); return t
 def bryly(step,r):
-    """Dopasowuje bryły STEP do nazw przez obrys w pozycji z modelu"""
-    sol=cq.importers.importStep(step).solids().vals(); T=r.T(r.q0); out={n:[] for n in r.body}
-    B={n:r.bb(n,T[r.grupa[n]]) for n in r.body}
-    N=list(B); lo=np.array([B[n][0] for n in N]); hi=np.array([B[n][1] for n in N])
-    for s in sol:
-        b=s.BoundingBox(0.05); a=np.array([b.xmin,b.ymin,b.zmin]); c=np.array([b.xmax,b.ymax,b.zmax])
-        d=np.abs(lo-a).max(1)+np.abs(hi-c).max(1); i=int(d.argmin())
-        if d[i]>6:   # część z kilku brył: najmniejszy obrys, który ją zawiera
-            ok=np.where((lo-1.5<=a).all(1)&(hi+1.5>=c).all(1))[0]; assert len(ok),(a,c); i=min(ok,key=lambda k:np.prod(hi[k]-lo[k]))
-        out[N[i]].append(s)
-    br=[n for n in N if not out[n]]; print('brył STEP',len(sol),'bez bryły:',br); return out
+    """Przypisuje bryły STEP do nazw: porównuje obrys każdej spójnej części siatki z obrysem bryły (śruby jednej grupy to kilka brył)"""
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components; from scipy.optimize import linear_sum_assignment
+    sol=cq.importers.importStep(step).solids().vals(); T=r.T(r.q0); cz=[]; C={}
+    for n,k in r.body.items():
+        P,I=r.shape[k]
+        if k not in C:
+            _,w=np.unique(np.round(P,3),axis=0,return_inverse=True); w=w.ravel(); J=w[I]; m=w.max()+1
+            l=connected_components(coo_matrix((np.ones(2*len(J)),(np.r_[J[:,0],J[:,1]],np.r_[J[:,1],J[:,2]])),(m,m)),False)[1][w]; C[k]=[l==a for a in np.unique(l)] if n.startswith('zl_') else [np.ones(len(P),bool)]
+        M=T[r.grupa[n]]@r.M0[n]; X=P@M[:3,:3].T+M[:3,3]; cz+=[(n,np.r_[X[a].min(0),X[a].max(0)]) for a in C[k]]
+    B=np.array([(b.xmin,b.ymin,b.zmin,b.xmax,b.ymax,b.zmax) for b in(s.BoundingBox(0.05) for s in sol)]); A=np.array([a for _,a in cz])
+    D=np.abs(B[:,None]-A[None]).max(2); w,k=linear_sum_assignment(np.minimum(D,50)); out={n:[] for n in r.body}; zle=0
+    for a,b in zip(w,k): out[cz[b][0]].append(sol[a]); zle+=D[a,b]>3
+    print('brył STEP',len(sol),'części siatki',len(cz),'niedopasowane',zle,[n for n in out if not out[n]]); return out
 class Scena:
     def __init__(s,r,sh,q,nazwy):
         s.r=r; T=r.T(q); s.M={n:T[r.grupa[n]]@np.linalg.inv(r.T(r.q0)[r.grupa[n]]) for n in nazwy}; s.W={n:T[r.grupa[n]]@r.M0[n] for n in nazwy}; s.sh=sh; s.n=nazwy
@@ -81,7 +83,7 @@ class Arkusz:
         s.linia((x+95,y),(x+95,y+26),'RAMKA')
         s.t((x+4,y+41),'Robot SCARA na szynie: 2 × MK4, X1, H2D',5.5); s.t((x+4,y+30.5),tytul,4.5)
         s.t((x+4,y+17.5),f'Skala {skala}',4); s.t((x+99,y+17.5),f'Arkusz {nr} z {ile}, format A1',4)
-        s.t((x+4,y+4.5),'Wymiary w mm, rzutowanie E',3.5); s.t((x+99,y+4.5),f'{datetime.date.today()}  wersja 5',3.5)
+        s.t((x+4,y+4.5),'Wymiary w mm, rzutowanie E',3.5); s.t((x+99,y+4.5),f'{datetime.date.today()}  wersja 6',3.5)
     def linia(s,a,b,l='CIENKIE'): s.m.add_line(a,b,dxfattribs={'layer':l})
     def t(s,p,txt,h=3.5,al=TA.LEFT,l='TEKST'): s.m.add_text(txt,height=h,dxfattribs={'style':'PL','layer':l}).set_placement(p,align=al)
     def widok(s,seg,p0,sk,srodek):
@@ -144,10 +146,12 @@ def main(step,built,asm,pozj,kat):
     st=dict(r.q0); st.update(stan_q(next(p for n,p,*_ in wymiana('mk4_2','polka_1','regal',1) if n.startswith('Zaciśnięcie'))))
     st_=('stale','d_x1','d_h2d'); ruch=[n for n in r.body if r.grupa[n] not in st_]; stale=[n for n in r.body if r.grupa[n] in st_]
     # ---- arkusz 1: układ ogólny 1:10
-    k=.1; sc=Scena(r,sh,st,[n for n in r.body if not n.startswith('wydruk_r')]); al=[x for n in sc.n for x in sc.ksztalty(n)]; A=Arkusz(1,4,'Układ ogólny','1:10')
+    k=.1; sc=Scena(r,sh,st,[n for n in r.body if not n.startswith(('wydruk_r','zl_'))]); al=[x for n in sc.n for x in sc.ksztalty(n)]; A=Arkusz(1,4,'Układ ogólny','1:10')
     f=A.widok(hlr(al,'przod',1.2),(300,345),k,(0,0)); g=A.widok(hlr(al,'gora',1.2),(300,190),k,(0,0)); b=A.widok(hlr(al,'lewy',1.2),(700,345),k,(0,0))
     for t,x,y in (('Widok z przodu',300,522),('Widok z góry',300,298),('Widok z lewej',662,522)): A.t((x,y),t,5,TA.CENTER)
     W=lambda *a,**q:A.wym(*a,sk=k,**q)
+    PR=lambda F,u,v:A.m.add_lwpolyline([F(*u),F(v[0],u[1]),F(*v),F(u[0],v[1])],close=True,dxfattribs={'layer':'CIENKIE'})      # istniejący blat, linią cienką
+    PR(f,(-2600,858),(2600,890)); PR(g,(-2600,0),(2600,900)); PR(b,(-900,858),(0,890))
     W(f(-2600,0),f(2600,0),334); W(f(2600,0),f(2600,890),572,90); W(f(2600,858),f(2600,890),582,90,txt='32')
     X=st['os_x']; zz=r.bb('profil_kp',np.eye(4)); W(b(125,zz[0][2]),b(125,zz[1][2]),b(480,0)[0],90); W(b(125,0),b(125,zz[0][2]),b(480,0)[0],90)
     W(g(-2500,30),g(2500,30),g(0,-520)[1],txt='szyny HGR15: 5000')
@@ -159,23 +163,23 @@ def main(step,built,asm,pozj,kat):
     L=b(-420,0)[0]
     for z,t in ((ZR+400,'+400'),(ZR,'0'),(ZR-400,'-400')): A.linia((b(330,0)[0]-60,b(0,z)[1]),(b(-330,0)[0]+66,b(0,z)[1]),'OSIE'); A.t((b(330,0)[0]-62,b(0,z)[1]-1.5),t,3.5,TA.RIGHT)
     W((b(330,0)[0]-52,b(0,ZR)[1]),(b(330,0)[0]-52,b(0,ZR+400)[1]),b(330,0)[0]-52,90); W((b(330,0)[0]-52,b(0,ZR-400)[1]),(b(330,0)[0]-52,b(0,ZR)[1]),b(330,0)[0]-52,90)
-    W(b(0,0),b(-900,0),330); W(b(-250,0),b(-250-70,0),338,txt='70')
-    A.tabela(30,130,[(50,'l'),(158,'l')],[('Dane',''),('Skok X','4630, limity −2150 … 2480'),('Skok Z','812 (−400 … +412 od środka blatu)'),('Ramię','L1 = L2 = 320'),('Zasięg','600 w głąb stołu, 200 przed krawędź'),('Udźwig','1 kg wydruku + płyta (H2D razem 1,48 kg)'),('Spód płyty nad blatem','MK4 88, X1 118, H2D 216 (podstawa 88), półki 88, regały 75 i 95'),('Zawiasy drzwi, x','X1 −1060 (R 360), H2D −555 (R 420), do zmierzenia'),('Napędy','X: NEMA23, reszta: 5 × NEMA17 z MK3, szczęki: serwo'),('Masa jezdna','23,2 kg bez ładunku'),('Wydruk','do 190 mm na MK4 i X1, H2D sprawdzone do 200 w pełnym cyklu')])
-    A.tabela(250,130,[(12,'c'),(100,'l'),(14,'c')],[('Poz.','Nazwa','Szt.')]+[(p,B[p]['nazwa'],B[p]['szt']) for p in (1,2,17,18,19,58,59,60,61,62,63,64,78)])
-    S1=Scena(r,sh,st,stale); wd=widoczne(S1,'gora',{n:p for n,p in poz.items() if p in(1,2,58,59,60,61,62,63)},4); wp=widoczne(S1,'przod',{n:p for n,p in poz.items() if p in(17,18,19,64,78)},4)
+    W(b(0,0),b(-900,0),330); W(b(0,0),b(-80,0),338,txt='80')
+    A.tabela(30,130,[(50,'l'),(158,'l')],[('Dane',''),('Skok X','4630, limity −2480 … 2150'),('Skok Z','812 (−400 … +412 od środka blatu)'),('Ramię','L1 = L2 = 320'),('Zasięg','600 w głąb stołu, 200 przed krawędź'),('Udźwig','1 kg wydruku + płyta (H2D razem 1,48 kg)'),('Drukarki','przód obudowy 80 od krawędzi blatu'),('Spód płyty nad blatem',f"MK4 88, X1 {STACJE['x1']['T']-890:g}, H2D {STACJE['h2d']['T']-890:g}, półki 88, regały 75 i 95"),('Zawiasy drzwi, x',f"X1 {DRZWI['x1']['x']} (R 360), H2D {DRZWI['h2d']['x']} (R 420), do zmierzenia".replace('-','−')),('Napędy','X: NEMA23, reszta: 5 × NEMA17 z MK3, szczęki: serwo'),('Masa jezdna','26,3 kg bez ładunku'),('Wydruk','do 180 mm na MK4 i X1, H2D sprawdzone do 200 w pełnym cyklu')])
+    A.tabela(250,130,[(12,'c'),(100,'l'),(14,'c')],[('Poz.','Nazwa','Szt.')]+[(p,B[p]['nazwa'],B[p]['szt']) for p in (1,2,19,20,21,82,83,86,87,92,93,94,95,96,97,98,99)])
+    S1=Scena(r,sh,st,stale); wd=widoczne(S1,'gora',{n:p for n,p in poz.items() if p in(1,2,82,92,93,95,96,97,98)},4); wp=widoczne(S1,'przod',{n:p for n,p in poz.items() if p in(19,20,21,86,87,94,99)},4)
     A.balony({p:g(*v[1]) for p,v in wd.items()},24,604,150,280); A.balony({p:f(*v[1]) for p,v in wp.items()},24,604,370,440); pdf.append(A.zapisz(kat))
     # ---- arkusz 2: robot 1:5
-    k=.2; ro=[n for n in ruch if n not in('wydruk_r','arkusz_r','zaczep_r')]; q=dict(r.q0); sc=Scena(r,sh,q,ro); al=[x for n in ro for x in sc.ksztalty(n)]; X=q['os_x']; A=Arkusz(2,4,'Robot, pozycja przejazdu','1:5')
+    k=.2; ro=[n for n in ruch if n not in('wydruk_r','arkusz_r','zaczep_r')]; XS=-230; q=dict(r.q0); sc=Scena(r,sh,q,ro); al=[x for n in ro for x in sc.ksztalty(n)]; X=q['os_x']; A=Arkusz(2,4,'Robot, pozycja przejazdu','1:5')
     W=lambda *a,**w:A.wym(*a,sk=k,**w); T_=890
     pr=(150,390); lw=(405,390); go=(150,165)
-    f=A.widok(hlr(al,'przod'),pr,k,(X,T_)); b=A.widok(hlr(al,'lewy'),lw,k,(0,T_)); g=A.widok(hlr(al,'gora'),go,k,(X,0))
-    for c,F,o in (('przod',f,(X-430,X+480)),('lewy',b,(-330,330))):
+    f=A.widok(hlr(al,'przod'),pr,k,(X+XS,T_)); b=A.widok(hlr(al,'lewy'),lw,k,(0,T_)); g=A.widok(hlr(al,'gora'),go,k,(X+XS,-150))
+    for c,F,o in (('przod',f,(X+XS-500,X+XS+520)),('lewy',b,(-330,330))):
         for z in (858,890): A.linia(F(o[0],z),F(o[1],z),'CIENKIE')
-    A.linia(g(X-430,0),g(X+480,0),'CIENKIE'); A.t(g(X+300,6),'krawędź blatu',3)
+    A.linia(g(X+XS-500,0),g(X+XS+520,0),'CIENKIE'); A.t(g(X+XS-60,8),'krawędź blatu',3)
     for t,x,y in (('Widok z przodu',150,556),('Widok z lewej',405,556),('Widok z góry',150,262)): A.t((x,y),t,5,TA.CENTER)
     ALL={n:r.bb(n,r.T(q)[r.grupa[n]]) for n in ro}; lo=np.min([v[0] for v in ALL.values()],0); hi=np.max([v[1] for v in ALL.values()],0)
     W(b(-300,lo[2]),b(-300,hi[2]),b(-345,0)[0],90); W(f(ALL['wozek_g1'][0][0]+30.7,900),f(ALL['wozek_g2'][0][0]+30.7,900),f(0,1420)[1],txt='200')
-    W(b(-30,890),b(85,890),f(0,280)[1],txt='115')
+    W(b(-30,890),b(125,890),f(0,280)[1],txt='155')
     W(b(-30,858),b(-30,890),b(-250,0)[0],90,txt='32')
     vis={}
     for w,F,xl,xr,y0,y1 in (('przod',f,38,262,275,545),('lewy',b,300,498,275,545),('gora',g,38,262,45,255)):
@@ -184,9 +188,9 @@ def main(step,built,asm,pozj,kat):
     for p,l in vis.items():
         s_=max(l); wyb.setdefault(s_[1],{})[p]=s_[2]
     A.balony(wyb.get('przod',{}),38,268,285,545); A.balony(wyb.get('lewy',{}),312,498,285,545); A.balony(wyb.get('gora',{}),38,268,35,255)
-    ni=sorted({poz[n] for n in ro}-set(vis)); poz2=[p for p in sorted({poz[n] for n in ro})]
-    A.tabela(520,580,[(12,'c'),(92,'l'),(12,'c'),(30,'c'),(155,'l')],[('Poz.','Nazwa','Szt.','Źródło','Specyfikacja')]+[(p,B[p]['nazwa'],B[p]['szt'],B[p]['zrodlo'],B[p]['spec'][:64]) for p in poz2],h=7.6)
-    A.t((300,60),'Pozycje '+', '.join(map(str,ni))+': patrz arkusz 3 i 4 (26 siedzi w głowicach 8 i 9)' if ni else '',3.5); A.t((300,53),'Śruby i elektronika: poz. 101–216 w bom.xlsx',3.5); pdf.append(A.zapisz(kat)); print('niewidoczne na ark. 2:',ni)
+    ni=sorted({poz[n] for n in ro if n in poz}-set(vis)); poz2=[p for p in sorted({poz[n] for n in ro if n in poz})]
+    A.tabela(520,580,[(12,'c'),(106,'l'),(12,'c'),(24,'c'),(147,'l')],[('Poz.','Nazwa','Szt.','Źródło','Specyfikacja')]+[(p,B[p]['nazwa'],B[p]['szt'],B[p]['zrodlo'],B[p]['spec'][:62]) for p in poz2],h=min(7.6,505/(len(poz2)+1)))
+    A.t((300,60),'Pozycje '+', '.join(map(str,ni))+': patrz arkusz 3 i 4' if ni else '',3.5); A.t((300,53),'Śruby, przewody i elektronika: od poz. 101 w bom.xlsx',3.5); pdf.append(A.zapisz(kat)); print('niewidoczne na ark. 2:',ni)
     # ---- arkusz 3: przekrój przez wyprostowane ramię 1:2
     k=.5; q=dict(r.q0); q.update(j1=90,j2=0,j3=0,posuw=40,pochylenie=0,szczeki=0,plyta=0); ra=[n for n in ruch if r.grupa[n] in('os_z','j1','j2','j3','pochylenie','posuw','szczeki','plyta') and n!='wydruk_r']; sc=Scena(r,sh,q,ra); T=r.T(q); A=Arkusz(3,4,'Ramię i chwytak, przekrój przez osie','1:2'); W=lambda *a,**w:A.wym(*a,sk=k,**w)
     ax=r.J['j1']['axis'][0]; x0=q['os_x']+0.0; J=T['os_z']@np.array([*r.J['j1']['axis'][0],1]); xs,yJ,zJ=J[:3]; z0=zJ
@@ -221,10 +225,10 @@ def main(step,built,asm,pozj,kat):
     W(f(ys[0]-80,zJ-90),f(ys[0],zJ-90),f(0,zJ-185)[1],txt='80'); W(f(ys[1]-130,zJ-60),f(ys[1],zJ-60),f(0,zJ-185)[1],txt='130,7'); W(f(ys[2]-150,zJ),f(ys[2],zJ),f(0,zJ-185)[1],txt='150,6')
     tl=r.bb('taca_l',T[r.grupa['taca_l']]); W(f(ys[2],tl[0][2]),f(tl[1][1],tl[0][2]),f(0,tl[0][2]-75)[1])
     ar=r.bb('arkusz_r',T[r.grupa['arkusz_r']]); W(f(ys[2],ar[0][2]),f(ys[2],zJ),f(max(tl[1][1],ar[1][1])+15,0)[0],90)
-    fo=A.widok(hlr([x for n in ra if n!='x' for x in sc.ksztalty(n)],'gora',.3)and hlr([x for n in ra for x in obrot(sc,n,xs,yJ)],'gora',.3),(110,190),k,(0,0)); A.t((330,275),'Widok z góry',5,TA.CENTER)
+    fo=A.widok(hlr([x for n in ra if n!='x' for x in sc.ksztalty(n)],'gora',.3)and hlr([x for n in ra for x in obrot(sc,n,xs,yJ)],'gora',.3),(110,212),k,(0,0)); A.t((330,297),'Widok z góry',5,TA.CENTER)
     W(fo(0,-20),fo(320,-20),fo(0,-75)[1]); W(fo(320,-20),fo(640,-20),fo(0,-75)[1]); W(fo(tl[1][1]-yJ,-90),fo(tl[1][1]-yJ,90),fo(tl[1][1]-yJ+35,0)[0],90)
     v=widoczne_przekroj(cie,pol,f,poz); A.balony(v,30,f(max(ar[1][1],tl[1][1])+60,0)[0],f(0,zJ-175)[1],f(0,zJ+150)[1])
-    A.tabela(30,90,[(24,'c'),(90,'l'),(42,'c'),(36,'c'),(36,'c'),(100,'l')],[('Oś','Napęd','Przełożenie','Zakres','Moment obl.','Łożyska'),('J1','NEMA17 MK3 + EG17-G5 + HTD3M 20/90','22,5 : 1','−95° … 100°','39,8 Nm gnący','2 × 6806, wał Ø30/20'),('J2','NEMA17 MK3 + EG17-G5 + HTD3M 20/90','22,5 : 1','±150°','22,4 Nm gnący','2 × 6806, wał Ø30/20'),('J3','NEMA17 MK3 + GT2 16/80','5 : 1','±170°','8,7 Nm gnący','2 × 6804, wał Ø20/12'),('posuw','NEMA17 MK3 + GT2 16 z','32 mm/obr.','252 mm','28 N na krzywce','MGN12H'),('pochylenie','krzywka na posuwie, bez silnika','posuw 46…160 mm','0° … 15°','9,8 Nm','oś Ø10, 2 tulejki 10/12')],h=7)
+    A.tabela(30,90,[(26,'c'),(90,'l'),(48,'c'),(32,'c'),(54,'c'),(90,'l')],[('Oś','Napęd','Przełożenie','Zakres','Moment obl.','Łożyska'),('J1','NEMA17 MK3 + EG17-G5 + HTD3M 20/90','22,5 : 1','75° … 285°','46,4 Nm gnący','2 × 6806 co 90, wał Ø32/30'),('J2','NEMA17 MK3 + EG17-G5 + HTD3M 20/90','22,5 : 1','±150°','22,8 Nm gnący','2 × 6806 co 35, wał Ø32/30'),('J3','NEMA17 MK3 + GT2 16/80','5 : 1','±170°','8,5 Nm gnący','2 × 6804 co 35, wał Ø22/20'),('posuw','NEMA17 MK3 + EG17-G5 + GT2 20 z','8 mm/obr.','252 mm','130 N przy prostowaniu','MGN12H'),('pochylenie','popychacz posuwu i śruba oporowa','posuw 40 … 55,8 mm','0° … 15°','10,0 Nm','oś Ø10, 2 tulejki 10/12')],h=7)
     A.t((30,97),'Numery pozycji według tabeli na arkuszu 2',4)
     pdf.append(A.zapisz(kat)); print('ark. 3 pozycje:',sorted(v),'brak balonu w całym rysunku:',sorted({poz[n] for n in ruch if n in poz}-set(vis)-set(v)))
     arkusz4(r,sh,poz,B,ruch,kat,pdf)
@@ -232,7 +236,7 @@ def main(step,built,asm,pozj,kat):
     for p in pdf: os.remove(p)
 def arkusz4(r,sh,poz,B,ruch,kat,pdf):
     """Chwytak z boku w trzech położeniach posuwu i z przodu, 1:2"""
-    k=.5; A=Arkusz(4,4,'Chwytak: pochylenie 15° z krzywki na posuwie','1:2'); W=lambda *a,**w:A.wym(*a,sk=k,**w); q0=dict(r.q0); q0.update(j1=90,j2=0,j3=0,szczeki=0,plyta=0)
+    k=.5; A=Arkusz(4,4,'Chwytak: prostowanie na końcu posuwu','1:2'); W=lambda *a,**w:A.wym(*a,sk=k,**w); q0=dict(r.q0); q0.update(j1=90,j2=0,j3=0,szczeki=0,plyta=0)
     N=[n for n in ruch if r.grupa[n] in('j3','pochylenie','posuw','szczeki','plyta') and n!='wydruk_r']; vis={}; uz=set()
     def poza(u,p0,opis,wid='lewy',bal=None):
         q=dict(q0,posuw=u,pochylenie=theta(u)); T=r.T(q); sc=Scena(r,sh,q,N); W_=T['pochylenie']@r.M0['os_poch']; o=rzut(np.array([W_[:3,3]]),wid)[0]
@@ -242,12 +246,12 @@ def arkusz4(r,sh,poz,B,ruch,kat,pdf):
         return F,o,T
     F,o,T=poza(40,(255,470),'Posuw 40 mm: płyta w poziomie',bal=(28,330,385,545))
     A.linia(F(o[0]-260,o[1]),F(o[0]+60,o[1]),'OSIE')
-    F,o,T=poza(292,(640,470),'Posuw od 160 do 292 mm: pochylenie 15° na oparciach',bal=(372,725,385,545))
+    F,o,T=poza(292,(640,470),'Posuw od 56 do 292 mm: pochylenie 15° na śrubach',bal=(372,725,385,545))
     a=math.radians(15); A.linia(F(o[0],o[1]),F(o[0]-330,o[1]),'OSIE'); A.linia(F(o[0],o[1]),F(o[0]-330*math.cos(a),o[1]-330*math.sin(a)),'OSIE'); A.t((F(o[0]-300,o[1]-38)[0]-14,F(0,o[1]-38)[1]),'15°',5)
-    F,o,T=poza(103,(255,270),f'Posuw 103 mm: pochylenie {theta(103):.1f}°, rolka na krzywce'.replace('.',','))
+    F,o,T=poza(48,(255,270),f'Posuw 48 mm: pochylenie {theta(48):.1f}°, popychacz na śrubie'.replace('.',','))
     F,o,T=poza(40,(480,270),'Widok od strony płyty','tyl',bal=(395,565,190,350))
-    A.tabela(30,150,[(38,'c'),(38,'c')],[('Posuw [mm]','Pochylenie')]+[(u,f'{theta(u):.1f}°'.replace('.',',')) for u in(40,46,60,80,100,120,140,160,292)],h=7)
-    for i,t in enumerate(('Działanie: rolka na wózku posuwu toczy się po krawędzi krzywki w lewym policzku.','Szczęki wysunięte: rolka poza krzywką, chwytak leży na oparciach obu policzków, 15° w dół.','Szczęki wracają ze 160 na 46 mm: rolka podnosi tacę, płyta przechodzi do poziomu.','Kierunek odwrotny przy odkładaniu. Oś pochylenia Ø10 leży 35 mm za osią J3.','Szczęki zamykają sprężyny, otwiera serwo. Bez zasilania płyta zostaje w szczękach.')): A.t((130,140-i*8),t,3.8)
+    A.tabela(30,150,[(38,'c'),(38,'c')],[('Posuw [mm]','Pochylenie')]+[(u,f'{theta(u):.1f}°'.replace('.',',')) for u in(40,42,44,46,48,50,52,54,56,292)],h=7)
+    for i,t in enumerate(('Szczęki wysunięte: chwytak leży na dwóch śrubach w widłach, 15° w dół. Kąt ustawia się tymi śrubami, 1 obrót = 1,1°.','Ostatnie 16 mm cofania: popychacz pod nośnikiem szczęk dochodzi do śruby prostowania w lewym policzku i podnosi tacę do poziomu.','Poziom ustawia śruba prostowania, 1 obrót = 0,9°. Dwie krańcówki na widłach potwierdzają 0° i 15°.','Kierunek odwrotny przy odkładaniu. Oś pochylenia Ø10 leży 35 mm za osią J3.','Szczęki zamykają sprężyny, otwiera serwo. Bez zasilania płyta zostaje w szczękach.')): A.t((130,140-i*8),t,3.8)
     uz|={p for p in uz}; A.tabela(600,340,[(12,'c'),(100,'l'),(14,'c')],[('Poz.','Nazwa','Szt.')]+[(p,B[p]['nazwa'],B[p]['szt']) for p in sorted(uz)],h=6.4)
     pdf.append(A.zapisz(kat)); print('ark. 4 pozycje:',sorted(uz))
 def sortw(w):

@@ -2,57 +2,74 @@
  "title": "Build it",
  "about": "Zakupy, wykonanie i montaż",
  "show": "build",
- "format": "3.154",
+ "format": "4.158",
  "buy": [
   {
    "name": "Filament {material}",
    "parts": [
-    "siodlo.part",
-    "glowica_z_gora.part",
+    "flaga_x.part",
     "glowica_z_dol.part",
-    "kotwa_pasa.part",
-    "szafka.part",
-    "korpus_j1.part",
-    "oprawa_nakretki.part",
-    "nasada.part",
-    "koncowka.part",
+    "glowica_z_gora.part",
+    "klocek_zderzaka.part",
+    "kolnierz_j3.part",
     "kolo_duze.part",
     "kolo_j3.part",
-    "kolnierz_j3.part",
+    "koncowka.part",
+    "korpus_j1.part",
     "korpus_podajnika.part",
-    "szczeka_dolna.part",
-    "widelki.part",
-    "wspornik_rolki.part",
+    "kotwa_pasa.part",
+    "napinacz.part",
+    "nasada.part",
+    "ogranicznik.part",
+    "oprawa_nakretki.part",
     "oprawka_osi.part",
+    "piasta_j3.part",
+    "pokrywa_j1.part",
+    "polka.part",
+    "popychacz.part",
+    "ramie_prowadnika_z.part",
+    "regal_bok.part",
+    "regal_lacznik.part",
+    "siodlo.part",
+    "szafka.part",
+    "szczeka_dolna.part",
     "ucho_drzwi.part",
-    "napinacz.part"
+    "uchwyt_krancowki.part",
+    "uchwyt_prowadnika_z.part",
+    "uchwyt_u_ruchomy.part",
+    "uchwyt_u_staly.part",
+    "uchwyt_x.part",
+    "widelki.part",
+    "wieszak_koryta.part"
    ],
-   "note": "Około {grams as mass}, części: {parts}",
+   "note": "Około {parts.mass as mass}, części: {parts}",
    "inputs": [
     "material = PETG or ASA"
    ]
   },
   {
-   "name": "Blacha {material}, 10 mm",
-   "parts": [
-    "plyta_x.part",
-    "plyta_z.part"
-   ],
-   "note": "Cięcie laserem z plików DXF, potem gwinty M5 i M4"
-  },
-  {
    "name": "Blacha {material}, 5 mm",
    "parts": [
     "blacha_kolumny.part",
-    "plyta_silnika.part",
-    "zab_tacy.part",
-    "plyta_silnika_x.part",
-    "szczeka_gorna.part",
     "nosnik_szczek.part",
+    "plyta_silnika.part",
+    "plyta_silnika_j1.part",
+    "plyta_silnika_x.part",
+    "plyta_x.part",
+    "plyta_z.part",
     "policzek_l.part",
-    "policzek_p.part"
+    "policzek_p.part",
+    "szczeka_gorna.part",
+    "zab_tacy.part"
    ],
-   "note": "Cięcie laserem z plików DXF, potem gwinty M4"
+   "note": "Jedna grubość na wszystkie części. Cięcie laserem z plików DXF, potem gwinty i pogłębienia"
+  },
+  {
+   "name": "Blacha {material}, 1 mm",
+   "parts": [
+    "zaczep.part"
+   ],
+   "note": "Tylko zaczepy płyt, 15 sztuk"
   },
   {
    "name": "Profil {material} 20×40 rowek 6",
@@ -63,181 +80,12 @@
    "note": "Jedyny przekrój, razem 4,05 m: 2 × 1060, 4 × 394 i 1 × 352 mm. Zamówić 4,2 m"
   },
   {
-   "name": "Rura precyzyjna Ø30/20 i Ø20/12",
+   "name": "Rura {material} na wały i dystanse",
    "parts": [
-    "piasta.part"
+    "piasta.part",
+    "dystans.part"
    ],
-   "note": "0,3 m Ø30/20 i 0,15 m Ø20/12, tolerancja h7"
-  },
-  {
-   "name": "Śruba M4×20 ISO 4762",
-   "count": 166,
-   "note": "Szyny X do blatu: po 50 + 33 otwory na stronę"
-  },
-  {
-   "name": "Wkładka gwintowana do drewna M4×10 (typ E)",
-   "count": 166,
-   "note": "Szyny X, wpuszczone od góry i od spodu; razem 20 mm w blacie 32 mm"
-  },
-  {
-   "name": "Śruba M4×16 ISO 4762",
-   "count": 16,
-   "note": "Szyna Z do przedniej blachy kolumny"
-  },
-  {
-   "name": "Śruba M4×14 ISO 4762",
-   "count": 24,
-   "note": "Płyty X i płyta Z do wózków"
-  },
-  {
-   "name": "Śruba M5×10 ISO 7380 + podkładka + nakrętka rowkowa M5 (rowek 6)",
-   "count": 48,
-   "note": "Blachy kolumny do profili, 4 Nm"
-  },
-  {
-   "name": "Śruba M6×120 ISO 4762 + nakrętka samohamowna + 2 podkładki",
-   "count": 12,
-   "note": "Siodła do płyt X na wylot, na dole także przez płytę silnika X"
-  },
-  {
-   "name": "Śruba M5×50 ISO 4762 + podkładka + nakrętka rowkowa M5 (rowek 6)",
-   "count": 8,
-   "note": "Siodła do boku kolumny, przez tylną blachę"
-  },
-  {
-   "name": "Śruba M5×25 ISO 4762 + podkładka + nakrętka rowkowa M5 (rowek 6)",
-   "count": 8,
-   "note": "Siodła do tyłu kolumny"
-  },
-  {
-   "name": "Śruba M6×35 ISO 4762 + podkładka",
-   "count": 8,
-   "note": "Głowice Z do czół profili, 8 Nm"
-  },
-  {
-   "name": "Śruba M5×20 ISO 4762 + nakrętka samohamowna",
-   "count": 4,
-   "note": "Silnik X do płyty silnika"
-  },
-  {
-   "name": "Śruba M5×40 ISO 4762 + 2 nakrętki",
-   "count": 2,
-   "note": "Osie rolek X"
-  },
-  {
-   "name": "Śruba M5×20 ISO 4762",
-   "count": 5,
-   "note": "Korpus J1 do płyty Z"
-  },
-  {
-   "name": "Śruba M5×30 ISO 4762",
-   "count": 2,
-   "note": "Oprawa nakrętki do płyty Z"
-  },
-  {
-   "name": "Śruba M3×16 ISO 4762 + wkładka mosiężna M3",
-   "count": 2,
-   "note": "Kołnierz nakrętki Tr12"
-  },
-  {
-   "name": "Śruba M5×100 ISO 4762 + nakrętka samohamowna + 2 podkładki Ø15",
-   "count": 24,
-   "note": "Nasady i końcówki, przez oba profile"
-  },
-  {
-   "name": "Śruba M4×30 ISO 4762 + wkładka mosiężna M4×8",
-   "count": 8,
-   "note": "Koła J1 i J2 do nasad"
-  },
-  {
-   "name": "Śruba M4×10 ISO 4762 + podkładka + nakrętka rowkowa M4 (rowek 6)",
-   "count": 8,
-   "note": "Płyty silników J2, J3 w górnych rowkach profili"
-  },
-  {
-   "name": "Śruba M3×14 ISO 4762 + podkładka",
-   "count": 4,
-   "note": "Przekładnia J1"
-  },
-  {
-   "name": "Śruba M3×10 ISO 4762",
-   "count": 12,
-   "note": "Przekładnia J2, silnik J3, silnik posuwu"
-  },
-  {
-   "name": "Śruba M3×14 ISO 4762 (klucz min. 60 mm)",
-   "count": 4,
-   "note": "Silnik Z, od dołu głowicy"
-  },
-  {
-   "name": "Śruba M4×16 ISO 4762",
-   "count": 2,
-   "note": "Koło J3 do wału"
-  },
-  {
-   "name": "Śruba M4×25 ISO 4762 + nakrętka samohamowna",
-   "count": 1,
-   "note": "Zacisk kołnierza J3"
-  },
-  {
-   "name": "Śruba M6×25 ISO 4762 + wkładka mosiężna M6×10",
-   "count": 4,
-   "note": "Widły do kołnierza J3"
-  },
-  {
-   "name": "Śruba M4×8 ISO 4762 + podkładka + nakrętka rowkowa M4 (rowek 6)",
-   "count": 4,
-   "note": "Belka w korpusie, od spodu"
-  },
-  {
-   "name": "Śruba M4×16 ISO 4762 + podkładka",
-   "count": 4,
-   "note": "Zęby tacy, z boku w gwint w blasze"
-  },
-  {
-   "name": "Śruba M3×8 ISO 4762 + nakrętka rowkowa M3 (rowek 6)",
-   "count": 12,
-   "note": "Szyna MGN12 do rowka belki"
-  },
-  {
-   "name": "Śruba M3×14 ISO 4762 + podkładka",
-   "count": 4,
-   "note": "Szczęka dolna i nośnik do wózka MGN12"
-  },
-  {
-   "name": "Śruba M3×20 ISO 4762 + 2 nakrętki",
-   "count": 1,
-   "note": "Oś rolki posuwu"
-  },
-  {
-   "name": "Klej epoksydowy odporny na 120 °C",
-   "count": 1,
-   "note": "Zaczep do płyty, pas 11 mm odtłuszczony i zmatowiony"
-  },
-  {
-   "name": "Pręt gwintowany M8×100 + 2 nakrętki + podkładki Ø24",
-   "count": 2,
-   "note": "Kotwy pasa, na wylot przez blat"
-  },
-  {
-   "name": "Śruba M5×20 + wkładka do drewna M5×12 + podkładka",
-   "count": 4,
-   "note": "Stopy kotew"
-  },
-  {
-   "name": "Śruba M5×20 + wkładka mosiężna M5×8",
-   "count": 6,
-   "note": "Docisk pasa, 3 na kotwę"
-  },
-  {
-   "name": "Płaskownik stalowy 15×2×60",
-   "count": 2,
-   "note": "Docisk pasa"
-  },
-  {
-   "name": "Odbój gumowy M6, Ø20",
-   "count": 2,
-   "note": "Zderzaki końców X"
+   "note": "Ø32 lub Ø35/20, 0,4 m i Ø22 lub Ø25/14, 0,2 m, do toczenia"
   },
   {
    "name": "Pierścień zaciskowy Ø12",
@@ -245,49 +93,9 @@
    "note": "Śruba Z nad i pod łożyskiem dolnym"
   },
   {
-   "name": "Śruba M5×16 + podkładka + nakrętka rowkowa M5 (rowek 6)",
-   "count": 4,
-   "note": "Szafka do kolumny, przez tylną blachę"
-  },
-  {
-   "name": "Śruba M6×16 ISO 4762",
-   "count": 2,
-   "note": "Napinacz do czoła belki"
-  },
-  {
-   "name": "Wkręt do drewna 3,5×16",
-   "count": 20,
-   "note": "Koryta kabla"
-  },
-  {
-   "name": "Wkręt do drewna 4×35",
-   "count": 24,
-   "note": "Regał i półki"
-  },
-  {
-   "name": "Śruba M5×16 ISO 4762 + wkładka mosiężna M5×8",
-   "count": 6,
-   "note": "Policzki do wideł"
-  },
-  {
-   "name": "Śruba M3×16 ISO 4762 + nakrętka",
-   "count": 8,
-   "note": "Nośnik do szczęki dolnej, oprawki osi do szczęki górnej"
-  },
-  {
-   "name": "Śruba M3×10 ISO 4762 + nakrętka",
-   "count": 2,
-   "note": "Gniazda sprężyn na szczęce górnej, łeb w środku sprężyny"
-  },
-  {
-   "name": "Śruba M4×12 ISO 4762 + wkładka mosiężna M4×8",
-   "count": 2,
-   "note": "Wspornik rolki do nośnika"
-  },
-  {
-   "name": "Śruba M5×25 ISO 4762 + nakrętka samohamowna + podkładka 1 mm",
+   "name": "Podkładki pasowane DIN 988 30×42 i 20×28, zestaw 0,1–0,5",
    "count": 1,
-   "note": "Oś rolki krzywki 625"
+   "note": "Luz osiowy J1, J2, J3 pod dystansem"
   },
   {
    "name": "Tulejka ślizgowa z kołnierzem 10/12×10",
@@ -300,9 +108,19 @@
    "note": "Po 2 na oś pochylenia i oś szczęki"
   },
   {
-   "name": "Śruba M4×16 ISO 4762 + nakrętka",
-   "count": 4,
-   "note": "Serwo do szczęki dolnej"
+   "name": "Płaskownik stalowy 15×2×60",
+   "count": 2,
+   "note": "Docisk pasa X"
+  },
+  {
+   "name": "Odbój gumowy M6, Ø20",
+   "count": 2,
+   "note": "Zderzaki końców X"
+  },
+  {
+   "name": "Klej epoksydowy odporny na 120 °C",
+   "count": 1,
+   "note": "Zaczep do płyty, pas 11 mm odtłuszczony i zmatowiony"
   },
   {
    "name": "Taśma VHB 3M, 1 mm",
@@ -313,6 +131,11 @@
    "name": "Wkręt do drewna 3,5×16",
    "count": 20,
    "note": "Ceownik pasa do blatu"
+  },
+  {
+   "name": "Opaska kablowa 2,5×100",
+   "count": 60,
+   "note": "Przewody co ok. 80 mm"
   },
   {
    "name": "Kątownik stalowy 100×100 z kołkami i śrubami",
@@ -327,12 +150,12 @@
   {
    "name": "Sterownik TMC2209 z radiatorem",
    "count": 6,
-   "note": "J1, J2, J3, Z, posuw + 1 zapas; Einsy ma tylko 4 kanały"
+   "note": "J1, J2, J3, Z, posuw + 1 zapas; prąd posuwu ograniczyć do 60 %"
   },
   {
    "name": "Sterownik silnika X (pętla zamknięta, 24–48 V)",
    "count": 1,
-   "note": "Zwykle w zestawie z poz. 14"
+   "note": "Zwykle w zestawie z poz. 16"
   },
   {
    "name": "Płytka nośna sterowników",
@@ -355,13 +178,13 @@
   },
   {
    "name": "Konwerter poziomów 3,3/5 V, 4 kanały",
-   "count": 1,
-   "note": "PINDA i wejścia sterownika X"
+   "count": 2,
+   "note": "Dwie PINDY i wejścia sterownika X"
   },
   {
-   "name": "Wyłącznik krańcowy",
-   "count": 7,
-   "note": "X (2 końce), Z (2 końce), J1, J2, J3"
+   "name": "Ekspander wejść MCP23017",
+   "count": 1,
+   "note": "7 krańcówek; ESP32 ma za mało wolnych wejść"
   },
   {
    "name": "Przycisk bezpieczeństwa NC z ryglem",
@@ -378,14 +201,19 @@
    "count": 2
   },
   {
-   "name": "Prowadnik kablowy, wnętrze ok. 15×20 mm",
+   "name": "Przewód silikonowy lub do prowadników 4×0,34 mm²",
    "count": 1,
-   "note": "2,8 m, zasilanie od środka szyny"
+   "note": "Silniki, ok. 13.5 m (w wiązkach kilka żył obok siebie)"
   },
   {
-   "name": "Przewód silikonowy lub elastyczny 4×0,5 mm²",
+   "name": "Przewód czujnikowy 3×0,14 mm²",
    "count": 1,
-   "note": "15 m"
+   "note": "Krańcówki, PINDA, serwo, ok. 11 m"
+  },
+  {
+   "name": "Przewód zasilający elastyczny 3×1,5 mm²",
+   "count": 1,
+   "note": "6 m, w prowadniku X i od zasilacza"
   },
   {
    "name": "Obudowa zasilacza z dławikami",
@@ -393,15 +221,144 @@
    "note": "Zakryte zaciski 230 V, przewód z uziemieniem"
   },
   {
-   "name": "Przewód zasilający elastyczny 3×1,5 mm²",
-   "count": 1,
-   "note": "6 m"
+   "name": "Nakrętka do M2",
+   "count": 14
+  },
+  {
+   "name": "Nakrętka do M3",
+   "count": 6
+  },
+  {
+   "name": "Nakrętka do M5",
+   "count": 13
+  },
+  {
+   "name": "Nakrętka do M6",
+   "count": 2
+  },
+  {
+   "name": "Nakrętka do M8",
+   "count": 2
+  },
+  {
+   "name": "Nakrętka rowkowa M3 do M3",
+   "count": 12
+  },
+  {
+   "name": "Nakrętka rowkowa M4 do M4",
+   "count": 13
+  },
+  {
+   "name": "Nakrętka rowkowa M5 do M5",
+   "count": 62
+  },
+  {
+   "name": "Nakrętka samohamowna do M4",
+   "count": 2
+  },
+  {
+   "name": "Nakrętka samohamowna do M5",
+   "count": 32
+  },
+  {
+   "name": "Nakrętka samohamowna do M6",
+   "count": 12
+  },
+  {
+   "name": "Nakrętki do M6",
+   "count": 2
+  },
+  {
+   "name": "Podkładka do M2",
+   "count": 14
+  },
+  {
+   "name": "Podkładka do M3",
+   "count": 8
+  },
+  {
+   "name": "Podkładka do M4",
+   "count": 64
+  },
+  {
+   "name": "Podkładka do M5",
+   "count": 45
+  },
+  {
+   "name": "Podkładka do M6",
+   "count": 8
+  },
+  {
+   "name": "Podkładka Ø18 DIN 9021 do M6",
+   "count": 6
+  },
+  {
+   "name": "Podkładki do M5",
+   "count": 32
+  },
+  {
+   "name": "Podkładki do M6",
+   "count": 24
+  },
+  {
+   "name": "Podkładki Ø15 do M5",
+   "count": 48
+  },
+  {
+   "name": "Podkładki Ø24 do M8",
+   "count": 4
+  },
+  {
+   "name": "Tulejka dystansowa 5/8×4 do M5",
+   "count": 2
+  },
+  {
+   "name": "Wiercić kołnierz do M4",
+   "count": 2
+  },
+  {
+   "name": "Wkręca się w wydruk do M3",
+   "count": 5
+  },
+  {
+   "name": "Wkładka M4×8 (osie Z: nakrętka rowkowa M4) do M4",
+   "count": 14
+  },
+  {
+   "name": "Wkładka do drewna M4×10 do M4",
+   "count": 166
+  },
+  {
+   "name": "Wkładka do drewna M5×12 do M5",
+   "count": 4
+  },
+  {
+   "name": "Wkładka mosiężna M3×5 do M3",
+   "count": 2
+  },
+  {
+   "name": "Wkładka mosiężna M4×8 do M4",
+   "count": 29
+  },
+  {
+   "name": "Wkładka mosiężna M5×8 do M5",
+   "count": 30
+  },
+  {
+   "name": "Wkładka mosiężna M6×10 do M6",
+   "count": 6
+  },
+  {
+   "name": "Wkładka mosiężna M6×6 do M6",
+   "count": 19
   }
  ],
  "tools": [
-  "Klucze imbusowe 2–6 mm, 2,5 mm długi 60 mm",
+  "Klucze imbusowe 1,5–6 mm, 2,5 mm długi 60 mm",
+  "Klucze płaskie 5,5–10 mm",
   "Klucz dynamometryczny 2–20 Nm",
-  "Wiertarka i wiertła 3,3 / 4,2 / 5 / 6 / 9 mm, gwintowniki M4, M5, M6",
+  "Wiertarka i wiertła 2,5 / 3,3 / 4,2 / 5 / 6 / 9 mm, pogłębiacz 90°",
+  "Gwintowniki M3, M4, M5, M6",
   "Przymiar i struna 6 m",
   "Suwmiarka",
   "Poziomica",
@@ -418,125 +375,467 @@
   "pas_j2",
   "pas_j3",
   "pas_u",
+  "prow_x",
+  "prow_z",
+  "prow_u",
+  "ciegno",
+  "sprezyna_1",
+  "sprezyna_2",
   "arkusz_m1",
   "arkusz_x1",
   "arkusz_h2d",
+  "arkusz_r1",
+  "arkusz_r2",
+  "arkusz_r3",
+  "arkusz_r4",
+  "arkusz_r5",
+  "arkusz_r6",
+  "arkusz_h1",
+  "arkusz_h2",
+  "arkusz_h3",
+  "arkusz_p4",
   "arkusz_r",
-  "arkusz_p4"
+  "k_wiazka_x",
+  "k_pinda_x",
+  "k_silnik_x",
+  "k_silnik_z",
+  "k_kranc_zg",
+  "k_kranc_zd",
+  "k_szafka_z",
+  "k_glowna_j1",
+  "k_silnik_j1",
+  "k_kranc_j1",
+  "k_l1",
+  "k_silnik_j2",
+  "k_kranc_j2",
+  "k_l2",
+  "k_silnik_j3",
+  "k_kranc_j3",
+  "k_narzedzie",
+  "k_silnik_u",
+  "k_kranc_t0",
+  "k_kranc_t15",
+  "k_serwo",
+  "k_pinda"
  ],
  "steps": [
   {
    "title": "Sprawdź stół",
-   "note": "Blat 5200×900×32, wierzch 890 mm od podłogi.\nZmierz ugięcie przedniej krawędzi liniałem 2 m: dopuszczalnie 1 mm.\nPrzykręć tył stołu do ściany lub podłogi 4 kątownikami: robot stoi przed nogami, oparcie się o krawędź może przechylić stół.\nPrzód płyt MK4 na 345 mm od krawędzi blatu.",
-   "moves": [
-    {
-     "add": "noga_p1",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "noga_t1",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "noga_p2",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "noga_t2",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "noga_p3",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "noga_t3",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "noga_p4",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "noga_t4",
-     "on": "blat",
-     "from": "-z"
-    }
+   "note": "Blat 5200 × 900 × 32 mm, wierzch 890 mm od podłogi.\nZmierz ugięcie przedniej krawędzi liniałem 2 m: dopuszczalnie 1 mm.\nPrzykręć tył stołu do ściany lub podłogi 4 kątownikami: robot stoi przed nogami i może przechylić stół.",
+   "show": [
+    "szyna_g1"
    ]
   },
   {
    "title": "Przykręć górną szynę X",
-   "note": "Oś szyny 30 mm od przedniej krawędzi, prosto do struny ±0,2 mm.\nOdcinki 3000 i 2000 mm, złącze na x = +500 mm.\nWkładki do drewna M4×10, śruby M4×20.",
+   "note": "Oś szyny 30 mm od przedniej krawędzi, prosto do struny ±0,2 mm.\nOdcinki 3000 i 2000 mm, złącze na x = +500 mm od środka stołu.\nWkładki do drewna M4×10 co 60 mm, potem śruby M4×20.",
    "moves": [
     {
-     "add": "szyna_g1",
-     "on": "blat",
-     "from": "+z"
+     "on": "szyna_g1",
+     "up": "+z"
     },
     {
      "add": "szyna_g2",
-     "on": "blat",
-     "from": "+z"
+     "on": "szyna_g1",
+     "from": "+x"
+    },
+    {
+     "add": "zl_szyna_3000_1",
+     "on": "szyna_g1",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_szyna_2000_1",
+     "on": "szyna_g2",
+     "from": "+z",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Przykręć dolną szynę X",
-   "note": "Ta sama linia pod blatem, złącze na x = −500 mm.\nOdległość między szynami mierz suwmiarką co 500 mm, zapisz odchyłki.",
+   "note": "Ta sama linia pod blatem, złącze na x = −500 mm.\nOdległość między szynami zmierz suwmiarką co 500 mm i zapisz odchyłki.",
    "moves": [
     {
-     "add": "szyna_d1",
-     "on": "blat",
+     "add": "szyna_d2",
+     "on": "szyna_g1",
      "from": "-z"
     },
     {
-     "add": "szyna_d2",
-     "on": "blat",
-     "from": "-z"
+     "add": "szyna_d1",
+     "on": "szyna_d2",
+     "from": "-x"
+    },
+    {
+     "add": "zl_szyna_3000_2",
+     "on": "szyna_d2",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_szyna_2000_2",
+     "on": "szyna_d1",
+     "from": "-z",
+     "by": "screw"
     }
    ]
   },
   {
-   "title": "Zamontuj ceownik pasa i kotwy",
-   "note": "Ceownik pasa X 2 × 2500 mm pod przednią krawędzią, środek pasa 6 mm od krawędzi blatu.\nKotwa od spodu: M8 na wylot przez blat, 2 × M5 w stopie, odbój gumowy M6.\nPrawą kotwę załóż dopiero po nasunięciu wózków.",
+   "title": "Zamontuj ceownik pasa i lewą kotwę",
+   "note": "Ceownik 2 × 2500 mm pod przednią krawędzią, wkręty 3,5×16 co 250 mm, środek pasa 6 mm od krawędzi blatu.\nOtwory kotwy według wzornika A4 przykładanego od spodu.\nM8 na wylot przez blat, 2 × M5 w stopie, odbój M6.\nPrawą kotwę załóż dopiero po nasunięciu wózków.",
    "moves": [
     {
      "add": "listwa_l",
-     "on": "blat",
+     "on": "szyna_d2",
      "from": "-z"
     },
     {
      "add": "listwa_p",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "koryto_l",
-     "on": "blat",
-     "from": "-z"
-    },
-    {
-     "add": "koryto_p",
-     "on": "blat",
-     "from": "-z"
+     "on": "listwa_l",
+     "from": "+x"
     },
     {
      "add": "kotwa_l",
-     "on": "blat",
+     "on": "szyna_d2",
      "from": "-z"
+    },
+    {
+     "add": "zl_kotwa_m8_1",
+     "on": "kotwa_l",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_kotwa_m5_1",
+     "on": "kotwa_l",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć flagi pozycji X",
+   "note": "Pod blatem przy każdej stacji i jedna bazowa przy końcu stołu.\nŚruba M6 we fladze jest celem czujnika: odległość od PINDY 1,5 mm.\nPołożenie wzdłuż stołu ustawiasz fasolką, dokładnie dostroisz w programie.",
+   "moves": [
+    {
+     "add": "flaga_mk4_1",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_mk4_2",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_x1",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_h2d",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_regal",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_regal_h",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_polka_1",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_polka_2",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_polka_3",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_polka_4",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "flaga_baza",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "zl_flaga_1",
+     "on": "flaga_mk4_1",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_2",
+     "on": "flaga_mk4_2",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_3",
+     "on": "flaga_x1",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_4",
+     "on": "flaga_h2d",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_5",
+     "on": "flaga_regal",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_6",
+     "on": "flaga_regal_h",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_7",
+     "on": "flaga_polka_1",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_8",
+     "on": "flaga_polka_2",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_9",
+     "on": "flaga_polka_3",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_10",
+     "on": "flaga_polka_4",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_11",
+     "on": "flaga_baza",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_1",
+     "on": "flaga_mk4_1",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_2",
+     "on": "flaga_mk4_2",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_3",
+     "on": "flaga_x1",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_4",
+     "on": "flaga_h2d",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_5",
+     "on": "flaga_regal",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_6",
+     "on": "flaga_regal_h",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_7",
+     "on": "flaga_polka_1",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_8",
+     "on": "flaga_polka_2",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_9",
+     "on": "flaga_polka_3",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_10",
+     "on": "flaga_polka_4",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_flaga_cel_11",
+     "on": "flaga_baza",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Powieś koryto prowadnika",
+   "note": "10 wieszaków, dwa wkręty 4×25 na każdy.\nLewa połowa wisi 20 mm wyżej od prawej, tak ma być.\nKoryto przyklej taśmą dwustronną lub opaskami do wieszaków.",
+   "moves": [
+    {
+     "add": "wieszak_1",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_2",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_3",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_4",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_5",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_6",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_7",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_8",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_9",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "wieszak_10",
+     "on": "szyna_d2",
+     "from": "-z"
+    },
+    {
+     "add": "zl_wieszak_1",
+     "on": "wieszak_1",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_2",
+     "on": "wieszak_2",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_3",
+     "on": "wieszak_3",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_4",
+     "on": "wieszak_4",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_5",
+     "on": "wieszak_5",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_6",
+     "on": "wieszak_6",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_7",
+     "on": "wieszak_7",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_8",
+     "on": "wieszak_8",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_9",
+     "on": "wieszak_9",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_wieszak_10",
+     "on": "wieszak_10",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "koryto_l",
+     "on": "wieszak_1",
+     "from": "-x"
+    },
+    {
+     "add": "koryto_p",
+     "on": "wieszak_10",
+     "from": "+x"
     }
    ]
   },
   {
    "title": "Nasuń wózki na szyny",
-   "note": "Nie zsuwaj wózka bez szyny montażowej, wypadną kulki.\n2 wózki na górze i 2 na dole, rozstaw 200 mm.",
+   "note": "Nie zsuwaj wózka bez szyny montażowej, wypadną kulki.\nDwa wózki na górze i dwa na dole, rozstaw 200 mm.",
    "moves": [
     {
      "add": "wozek_g1",
@@ -560,14 +859,26 @@
     },
     {
      "add": "kotwa_p",
-     "on": "blat",
+     "on": "szyna_d1",
      "from": "-z"
+    },
+    {
+     "add": "zl_kotwa_m8_2",
+     "on": "kotwa_p",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_kotwa_m5_2",
+     "on": "kotwa_p",
+     "from": "+z",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Przykręć płyty X",
-   "note": "M4×14 z klejem do gwintów, po 4 na wózek.\nDokręcaj po przejechaniu całej szyny.",
+   "note": "Na górze i na dole po dwie jednakowe płyty 5 mm, jedna na drugiej.\nM4×14 z klejem do gwintów i podkładką, po 4 na wózek.\nDokręć po przejechaniu całej szyny, otwory Ø5 pozwalają ustawić płytę prostopadle do szyny.",
    "moves": [
     {
      "add": "plyta_g",
@@ -575,77 +886,161 @@
      "from": "+z"
     },
     {
+     "add": "plyta_g2",
+     "on": "plyta_g",
+     "from": "+z"
+    },
+    {
+     "add": "zl_wozki_x",
+     "on": "plyta_g2",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
      "add": "plyta_d",
      "on": "wozek_d1",
      "from": "-z"
+    },
+    {
+     "add": "plyta_d2",
+     "on": "plyta_d",
+     "from": "-z"
+    },
+    {
+     "add": "zl_wozki_xd",
+     "on": "plyta_d2",
+     "from": "-z",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Przykręć siodła",
-   "note": "M6×120 na wylot przez siodło i płytę, 10 Nm.\nNa dole płyta silnika X leży na płycie wózków pod tymi samymi śrubami.",
+   "note": "Na górze 3 × M6×110 i 3 × M6×55 (obniżony tył), 8 Nm.\nNa dole 6 × M6×120. Płyta silnika X leży na dolnych płytach pod tymi samymi śrubami.",
    "moves": [
     {
      "add": "siodlo_g",
-     "on": "plyta_g",
+     "on": "plyta_g2",
      "from": "+z"
     },
     {
+     "add": "zl_siodlo_g",
+     "on": "siodlo_g",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_siodlo_gt",
+     "on": "siodlo_g",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
      "add": "plyta_mx",
-     "on": "plyta_d",
+     "on": "plyta_d2",
      "from": "-y"
     },
     {
      "add": "siodlo_d",
-     "on": "plyta_d",
+     "on": "plyta_mx",
      "from": "-z"
+    },
+    {
+     "add": "zl_siodlo_d",
+     "on": "siodlo_d",
+     "from": "-z",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Skręć kolumnę na płaskim stole",
-   "note": "Czoła profili zlicuj do kątownika, w rdzeniach M6 na 18 mm.\nWsuń nakrętki rowkowe M5: po 15 w przedni i tylny rowek każdego profilu, w rowki od strony blatu po 4 na siodła.\nBlacha z gwintami M4 idzie na przód. M5×10, 4 Nm, od środka ku końcom.\nW tylnej blasze zostaw wolne 8 fasolek na siodła i 4 otwory na szafkę.",
+   "note": "Czoła profili zlicuj do kątownika, w rdzeniach gwinty M6 na 18 mm.\nPrzedtem wsuń nakrętki rowkowe M5: do obu blach i do siodeł.\nBlacha z gwintami M4 idzie na przód. M5×10, 4 Nm, od środka ku końcom.\nW tylnej blasze zostają wolne fasolki siodeł i otwory szafki.",
    "moves": [
     {
      "add": "blacha_kt",
      "on": "siodlo_g",
-     "from": "-y"
+     "from": "-x"
     },
     {
      "add": "profil_kp",
      "on": "blacha_kt",
-     "from": "+x"
+     "from": "-x"
     },
     {
      "add": "profil_kt",
      "on": "blacha_kt",
-     "from": "+x"
+     "from": "-x"
     },
     {
      "add": "blacha_kp",
      "on": "profil_kp",
-     "from": "+x"
+     "from": "-x"
+    },
+    {
+     "add": "zl_blacha_p",
+     "on": "blacha_kp",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_blacha_t",
+     "on": "blacha_kt",
+     "from": "+x",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Przykręć kolumnę do siodeł",
-   "note": "Najpierw górne siodło: M5×50 z boku i M5×25 z tyłu, 4 Nm.\nDolne siodło dokręć na końcu, po przejechaniu całej szyny. Fasolki kasują różnicę grubości blatu ±2,5 mm.\nPion kolumny: 0,5 mm na 1 m."
-  },
-  {
-   "title": "Przykręć szynę Z",
-   "note": "16 × M4×16 w gwinty blachy, 2,5 Nm, klej do gwintów.\nProstość sprawdź liniałem: 0,1 mm.",
+   "note": "Najpierw górne siodło: 4 × M5×50 z boku i 4 × M5×25 z tyłu, 4 Nm.\nDolne siodło dokręć na końcu, po przejechaniu całej szyny.\nFasolki kasują różnicę grubości blatu ±2,5 mm i służą do pionowania: 0,5 mm na 1 m.",
    "moves": [
     {
-     "add": "szyna_z",
-     "on": "blacha_kp",
-     "from": "+x"
+     "add": "zl_kolumna_bok_1",
+     "on": "siodlo_g",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_kolumna_bok_2",
+     "on": "siodlo_d",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_kolumna_tyl_1",
+     "on": "siodlo_g",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "zl_kolumna_tyl_2",
+     "on": "siodlo_d",
+     "from": "+y",
+     "by": "screw"
     }
    ]
   },
   {
-   "title": "Załóż wózki i płytę Z",
-   "note": "8 × M4×14, łby chowają się potem w korpusie J1.",
+   "title": "Przykręć szynę Z",
+   "note": "16 × M4×14 w gwinty blachy, 2,5 Nm, klej do gwintów.\nProstość sprawdź liniałem: 0,1 mm.",
+   "moves": [
+    {
+     "add": "szyna_z",
+     "on": "blacha_kp",
+     "from": "-x"
+    },
+    {
+     "add": "zl_szyna_z",
+     "on": "szyna_z",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Załóż wózki i płyty Z",
+   "note": "Dwie płyty 5 mm, jedna na drugiej.\n8 × M4×14 z podkładką, łby chowają się potem w korpusie J1.",
    "moves": [
     {
      "add": "wozek_zd",
@@ -660,23 +1055,46 @@
     {
      "add": "plyta_z",
      "on": "wozek_zg",
-     "from": "+x"
+     "from": "-x"
+    },
+    {
+     "add": "plyta_z2",
+     "on": "plyta_z",
+     "from": "-x"
+    },
+    {
+     "add": "zl_wozki_z",
+     "on": "plyta_z2",
+     "from": "-x",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Przykręć oprawę nakrętki",
-   "note": "2 × M5×30 do płyty Z.\nKołnierz nakrętki od spodu, 2 × M3.",
+   "note": "3 × M5×25 do płyt Z.\nKołnierz nakrętki rozwierć na Ø4,5 i przykręć 2 × M4×20.",
    "moves": [
     {
      "add": "oprawa_nakretki",
      "on": "plyta_z",
-     "from": "-z"
+     "from": "-y"
+    },
+    {
+     "add": "zl_oprawa",
+     "on": "oprawa_nakretki",
+     "from": "+x",
+     "by": "screw"
     },
     {
      "add": "nakretka",
      "on": "oprawa_nakretki",
      "from": "-z"
+    },
+    {
+     "add": "zl_nakretka",
+     "on": "nakretka",
+     "from": "-z",
+     "by": "screw"
     }
    ]
   },
@@ -688,6 +1106,12 @@
      "add": "glowica_zd",
      "on": "profil_kp",
      "from": "-z"
+    },
+    {
+     "add": "zl_glowica_d",
+     "on": "glowica_zd",
+     "from": "-z",
+     "by": "screw"
     },
     {
      "add": "loz_zd",
@@ -706,9 +1130,15 @@
      "from": "+z"
     },
     {
+     "add": "zl_glowica_g",
+     "on": "glowica_zg",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
      "add": "loz_zg",
      "on": "glowica_zg",
-     "from": "-z",
+     "from": "+z",
      "by": "press"
     }
    ]
@@ -726,17 +1156,29 @@
      "add": "silnik_z",
      "on": "glowica_zg",
      "from": "+z"
+    },
+    {
+     "add": "zl_silnik_z",
+     "on": "glowica_zg",
+     "from": "-z",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Zamontuj napęd X",
-   "note": "Silnik od spodu do płyty silnika, 4 × M5×20 z nakrętkami.\nKoło na wał, dwie rolki na M5×40.",
+   "note": "Silnik od spodu, 4 × M5×20 z łbem stożkowym od góry: nad łbami biegnie pas.\nKoło na wał, dwie rolki na M5×25 w gwintach płyty, tulejka 4 mm pod rolką.",
    "moves": [
     {
      "add": "silnik_x",
      "on": "plyta_mx",
      "from": "-z"
+    },
+    {
+     "add": "zl_silnik_x",
+     "on": "plyta_mx",
+     "from": "+z",
+     "by": "screw"
     },
     {
      "add": "kolo_x",
@@ -752,51 +1194,102 @@
      "add": "rolka_x2",
      "on": "plyta_mx",
      "from": "+z"
+    },
+    {
+     "add": "zl_rolki_x",
+     "on": "plyta_mx",
+     "from": "+z",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Załóż pas X",
-   "note": "Pas stoi na boku w ceowniku, przy silniku wychodzi między rolki i obejmuje koło.\nW kotwie zazęb koniec z odcinkiem 50 mm, płaskownik dociśnij od przodu 3 × M5.\nNaciągnij koniec siłą 60 do 80 N i dokręć.",
+   "note": "Pas stoi na boku w ceowniku, przy silniku wychodzi między rolki i obejmuje koło.\nW kotwie zazęb koniec z odcinkiem 50 mm, płaskownik dociśnij od przodu 3 × M5×20.\nNaciągnij koniec siłą 60 do 80 N i dokręć.",
    "moves": [
     {
      "add": "pas_x",
-     "on": "blat",
+     "on": "listwa_l",
      "from": "-z"
+    },
+    {
+     "add": "zl_kotwa_docisk_1",
+     "on": "kotwa_l",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "zl_kotwa_docisk_2",
+     "on": "kotwa_p",
+     "from": "-y",
+     "by": "screw"
     }
    ]
   },
   {
-   "title": "Złóż węzeł J1",
-   "note": "Łożyska 6806 wciśnij w korpus do oporu.\nKorpus do płyty Z: 5 × M5×20.",
+   "title": "Osadź wał J1 w korpusie",
+   "note": "Tylna połówka korpusu na płytę Z.\nŁożyska 6806 wciśnij na wał z obu końców do oporu o grubszy środek.\nWał z łożyskami połóż w gniazdach, załóż przednią połówkę.\n6 × M6×120 z podkładką Ø18, na krzyż, 6 Nm. Wał ma się obracać lekko.",
    "moves": [
     {
      "add": "korpus_j1",
-     "on": "plyta_z",
-     "from": "+x"
+     "on": "plyta_z2",
+     "from": "-x"
     },
     {
      "add": "loz_j1g",
-     "on": "korpus_j1",
+     "on": "wal_j1",
      "from": "+z",
      "by": "press"
     },
     {
      "add": "loz_j1d",
-     "on": "korpus_j1",
+     "on": "wal_j1",
      "from": "-z",
      "by": "press"
+    },
+    {
+     "add": "wal_j1",
+     "on": "korpus_j1",
+     "from": "-x"
+    },
+    {
+     "add": "pokrywa_j1",
+     "on": "korpus_j1",
+     "from": "-x"
+    },
+    {
+     "add": "zl_korpus_j1",
+     "on": "korpus_j1",
+     "from": "-x",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Zamontuj napęd J1",
-   "note": "Przekładnia pod półką, 4 × M3×14 w fasolkach.\nPas 339-3M-15 załóż przed ramieniem.",
+   "note": "Przekładnia pod płytą, 4 × M3×10.\nPłyta na półce korpusu, 4 × M5×25 w fasolkach, na razie luźno.",
    "moves": [
     {
-     "add": "przekl_j1",
+     "add": "plyta_m1",
      "on": "korpus_j1",
+     "from": "+z"
+    },
+    {
+     "add": "zl_plyta_m1",
+     "on": "plyta_m1",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "przekl_j1",
+     "on": "plyta_m1",
      "from": "-z"
+    },
+    {
+     "add": "zl_przekl_j1",
+     "on": "plyta_m1",
+     "from": "+z",
+     "by": "screw"
     },
     {
      "add": "silnik_j1",
@@ -811,61 +1304,29 @@
    ]
   },
   {
-   "title": "Złóż ramię L1",
-   "note": "Profile wierć według wzorników A4, Ø6.\nPrzed skręceniem wsuń w górny rowek każdego profilu 2 nakrętki M4.\nNasada i końcówka między profilami, 12 × M5×100 na wylot, podkładki Ø15, 4 Nm.\nKoło J1 do nasady 4 × M4×30.\nWał wchodzi w nasadę od dołu, zaciskają go śruby M5.",
+   "title": "Załóż koło i nasadę J1",
+   "note": "Koło przykręć do nasady od spodu, 4 × M4×25, krzywka krańcówki w dół.\nNa wał dystans 5 mm: opiera się tylko o bieżnię wewnętrzną łożyska.\nLuz skasuj podkładkami DIN 988 między dystansem a kołem.\nPas 339-3M-15 załóż razem z kołem.",
    "moves": [
     {
+     "add": "dystans_j1",
+     "on": "wal_j1",
+     "from": "+z"
+    },
+    {
      "add": "kolo_j1",
-     "on": "korpus_j1",
-     "from": "+x"
+     "on": "nasada_1",
+     "from": "-z"
+    },
+    {
+     "add": "zl_kolo_duze_1",
+     "on": "kolo_j1",
+     "from": "-z",
+     "by": "screw"
     },
     {
      "add": "nasada_1",
-     "on": "kolo_j1",
-     "from": "+z"
-    },
-    {
-     "add": "profil_1l",
-     "on": "nasada_1",
-     "from": "+z"
-    },
-    {
-     "add": "profil_1p",
-     "on": "nasada_1",
-     "from": "+z"
-    },
-    {
-     "add": "koncowka_1",
-     "on": "profil_1l",
-     "from": "+z"
-    },
-    {
-     "add": "loz_j2g",
-     "on": "koncowka_1",
-     "from": "+z",
-     "by": "press"
-    },
-    {
-     "add": "loz_j2d",
-     "on": "koncowka_1",
-     "from": "-z",
-     "by": "press"
-    }
-   ]
-  },
-  {
-   "title": "Osadź L1 w łożyskach J1",
-   "note": "Pierścień Ø30 od dołu, dosuń bez luzu.\nNaciągnij pas: ugięcie 3 mm przy 5 N w połowie.",
-   "moves": [
-    {
-     "add": "wal_j1",
-     "on": "nasada_1",
-     "from": "-z"
-    },
-    {
-     "add": "pierscien_j1",
      "on": "wal_j1",
-     "from": "-z"
+     "from": "+z"
     },
     {
      "add": "pas_j1",
@@ -875,18 +1336,115 @@
    ]
   },
   {
-   "title": "Zamontuj napęd J2",
-   "note": "Płyta silnika na profilach, 4 × M4×10 w nakrętki rowkowe, oś 190 mm od J1.\nPrzekładnia wisi między profilami. Pas napinasz, przesuwając całą płytę.",
+   "title": "Złóż końcówkę L1 z wałem J2",
+   "note": "Łożyska 6806 na wał J2 do oporu o grubszy środek.\nZamknij je między dwiema połówkami końcówki. Szczelina 0,2 mm ma zostać, zaciśnie ją dopiero 6 śrub ramienia.",
    "moves": [
     {
-     "add": "przekl_j2",
-     "on": "profil_1l",
-     "from": "-z"
+     "add": "loz_j2g",
+     "on": "wal_j2",
+     "from": "+z",
+     "by": "press"
     },
+    {
+     "add": "loz_j2d",
+     "on": "wal_j2",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "wal_j2",
+     "on": "koncowka_1l",
+     "from": [
+      -0.6919,
+      0.722,
+      0.0
+     ]
+    },
+    {
+     "add": "koncowka_1p",
+     "on": "koncowka_1l",
+     "from": [
+      -0.6919,
+      0.722,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Złóż ramię L1",
+   "note": "Profile wierć według wzorników A4, Ø6 na wylot.\nPrzed skręceniem wsuń w górny rowek każdego profilu 2 nakrętki M4.\n12 × M5×100 na wylot, podkładki Ø15, 4 Nm. Śruby nasady zaciskają wał J1, śruby końcówki łożyska J2.\nNaciągnij pas J1: przesuń płytę silnika, ugięcie 3 mm przy 5 N w połowie.",
+   "moves": [
+    {
+     "add": "koncowka_1l",
+     "on": "nasada_1",
+     "from": [
+      -0.722,
+      -0.6919,
+      0.0
+     ]
+    },
+    {
+     "add": "profil_1l",
+     "on": "nasada_1",
+     "from": "+z"
+    },
+    {
+     "add": "profil_1p",
+     "on": "nasada_1",
+     "from": [
+      -0.6919,
+      0.722,
+      0.0
+     ]
+    },
+    {
+     "add": "zl_nasada_1",
+     "on": "nasada_1",
+     "from": [
+      -0.6919,
+      0.722,
+      0.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "zl_koncowka_1",
+     "on": "koncowka_1l",
+     "from": [
+      -0.6919,
+      0.722,
+      0.0
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Zamontuj napęd J2",
+   "note": "Płyta silnika na profilach, 4 × M4×10 w nakrętki rowkowe, oś 190 mm od J1.\nPrzekładnia wisi między profilami, 4 × M3×8 z niskim łbem.",
+   "moves": [
     {
      "add": "plyta_m2",
      "on": "profil_1l",
      "from": "+z"
+    },
+    {
+     "add": "zl_plyta_m_1",
+     "on": "plyta_m2",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "przekl_j2",
+     "on": "plyta_m2",
+     "from": "-z"
+    },
+    {
+     "add": "zl_silnik_m_1",
+     "on": "plyta_m2",
+     "from": "+z",
+     "by": "screw"
     },
     {
      "add": "silnik_j2",
@@ -901,61 +1459,29 @@
    ]
   },
   {
-   "title": "Złóż ramię L2",
-   "note": "Tak samo jak L1, końcówka ma gniazda 6804.",
+   "title": "Załóż koło i nasadę J2",
+   "note": "Tak samo jak J1: dystans, koło przykręcone do nasady 4 × M4×25, pas 435-3M-15.\nPas napinasz, przesuwając płytę silnika w rowkach.",
    "moves": [
     {
+     "add": "dystans_j2",
+     "on": "wal_j2",
+     "from": "+z"
+    },
+    {
      "add": "kolo_j2",
-     "on": "koncowka_1",
-     "from": "+x"
+     "on": "nasada_2",
+     "from": "-z"
+    },
+    {
+     "add": "zl_kolo_duze_2",
+     "on": "kolo_j2",
+     "from": "-z",
+     "by": "screw"
     },
     {
      "add": "nasada_2",
-     "on": "kolo_j2",
-     "from": "+z"
-    },
-    {
-     "add": "profil_2l",
-     "on": "nasada_2",
-     "from": "+z"
-    },
-    {
-     "add": "profil_2p",
-     "on": "nasada_2",
-     "from": "+z"
-    },
-    {
-     "add": "koncowka_2",
-     "on": "profil_2l",
-     "from": "+z"
-    },
-    {
-     "add": "loz_j3g",
-     "on": "koncowka_2",
-     "from": "+z",
-     "by": "press"
-    },
-    {
-     "add": "loz_j3d",
-     "on": "koncowka_2",
-     "from": "-z",
-     "by": "press"
-    }
-   ]
-  },
-  {
-   "title": "Osadź L2 w łożyskach J2",
-   "note": "Pas 435-3M-15, naciąg jak w J1.",
-   "moves": [
-    {
-     "add": "wal_j2",
-     "on": "nasada_2",
-     "from": "-z"
-    },
-    {
-     "add": "pierscien_j2",
      "on": "wal_j2",
-     "from": "-z"
+     "from": "+z"
     },
     {
      "add": "pas_j2",
@@ -965,18 +1491,108 @@
    ]
   },
   {
-   "title": "Zamontuj J3",
-   "note": "Wał Ø20 od góry przez łożyska w kołnierz, zacisk kołnierza M4 dociągnij.\nKoło J3: 2 × M4×16 w gwinty wału, nie dłuższe, środkiem idą przewody.\nPłyta silnika: oś 170 mm od J2, pas GT2 400 mm napinasz, przesuwając płytę.",
+   "title": "Złóż końcówkę L2 z wałem J3",
+   "note": "Łożyska 6804 na wał J3 do oporu o grubszy środek, wał między połówki końcówki.",
+   "moves": [
+    {
+     "add": "loz_j3g",
+     "on": "wal_j3",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "loz_j3d",
+     "on": "wal_j3",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "wal_j3",
+     "on": "koncowka_2l",
+     "from": [
+      0.2605,
+      0.9655,
+      0.0
+     ]
+    },
+    {
+     "add": "koncowka_2p",
+     "on": "koncowka_2l",
+     "from": [
+      0.2605,
+      0.9655,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Złóż ramię L2",
+   "note": "Tak samo jak L1, 12 × M5×100.",
+   "moves": [
+    {
+     "add": "koncowka_2l",
+     "on": "nasada_2",
+     "from": [
+      -0.9655,
+      0.2605,
+      0.0
+     ]
+    },
+    {
+     "add": "profil_2l",
+     "on": "nasada_2",
+     "from": [
+      -0.2605,
+      -0.9655,
+      0.0
+     ]
+    },
+    {
+     "add": "profil_2p",
+     "on": "nasada_2",
+     "from": [
+      0.2605,
+      0.9655,
+      0.0
+     ]
+    },
+    {
+     "add": "zl_nasada_2",
+     "on": "nasada_2",
+     "from": [
+      0.2605,
+      0.9655,
+      0.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "zl_koncowka_2",
+     "on": "koncowka_2l",
+     "from": [
+      0.2605,
+      0.9655,
+      0.0
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Zamontuj napęd J3",
+   "note": "Koło J3 przykręć do piasty od spodu, 4 × M4×20.\nDystans 5 mm na wał, potem piasta z kołem, zacisk M4×35.\nPłyta silnika: oś 170 mm od J2. Pas GT2 400 mm napinasz, przesuwając płytę.",
    "moves": [
     {
      "add": "silnik_j3",
-     "on": "profil_2l",
+     "on": "plyta_m3",
      "from": "-z"
     },
     {
-     "add": "plyta_m3",
-     "on": "profil_2l",
-     "from": "+z"
+     "add": "zl_silnik_m_2",
+     "on": "plyta_m3",
+     "from": "+z",
+     "by": "screw"
     },
     {
      "add": "kolo_j3m",
@@ -984,19 +1600,42 @@
      "from": "+z"
     },
     {
-     "add": "kolnierz",
-     "on": "koncowka_2",
-     "from": "+x"
+     "add": "plyta_m3",
+     "on": "profil_2l",
+     "from": "+z"
     },
     {
-     "add": "wal_j3",
-     "on": "kolnierz",
+     "add": "zl_plyta_m_2",
+     "on": "plyta_m3",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "dystans_j3",
+     "on": "wal_j3",
      "from": "+z"
     },
     {
      "add": "kolo_j3",
+     "on": "piasta_j3",
+     "from": "-z"
+    },
+    {
+     "add": "zl_kolo_j3",
+     "on": "kolo_j3",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "piasta_j3",
      "on": "wal_j3",
      "from": "+z"
+    },
+    {
+     "add": "zl_piasta_j3",
+     "on": "piasta_j3",
+     "from": "+x",
+     "by": "screw"
     },
     {
      "add": "pas_j3",
@@ -1006,45 +1645,90 @@
    ]
   },
   {
-   "title": "Przykręć widły pochylenia",
-   "note": "4 × M6×25 przez kołnierz J3 we wkładki wideł, 6 Nm.\nPoliczki 6 × M5×16, krzywka po lewej stronie, patrząc od J3 w stronę płyty.",
+   "title": "Przykręć kołnierz i widły",
+   "note": "Kołnierz na dolny koniec wału J3 do oporu, zacisk M4×30.\nWidły 4 × M6×25 przez kołnierz, 6 Nm.\nDwie śruby M6×45 kąta 15° wkręć w tylne wkładki wideł.",
    "moves": [
+    {
+     "add": "kolnierz",
+     "on": "wal_j3",
+     "from": "-z"
+    },
+    {
+     "add": "zl_kolnierz",
+     "on": "kolnierz",
+     "from": "+x",
+     "by": "screw"
+    },
     {
      "add": "widelki",
      "on": "kolnierz",
      "from": "-z"
     },
     {
-     "add": "policzek_l",
-     "on": "widelki",
-     "from": "+y"
+     "add": "zl_widelki",
+     "on": "kolnierz",
+     "from": "+z",
+     "by": "screw"
     },
     {
-     "add": "policzek_p",
+     "add": "zl_opor15",
      "on": "widelki",
-     "from": "-y"
+     "from": "+z",
+     "by": "screw"
     }
    ]
   },
   {
-   "title": "Złóż chwytak",
-   "note": "Belka: 4 × M4×8 od spodu w nakrętki rowkowe. Zęby tacy: 4 × M4×16 z boku, haki w dół.\nSzyna MGN12: 12 × M3×8 w nakrętki w rowku, prosto z belką.\nNapinacz: 2 × M6×16 w czoło belki.\nTulejki 10/12 w ucho korpusu, oś Ø10 przez oba policzki, pierścienie na końcach.\nChwytak ma opadać na oparcie 15° pod własnym ciężarem.",
+   "title": "Złóż korpus chwytaka z belką",
+   "note": "Belka: 4 × M4×14 od spodu w nakrętki rowkowe.\nSzyna MGN12: 12 × M3×10 w nakrętki w rowku, prosto z belką, potem wózek.\nZęby tacy: 4 × M4×14 z boku, haki w dół. Otwory 4,8 pozwalają wyrównać ich wysokość.\nPrzekładnia posuwu: 4 × M3×10 w fasolkach.",
    "moves": [
-    {
-     "add": "korpus",
-     "on": "widelki",
-     "from": "-z"
-    },
-    {
-     "add": "os_poch",
-     "on": "korpus",
-     "from": "+y",
-     "by": "press"
-    },
     {
      "add": "belka",
      "on": "korpus",
      "from": "+y"
+    },
+    {
+     "add": "zl_belka",
+     "on": "korpus",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "szyna_u",
+     "on": "belka",
+     "from": "+z"
+    },
+    {
+     "add": "zl_szyna_u",
+     "on": "szyna_u",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "wozek_u",
+     "on": "szyna_u",
+     "from": "+y"
+    },
+    {
+     "add": "przekl_u",
+     "on": "korpus",
+     "from": "+x"
+    },
+    {
+     "add": "zl_przekl_u",
+     "on": "korpus",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "silnik_u",
+     "on": "przekl_u",
+     "from": "+x"
+    },
+    {
+     "add": "kolo_um",
+     "on": "przekl_u",
+     "from": "-x"
     },
     {
      "add": "taca_l",
@@ -1057,45 +1741,133 @@
      "from": "+y"
     },
     {
-     "add": "szyna_u",
+     "add": "zl_taca_l",
+     "on": "korpus",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_taca_p",
+     "on": "korpus",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "rolka_u",
+     "on": "napinacz",
+     "from": "-z"
+    },
+    {
+     "add": "zl_rolka_u",
+     "on": "napinacz",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "napinacz",
      "on": "belka",
      "from": "+y"
     },
     {
-     "add": "wozek_u",
-     "on": "szyna_u",
-     "from": "+y"
+     "add": "zl_napinacz",
+     "on": "napinacz",
+     "from": "+y",
+     "by": "screw"
     }
    ]
   },
   {
-   "title": "Złóż szczęki",
-   "note": "Nośnik i szczęka dolna: 4 × M3×14 w wózek, 4 × M3×16 z nakrętkami.\nRolka 625 na M5×25, luz 1 mm od wspornika. Smar na krawędź krzywki.\nGuma 19×24×2 na obu parach stóp, powierzchnie odtłuszczone.\nSprężyny na łbach M3, oś Ø5, serwo na zawiasie: 0 = szczęki zamknięte, 15° = otwarte.\nPas GT2 zaciśnij w szczęce dolnej.",
+   "title": "Zawieś chwytak na osi",
+   "note": "Tulejki 10/12 w ucho korpusu, korpus między policzki.\nPoliczki 6 × M5×16 do wideł, klocek ze śrubą prostowania M6×45 na lewym policzku.\nOś Ø10 przez oba policzki, pierścienie na końcach.\nChwytak ma opadać na śruby 15° pod własnym ciężarem.",
    "moves": [
     {
-     "add": "nosnik",
-     "on": "wozek_u",
-     "from": "+y"
+     "add": "korpus",
+     "on": "widelki",
+     "from": "-y"
     },
     {
-     "add": "wsp_rolki",
-     "on": "nosnik",
-     "from": "+y"
+     "add": "klocek",
+     "on": "policzek_l",
+     "from": "+x"
     },
     {
-     "add": "rolka_k",
-     "on": "wsp_rolki",
-     "from": "+y"
+     "add": "zl_klocek",
+     "on": "policzek_l",
+     "from": "-x",
+     "by": "screw"
     },
+    {
+     "add": "zl_zderzak",
+     "on": "klocek",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "policzek_l",
+     "on": "widelki",
+     "from": "-x"
+    },
+    {
+     "add": "zl_policzek_l",
+     "on": "policzek_l",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "policzek_p",
+     "on": "widelki",
+     "from": "+x"
+    },
+    {
+     "add": "zl_policzek_p",
+     "on": "policzek_p",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "os_poch",
+     "on": "korpus",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Złóż szczęki na stole",
+   "note": "Nośnik na szczękę dolną: 2 × M3×10 z góry i 2 × M3×10 stożkowe od spodu.\nPopychacz pod nośnik: 2 × M4×12 stożkowe, kowadełko M4×10 w czoło.\nGuma 19×24×2 na obu parach stóp, powierzchnie odtłuszczone.\nSzczęka górna z oprawkami na osi Ø5, sprężyny na łbach M3.\nSerwo na zawiasie: 0° = szczęki zamknięte, 15° = otwarte.",
+   "moves": [
     {
      "add": "szczeka_d",
      "on": "nosnik",
-     "from": "+y"
+     "from": "+z"
     },
     {
-     "add": "serwo",
+     "add": "zl_szczeka",
      "on": "szczeka_d",
-     "from": "+x"
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_szczeka_stopy",
+     "on": "nosnik",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "popychacz",
+     "on": "nosnik",
+     "from": "-z"
+    },
+    {
+     "add": "zl_popychacz",
+     "on": "nosnik",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_kowadelko",
+     "on": "popychacz",
+     "from": "-y",
+     "by": "screw"
     },
     {
      "add": "guma_d1",
@@ -1108,218 +1880,820 @@
      "from": "+z"
     },
     {
+     "add": "guma_g1",
+     "on": "szczeka_g",
+     "from": "-z"
+    },
+    {
+     "add": "guma_g2",
+     "on": "szczeka_g",
+     "from": "-z"
+    },
+    {
+     "add": "oprawka_1",
+     "on": "szczeka_g",
+     "from": "-z"
+    },
+    {
+     "add": "oprawka_2",
+     "on": "szczeka_g",
+     "from": "-z"
+    },
+    {
+     "add": "zl_oprawki",
+     "on": "szczeka_g",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_sprezyny",
+     "on": "szczeka_g",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
      "add": "sprezyna_1",
-     "on": "nosnik",
+     "on": "szczeka_d",
      "from": "+z"
     },
     {
      "add": "sprezyna_2",
-     "on": "nosnik",
+     "on": "szczeka_d",
      "from": "+z"
     },
     {
      "add": "szczeka_g",
      "on": "szczeka_d",
-     "from": "+y"
-    },
-    {
-     "add": "oprawka_1",
-     "on": "szczeka_g",
-     "from": "+y"
-    },
-    {
-     "add": "oprawka_2",
-     "on": "szczeka_g",
-     "from": "+y"
-    },
-    {
-     "add": "guma_g1",
-     "on": "szczeka_g",
-     "from": "+y"
-    },
-    {
-     "add": "guma_g2",
-     "on": "szczeka_g",
-     "from": "+y"
+     "from": "+z"
     },
     {
      "add": "os_szczek",
      "on": "szczeka_d",
-     "from": "+y",
-     "by": "press"
+     "from": "-x"
+    },
+    {
+     "add": "serwo",
+     "on": "szczeka_d",
+     "from": "+x"
+    },
+    {
+     "add": "zl_serwo_l",
+     "on": "szczeka_d",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_serwo_p",
+     "on": "szczeka_d",
+     "from": "+x",
+     "by": "screw"
     },
     {
      "add": "ciegno",
-     "on": "serwo",
-     "from": "-y"
+     "on": "szczeka_g",
+     "from": "-z"
     },
     {
      "add": "pinda",
      "on": "szczeka_d",
      "from": "+z"
-    },
-    {
-     "add": "silnik_u",
-     "on": "korpus",
-     "from": "-y"
-    },
-    {
-     "add": "kolo_um",
-     "on": "silnik_u",
-     "from": "+y"
-    },
-    {
-     "add": "napinacz",
-     "on": "belka",
-     "from": "+y"
-    },
-    {
-     "add": "rolka_u",
-     "on": "napinacz",
-     "from": "+y"
-    },
-    {
-     "add": "pas_u",
-     "on": "kolo_um",
-     "from": "+y"
     }
    ]
   },
   {
-   "title": "Powieś szafkę elektroniki",
-   "note": "4 × M5×16 przez tylną blachę do rowków kolumny.\nPrzewody J2, J3 i podajnika prowadź przez wały drążone, z zapasem na ±170°.",
+   "title": "Załóż szczęki na wózek posuwu",
+   "note": "4 × M3×14 w wózek MGN12.\nPas GT2-9 zaciśnij w szczęce dolnej, naciąg rolką w napinaczu.\nPrzesuń szczęki do końca: popychacz ma oprzeć się o śrubę prostowania i podnieść tacę w ostatnich 16 mm.",
+   "moves": [
+    {
+     "add": "nosnik",
+     "on": "wozek_u",
+     "from": "+y"
+    },
+    {
+     "add": "zl_wozek_u",
+     "on": "szczeka_d",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "pas_u",
+     "on": "szczeka_d",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Załóż krańcówki",
+   "note": "Uchwyty na M4×10, przełączniki na M2×14.\nJ1 na korpusie J1, J2 i J3 na końcówkach ramion, 0° i 15° na widłach.\nZa pierwszym razem ustaw je w środku fasolek.",
+   "moves": [
+    {
+     "add": "uchwyt_s1",
+     "on": "korpus_j1",
+     "from": "-x"
+    },
+    {
+     "add": "uchwyt_s2",
+     "on": "koncowka_1l",
+     "from": [
+      -0.722,
+      -0.6919,
+      0.0
+     ]
+    },
+    {
+     "add": "uchwyt_s3",
+     "on": "koncowka_2l",
+     "from": [
+      -0.9655,
+      0.2605,
+      0.0
+     ]
+    },
+    {
+     "add": "uchwyt_t0",
+     "on": "widelki",
+     "from": "-y"
+    },
+    {
+     "add": "uchwyt_t15",
+     "on": "widelki",
+     "from": "-y"
+    },
+    {
+     "add": "kranc_j1",
+     "on": "uchwyt_s1",
+     "from": "-x"
+    },
+    {
+     "add": "kranc_j2",
+     "on": "uchwyt_s2",
+     "from": "+z"
+    },
+    {
+     "add": "kranc_j3",
+     "on": "uchwyt_s3",
+     "from": "+z"
+    },
+    {
+     "add": "kranc_t0",
+     "on": "uchwyt_t0",
+     "from": "-y"
+    },
+    {
+     "add": "kranc_t15",
+     "on": "uchwyt_t15",
+     "from": "-x"
+    },
+    {
+     "add": "zl_krancowka_1",
+     "on": "uchwyt_s1",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_krancowka_2",
+     "on": "uchwyt_s2",
+     "from": [
+      -0.722,
+      -0.6919,
+      0.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "zl_krancowka_3",
+     "on": "uchwyt_s3",
+     "from": [
+      -0.9655,
+      0.2605,
+      0.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "zl_krancowka_4",
+     "on": "uchwyt_t15",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_krancowka_t0",
+     "on": "uchwyt_t0",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_mikro_s1",
+     "on": "uchwyt_s1",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_mikro_s2",
+     "on": "uchwyt_s2",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_mikro_s3",
+     "on": "uchwyt_s3",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_mikro_t0",
+     "on": "uchwyt_t0",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_mikro_t15",
+     "on": "uchwyt_t15",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Powieś szafkę i krańcówki osi Z",
+   "note": "Szafka: 4 × M5×14 przez tylną blachę do rowków kolumny.\nKrańcówki Z w tylnym rowku kolumny: górna i dolna, uderza w nie ramię prowadnika.",
    "moves": [
     {
      "add": "szafka",
      "on": "blacha_kt",
-     "from": "-x"
+     "from": "+x"
+    },
+    {
+     "add": "zl_szafka",
+     "on": "szafka",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "uchwyt_zg",
+     "on": "profil_kt",
+     "from": "-y"
+    },
+    {
+     "add": "uchwyt_zd",
+     "on": "profil_kt",
+     "from": "-y"
+    },
+    {
+     "add": "kranc_zg",
+     "on": "uchwyt_zg",
+     "from": "+x"
+    },
+    {
+     "add": "kranc_zd",
+     "on": "uchwyt_zd",
+     "from": "+x"
+    },
+    {
+     "add": "zl_krancowka_5",
+     "on": "uchwyt_zg",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "zl_krancowka_6",
+     "on": "uchwyt_zd",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "zl_mikro_zg",
+     "on": "uchwyt_zg",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_mikro_zd",
+     "on": "uchwyt_zd",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Załóż prowadniki kablowe",
+   "note": "Prowadnik X w korycie, ruchomy koniec do uchwytu na płycie X.\nProwadnik Z: stały koniec na kolumnie, ruchomy na ramieniu oprawy nakrętki.\nProwadnik posuwu: stały koniec na belce, ruchomy na szczęce.\nPINDA pozycji X w obejmie tego samego uchwytu.",
+   "moves": [
+    {
+     "add": "uchwyt_x",
+     "on": "plyta_g2",
+     "from": "+x"
+    },
+    {
+     "add": "zl_uchwyt_x",
+     "on": "uchwyt_x",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "pinda_x",
+     "on": "uchwyt_x",
+     "from": "-z"
+    },
+    {
+     "add": "zl_pinda_x",
+     "on": "uchwyt_x",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "prow_x",
+     "on": "koryto_p",
+     "from": "+x"
+    },
+    {
+     "add": "uchwyt_pz",
+     "on": "profil_kt",
+     "from": "-y"
+    },
+    {
+     "add": "zl_uchwyt_pz",
+     "on": "uchwyt_pz",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "ramie_pz",
+     "on": "oprawa_nakretki",
+     "from": "-y"
+    },
+    {
+     "add": "zl_ramie_pz",
+     "on": "ramie_pz",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "prow_z",
+     "on": "ramie_pz",
+     "from": "-y"
+    },
+    {
+     "add": "uchwyt_us",
+     "on": "belka",
+     "from": "+x"
+    },
+    {
+     "add": "zl_uchwyt_us",
+     "on": "uchwyt_us",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "uchwyt_ur",
+     "on": "szczeka_d",
+     "from": "+x"
+    },
+    {
+     "add": "prow_u",
+     "on": "uchwyt_us",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Ułóż przewody",
+   "note": "Wiązka ramienia: szafka, prowadnik Z, od dołu przez wał J1, wzdłuż L1, przez wał J2, wzdłuż L2, przez wał J3.\nPrzy każdej osi zostaw pętlę na pełny obrót, przy osi chwytaka na 15°.\nOpaska co 80 mm, przy pasach co 40 mm.\nKażdy przewód opisz na obu końcach.",
+   "moves": [
+    {
+     "add": "k_wiazka_x",
+     "on": "plyta_g",
+     "from": "-y"
+    },
+    {
+     "add": "k_pinda_x",
+     "on": "plyta_g",
+     "from": "-y"
+    },
+    {
+     "add": "k_silnik_x",
+     "on": "plyta_g",
+     "from": "-y"
+    },
+    {
+     "add": "k_silnik_z",
+     "on": "plyta_g",
+     "from": "-y"
+    },
+    {
+     "add": "k_kranc_zg",
+     "on": "plyta_g",
+     "from": "-y"
+    },
+    {
+     "add": "k_kranc_zd",
+     "on": "plyta_g",
+     "from": "-y"
+    },
+    {
+     "add": "k_szafka_z",
+     "on": "plyta_g",
+     "from": "-y"
+    },
+    {
+     "add": "k_glowna_j1",
+     "on": "plyta_z",
+     "from": "-y"
+    },
+    {
+     "add": "k_silnik_j1",
+     "on": "plyta_z",
+     "from": "-y"
+    },
+    {
+     "add": "k_kranc_j1",
+     "on": "plyta_z",
+     "from": "-y"
+    },
+    {
+     "add": "k_l1",
+     "on": "nasada_1",
+     "from": "-y"
+    },
+    {
+     "add": "k_silnik_j2",
+     "on": "nasada_1",
+     "from": "-y"
+    },
+    {
+     "add": "k_kranc_j2",
+     "on": "nasada_1",
+     "from": "-y"
+    },
+    {
+     "add": "k_l2",
+     "on": "nasada_2",
+     "from": "-y"
+    },
+    {
+     "add": "k_silnik_j3",
+     "on": "nasada_2",
+     "from": "-y"
+    },
+    {
+     "add": "k_kranc_j3",
+     "on": "nasada_2",
+     "from": "-y"
+    },
+    {
+     "add": "k_narzedzie",
+     "on": "korpus",
+     "from": "-y"
+    },
+    {
+     "add": "k_silnik_u",
+     "on": "korpus",
+     "from": "-y"
+    },
+    {
+     "add": "k_kranc_t0",
+     "on": "widelki",
+     "from": "-y"
+    },
+    {
+     "add": "k_kranc_t15",
+     "on": "widelki",
+     "from": "-y"
+    },
+    {
+     "add": "k_serwo",
+     "on": "szczeka_d",
+     "from": "-y"
+    },
+    {
+     "add": "k_pinda",
+     "on": "szczeka_d",
+     "from": "-y"
     }
    ]
   },
   {
    "title": "Ustaw drukarki, regały i półki",
-   "note": "Od lewej: MK4 x = −1980, MK4 x = −1430, X1 x = −880, H2D x = −330 mm od środka stołu. H2D na podstawie 88 mm.\nPrzód płyt od krawędzi blatu: MK4 345, X1 520, H2D 450 mm.\nRegały x = 150 i 530 mm, półki x = 905, 1200, 1495 i 1860 mm.\nUcho na drzwi: wolna krawędź szyby, X1 230 mm i H2D 318 mm nad blatem, taśma VHB, 24 h bez obciążenia.",
+   "note": "Przód każdej drukarki 80 mm od krawędzi blatu.\nŚrodki od środka stołu w mm: MK4 −2330 i −1780, X1 −1230, H2D −680, regały −200 i +180, półki +555, +850, +1145, +1510.\nRegały i półki skręć przed ustawieniem, przykręć w fasolkach, wypoziomuj śrubami M6×12.\nUcho na drzwi: wolna krawędź szyby, 230 mm nad blatem, taśma VHB, 24 h bez obciążenia.",
    "moves": [
     {
      "add": "mk4_1",
-     "on": "blat",
+     "on": "szyna_g1",
      "from": "+z"
     },
     {
      "add": "mk4_2",
-     "on": "blat",
+     "on": "szyna_g1",
      "from": "+z"
     },
     {
      "add": "x1",
-     "on": "blat",
-     "from": "+z"
-    },
-    {
-     "add": "podstawa",
-     "on": "blat",
+     "on": "szyna_g1",
      "from": "+z"
     },
     {
      "add": "h2d",
-     "on": "podstawa",
+     "on": "szyna_g1",
      "from": "+z"
     },
     {
      "add": "drzwi_x1",
      "on": "x1",
-     "from": "-y"
+     "from": "+z"
     },
     {
      "add": "drzwi_h2d",
      "on": "h2d",
-     "from": "-y"
+     "from": "+z"
     },
     {
      "add": "ucho_x1",
      "on": "drzwi_x1",
-     "from": "-y"
+     "from": "+z"
     },
     {
      "add": "ucho_h2d",
      "on": "drzwi_h2d",
-     "from": "-y"
-    },
-    {
-     "add": "regal_l",
-     "on": "blat",
-     "from": "+z"
-    },
-    {
-     "add": "regal_p",
-     "on": "blat",
      "from": "+z"
     },
     {
      "add": "regal_d",
      "on": "regal_l",
-     "from": "+z"
+     "from": "+x"
     },
     {
      "add": "regal_g",
      "on": "regal_l",
-     "from": "+z"
+     "from": "+x"
     },
     {
-     "add": "regal_h_l",
-     "on": "blat",
-     "from": "+z"
+     "add": "regal_p",
+     "on": "regal_l",
+     "from": "+x"
     },
     {
-     "add": "regal_h_p",
-     "on": "blat",
-     "from": "+z"
+     "add": "zl_regal_1",
+     "on": "regal_l",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_2",
+     "on": "regal_p",
+     "from": "-x",
+     "by": "screw"
     },
     {
      "add": "regal_h_d",
      "on": "regal_h_l",
-     "from": "+z"
+     "from": "+x"
     },
     {
      "add": "regal_h_g",
      "on": "regal_h_l",
+     "from": "+x"
+    },
+    {
+     "add": "regal_h_p",
+     "on": "regal_h_l",
+     "from": "+x"
+    },
+    {
+     "add": "zl_regal_h_1",
+     "on": "regal_h_l",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_h_2",
+     "on": "regal_h_p",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "regal_l",
+     "on": "szyna_g1",
      "from": "+z"
     },
     {
-     "add": "polka_1",
-     "on": "blat",
+     "add": "regal_h_l",
+     "on": "szyna_g1",
      "from": "+z"
     },
     {
-     "add": "polka_2",
-     "on": "blat",
+     "add": "zl_regal_stopa_1",
+     "on": "regal_l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_stopa_2",
+     "on": "regal_p",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_stopa_3",
+     "on": "regal_h_l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_stopa_4",
+     "on": "regal_h_p",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_poziom_1",
+     "on": "regal_l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_poziom_2",
+     "on": "regal_p",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_poziom_3",
+     "on": "regal_h_l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_regal_poziom_4",
+     "on": "regal_h_p",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "polka_1p",
+     "on": "polka_1l",
+     "from": "+x"
+    },
+    {
+     "add": "polka_2p",
+     "on": "polka_2l",
+     "from": "+x"
+    },
+    {
+     "add": "polka_3p",
+     "on": "polka_3l",
+     "from": "+x"
+    },
+    {
+     "add": "polka_4p",
+     "on": "polka_4l",
+     "from": "+x"
+    },
+    {
+     "add": "zl_polka_skret_1",
+     "on": "polka_1l",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_skret_2",
+     "on": "polka_2l",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_skret_3",
+     "on": "polka_3l",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_h_skret",
+     "on": "polka_4l",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "ogranicznik_1",
+     "on": "polka_1l",
      "from": "+z"
     },
     {
-     "add": "polka_3",
-     "on": "blat",
+     "add": "ogranicznik_2",
+     "on": "polka_2l",
      "from": "+z"
     },
     {
-     "add": "polka_4",
-     "on": "blat",
+     "add": "ogranicznik_3",
+     "on": "polka_3l",
      "from": "+z"
+    },
+    {
+     "add": "ogranicznik_4",
+     "on": "polka_4l",
+     "from": "+z"
+    },
+    {
+     "add": "zl_ogranicznik_1",
+     "on": "ogranicznik_1",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "zl_ogranicznik_2",
+     "on": "ogranicznik_2",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "zl_ogranicznik_3",
+     "on": "ogranicznik_3",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "zl_ogranicznik_4",
+     "on": "ogranicznik_4",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "polka_1l",
+     "on": "szyna_g1",
+     "from": "+z"
+    },
+    {
+     "add": "polka_2l",
+     "on": "szyna_g1",
+     "from": "+z"
+    },
+    {
+     "add": "polka_3l",
+     "on": "szyna_g1",
+     "from": "+z"
+    },
+    {
+     "add": "polka_4l",
+     "on": "szyna_g1",
+     "from": "+z"
+    },
+    {
+     "add": "zl_polka_wkret_1",
+     "on": "polka_1l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_wkret_2",
+     "on": "polka_1p",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_wkret_3",
+     "on": "polka_2l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_wkret_4",
+     "on": "polka_2p",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_wkret_5",
+     "on": "polka_3l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_wkret_6",
+     "on": "polka_3p",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_h_wkret_1",
+     "on": "polka_4l",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "zl_polka_h_wkret_2",
+     "on": "polka_4p",
+     "from": "+z",
+     "by": "screw"
     }
    ]
   },
   {
    "title": "Sklej płyty z zaczepami",
-   "note": "Zaczep leży na płycie na szerokości 11 mm i wystaje 22 mm przed jej przód.\nZmatowić i odtłuścić pas 11 mm, wywiercić 2 × Ø3,2 według zaczepu.\nKlej epoksydowy 120 °C, spód otworów zakleić taśmą, 24 h pod dociskiem. Pod płytą nic nie może wystawać.\nLinię czyszczenia dyszy w G-code X1 i H2D przesuń poza zaczep, na Y ≥ 14 mm.",
+   "note": "Zaczep leży na płycie na szerokości 11 mm i wystaje 22 mm przed jej przód.\nZmatuj i odtłuść pas 11 mm.\nKlej epoksydowy 120 °C, 24 h pod dociskiem. Pod płytą nic nie może wystawać.\nLinię czyszczenia dyszy w G-code X1 i H2D przesuń poza zaczep, na Y ≥ 14 mm.",
    "moves": [
     {
-     "add": "arkusz_r",
-     "on": "szczeka_d",
-     "from": "+z"
-    },
-    {
-     "add": "zaczep_r",
-     "on": "arkusz_r",
-     "from": "+y"
+     "add": "zaczep_m1",
+     "on": "arkusz_m1",
+     "from": "-y"
     },
     {
      "add": "arkusz_m1",
@@ -1327,23 +2701,13 @@
      "from": "+z"
     },
     {
-     "add": "zaczep_m1",
-     "on": "arkusz_m1",
-     "from": "+z"
-    },
-    {
-     "add": "arkusz_x1",
-     "on": "x1",
-     "from": "-y"
-    },
-    {
      "add": "zaczep_x1",
      "on": "arkusz_x1",
      "from": "-y"
     },
     {
-     "add": "arkusz_h2d",
-     "on": "h2d",
+     "add": "arkusz_x1",
+     "on": "x1",
      "from": "-y"
     },
     {
@@ -1352,13 +2716,9 @@
      "from": "-y"
     },
     {
-     "add": "arkusz_r1",
-     "on": "regal_l",
-     "from": [
-      0,
-      -0.9659,
-      0.2588
-     ]
+     "add": "arkusz_h2d",
+     "on": "h2d",
+     "from": "-y"
     },
     {
      "add": "zaczep_r1",
@@ -1370,7 +2730,7 @@
      ]
     },
     {
-     "add": "arkusz_r2",
+     "add": "arkusz_r1",
      "on": "regal_l",
      "from": [
       0,
@@ -1388,7 +2748,7 @@
      ]
     },
     {
-     "add": "arkusz_r3",
+     "add": "arkusz_r2",
      "on": "regal_l",
      "from": [
       0,
@@ -1406,7 +2766,7 @@
      ]
     },
     {
-     "add": "arkusz_r4",
+     "add": "arkusz_r3",
      "on": "regal_l",
      "from": [
       0,
@@ -1424,7 +2784,7 @@
      ]
     },
     {
-     "add": "arkusz_r5",
+     "add": "arkusz_r4",
      "on": "regal_l",
      "from": [
       0,
@@ -1442,7 +2802,7 @@
      ]
     },
     {
-     "add": "arkusz_r6",
+     "add": "arkusz_r5",
      "on": "regal_l",
      "from": [
       0,
@@ -1460,8 +2820,8 @@
      ]
     },
     {
-     "add": "arkusz_h1",
-     "on": "regal_h_l",
+     "add": "arkusz_r6",
+     "on": "regal_l",
      "from": [
       0,
       -0.9659,
@@ -1478,7 +2838,7 @@
      ]
     },
     {
-     "add": "arkusz_h2",
+     "add": "arkusz_h1",
      "on": "regal_h_l",
      "from": [
       0,
@@ -1496,7 +2856,7 @@
      ]
     },
     {
-     "add": "arkusz_h3",
+     "add": "arkusz_h2",
      "on": "regal_h_l",
      "from": [
       0,
@@ -1514,19 +2874,38 @@
      ]
     },
     {
-     "add": "arkusz_p4",
-     "on": "polka_4",
-     "from": "+z"
+     "add": "arkusz_h3",
+     "on": "regal_h_l",
+     "from": [
+      0,
+      -0.9659,
+      0.2588
+     ]
     },
     {
      "add": "zaczep_p4",
      "on": "arkusz_p4",
+     "from": "-y"
+    },
+    {
+     "add": "arkusz_p4",
+     "on": "polka_4l",
      "from": "+z"
     },
     {
      "add": "wydruk_p4",
      "on": "arkusz_p4",
      "from": "+z"
+    },
+    {
+     "add": "zaczep_r",
+     "on": "arkusz_r",
+     "from": "-y"
+    },
+    {
+     "add": "arkusz_r",
+     "on": "taca_l",
+     "from": "+y"
     },
     {
      "add": "wydruk_r",
@@ -1536,12 +2915,20 @@
    ]
   },
   {
+   "title": "Ustaw śruby prostowania i 15°",
+   "note": "Połóż poziomicę na zębach tacy, szczęki schowane.\nŚrubą prostowania M6×45 ustaw tacę poziomo: 1 obrót = 0,9°. Zakontruj obie nakrętki.\nWysuń szczęki i dwiema śrubami na widłach ustaw 15°: 1 obrót = 1,1°.\nPowtórz po pierwszym tygodniu pracy, wydruki osiadają.",
+   "show": [
+    "klocek",
+    "widelki"
+   ]
+  },
+  {
    "title": "Sprawdź mechanikę bez prądu",
-   "note": "Przesuń ręką X na całej długości: brak zacięć na złączach szyn.\nPodnieś i opuść Z śrubą na pełny skok.\nObróć J1, J2, J3 do zderzaków programowych i sprawdź przewody.\nPrzesuń posuw z 160 na 40 mm: chwytak ma się płynnie podnieść z 15° do poziomu.\nDopiero potem dokręć dolne siodło.\nStępij krawędzie blach i profili."
+   "note": "Przesuń ręką X na całej długości: brak zacięć na złączach szyn.\nPodnieś i opuść Z śrubą na pełny skok.\nObróć J1, J2, J3 w całym zakresie i sprawdź luz przewodów.\nKażda krańcówka ma kliknąć, zanim coś się zetknie.\nDopiero potem dokręć dolne siodło. Stęp krawędzie blach i profili."
   },
   {
    "title": "Pierwsze uruchomienie z napędami",
-   "note": "Obudowa zasilacza zamknięta, oba przyciski bezpieczeństwa sprawdzone.\nOznacz strefę ruchu: cała długość stołu i 0,8 m przed krawędzią.\nZacznij od 100 mm/s i małych prądów silników, bez arkusza i bez ludzi w strefie.\nOdłącz zasilanie przy załadowanym ramieniu: oś Z ma stać. Jeśli opada, potrzebny jest hamulec albo druga nakrętka."
+   "note": "Obudowa zasilacza zamknięta, oba przyciski bezpieczeństwa sprawdzone.\nOznacz strefę ruchu: cała długość stołu i 0,8 m przed krawędzią.\nPrąd silnika posuwu ogranicz do 60 %, żeby nie wyginał popychacza.\nZacznij od 100 mm/s i małych prądów, bez płyty i bez ludzi w strefie.\nOdłącz zasilanie przy załadowanym ramieniu: oś Z ma stać. Jeśli opada, potrzebny jest hamulec albo druga nakrętka."
   }
  ],
  "making": [

@@ -1,22 +1,23 @@
 {
  "title": "Płyta wózków X",
- "format": "3.154",
+ "format": "5.158",
  "target": 2,
  "body": "plyta_g",
  "inputs": [
   "plyta_x.grubosc",
   "main.l1 + main.l2"
  ],
- "partMaterial": "6061-T6",
+ "partMaterial": "6082-T6",
  "madeFor": {
-  "loads": "source=d43ttoq2166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,2,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,0 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,2,0 73q1i,2,1 7q7gh,2,0 7zrrg,6,2 80dyi,2,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9stok,2,0 9vpd1,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 i51ko,1,0 i9uef,2,0 jexfi,2,0 k4get,1,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,14,0 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,1,0 szlp6,1,0 tm3f4,1,0 tzxei,2,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 vh35h,1,0 w8x6l,1,0 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,0 zjm2x,2,0 ztcuq,1,0;73q1i:contact=-272,4,-196,-85 -30,64,-30,56 0,10,10,10;7zrrg:contact=-272,4,-265.7,-65.7,-204.3,-4.3 -30,64,13,13,47,47 0,10,0,0,0,0;7zrrg:material=1055 steel;plyta_x.grubosc=10;main.l1 + main.l2=640;#=129i3s2",
-  "strength": "formed=;settings=1o5yncp;layers=",
-  "answer": "source=d43ttoq2166136261;axis=z;solid=1438279244;strength=3673184331;up=[0,0,1];asked=598872166;seconds=6",
-  "edges": "sk4fqm=x 69~69 -188.25~-88.75 near max:-88.75 max:-88.75,y -134~-134 -15.25~51.25 near min:-15.25 min:-15.25,z 50~50 0~10 near max:10 max:10"
+  "loads": "source=dftznum2166136261;axis=z;parts=0972g,3,0 0cgmo,1,0 0ei3d,1,0 0yvlh,2,0 16qle,1,0 19euw,1,0 1b4jz,1,0 1c82t,7,0 1cz4e,1,0 1efg4,1,0 1tufh,3,0 2eui5,2,0 2khi6,1,0 2lfwi,2,0 2tt6q,1,0 2u7fn,10,0 2vzel,1,0 31eg2,1,0 36ph2,1,0 36ve9,1,0 3wxhs,5,0 400nm,1,0 41325,2,0 49ig3,2,0 4t4pm,3,0 4whfn,1,0 4wunx,1,0 4xhqn,1,0 584jf,1,0 5cz3x,11,0 5d0gz,1,0 5faz5,1,0 5ml7a,4,0 5og5w,1,0 61aj7,1,0 63vv0,1,0 68p0w,11,0 6abak,1,0 6ahr3,1,0 6h3qv,2,0 6m6kj,2,0 6szcd,1,0 70mt5,2,0 73q1i,2,0 7q2q1,10,0 7q7gh,2,0 7y8x4,1,0 7zrrg,6,2 80dyi,2,0 80wdb,1,1 864xb,1,0 89pwk,1,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9mklp,1,0 9stok,2,0 9vpd1,1,0 9vqkd,1,0 9zsga,1,0 a4avl,1,0 a9jxt,1,0 aefe6,1,0 alxs4,1,0 ash7p,1,0 aubno,1,0 bi98u,2,0 c02f8,1,0 ckue8,1,0 clnpy,1,0 cq3uc,1,0 d1p2n,2,0 d66bg,1,0 d7d4s,1,0 djv2o,11,0 e12rc,2,0 e64xs,1,0 edqps,2,0 envbe,2,0 evy5w,2,0 ewets,1,0 f4tdg,6,0 f8gps,2,0 fb30s,1,0 fdjhg,1,0 fgvcb,1,0 fo0iu,1,0 fo5ov,1,0 garhp,1,0 gy98h,4,0 h9qct,2,0 hxu53,1,0 i51ko,1,0 i9uef,3,0 iah83,4,0 id8po,6,0 iortk,1,0 isdva,1,0 jat7z,1,0 jexfi,2,0 jgjkz,1,0 jsdjx,1,0 jugfu,1,0 k4get,1,0 kpao3,4,0 kspqi,1,0 l3ube,1,0 la8lq,1,1 lr0gy,3,0 lu052,1,0 lvdza,2,0 lxe8k,1,0 m6rk6,1,0 m7d5m,2,0 mvmj5,6,0 mx32g,1,0 ndck8,1,0 ndyp8,1,0 nka3c,1,0 o01s2,1,0 o2q39,1,0 o33k2,1,0 o4vin,1,0 oabcf,1,0 oepbq,1,0 og20f,1,0 om399,1,0 or6v6,14,0 oto5w,1,0 oymru,1,0 p2e1f,1,0 p2w47,1,0 pc7ll,1,0 peg6u,1,0 plfel,2,0 q0m3y,1,0 qaxyi,1,0 qebvh,1,0 qruhz,8,0 qsg36,1,0 r22xs,3,0 rac23,1,0 rbllg,2,0 rfm1i,1,0 rngdq,4,0 sfo42,2,0 sfwor,3,1 skk2j,1,1 srndf,1,0 szlp6,1,0 t54nu,1,0 tm3f4,1,0 tzxei,2,0 u2mwi,1,0 u58u5,1,0 ubupa,2,0 ugom3,1,0 ui17e,4,0 us10k,1,0 ut8gl,1,0 uuznd,2,0 v6pq9,1,0 vec3i,3,0 vl7k6,1,0 vovrr,2,0 vt4ws,1,0 vta0v,2,0 w01yt,1,0 w6wg5,2,0 w8x6l,1,0 wt2na,1,0 wwp1q,4,0 wyk1v,14,0 wz88i,1,0 xjg3a,7,0 y2d3x,1,0 ygo79,10,0 ygowm,4,0 yy047,1,0 yz01h,2,0 yzgcy,1,0 z0j2o,4,0 zb6l5,1,0 zjm2x,4,0 ztcuq,1,0 zw6la,1,0 zzzvy,1,0;7zrrg:contact=-4,272,4.3,204.3,65.7,265.7 -30,64,13,13,47,47 0,5,0,0,0,0;80wdb:contact=-4,272,87,190 -30,64,42.2,53.8 0,5,0,5;la8lq:contact=-4,272,19,251 -30,64,14.1,45.9 0,5,0,5;sfwor:contact=-4,272,-4,272 -30,64,-30,64 0,5,5,5;skk2j:contact=-4,272,87,190 -30,64,-17.8,-2.2 0,5,0,5;7zrrg:material=1055 steel;la8lq:material=Steel 8.8;plyta_x.grubosc @ plyta_x.grubosc:mm1:5 @ plyta_x.grubosc=5;main.l1 + main.l2 @ main.l1:mm1:320 main.l2:mm1:320 @ main.l1+main.l2=640;sfwor:layout=0,44.7,0,0,-62,276,94,5;skk2j:layout=11900,0,138.5,-10,48,276,94,5;80wdb:layout=6280,0,138.5,48,19.5,276,94,5;#=17re2jv",
+  "touches": "0=1;0:7zrrg=0.29;0:sfwor=0.29;0:la8lq=1;1=1;1:7zrrg=0.28;1:sfwor=0.3;1:la8lq=1;2=1;2:sfwor=0.31;2:skk2j=0.5;2:80wdb=0.5",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=350240581;yield=250",
+  "answer": "source=dftznum2166136261;axis=z;solid=4086120623;strength=3186267062;up=[0,0,1];asked=4075839742;seconds=12",
+  "edges": "eo9e43=x -43~-43 88.75~188.25 near min:88.75 min:88.75,y -197~-197 -15.25~51.25 near min:-15.25 min:-15.25,z 50~50 0~5 near max:5 max:5"
  },
  "partBox": [
-  [-272,-30,0],
-  [4,64,10]
+  [-4,-30,0],
+  [272,64,5]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -24,35 +25,36 @@
   {
    "name": "Wózek lewy",
    "faces": [
-    "sruby_wozkow hole [0,0,-1] from [-250.25,14.75,0] to [-245.75,19.25,10] 0t7z-jq2y-314-gi8f-bttf-@qc2w",
-    "sruby_wozkow hole [0,0,-1] from [-250.25,40.75,0] to [-245.75,45.25,10] 0t7z-pvfi-314-efhy-j5bq-@izwm",
-    "sruby_wozkow hole [0,0,-1] from [-224.25,14.75,0] to [-219.75,19.25,10] 0t7z-d0tg-314-j5bq-efhy-@w4db",
-    "sruby_wozkow hole [0,0,-1] from [-224.25,40.75,0] to [-219.75,45.25,10] 0t7z-6jzs-314-bttf-gi8f-@u059"
+    "sruby_wozkow hole [0,0,-1] from [19.5,14.5,0] to [24.5,19.5,5] 0t7z-jq2y-314-rf59-5eix-@0ckj",
+    "sruby_wozkow hole [0,0,-1] from [19.5,40.5,0] to [24.5,45.5,5] 0t7z-pvfi-314-4z5c-trso-@giep",
+    "sruby_wozkow hole [0,0,-1] from [45.5,14.5,0] to [50.5,19.5,5] 0t7z-d0tg-314-trso-4z5c-@q6l8",
+    "sruby_wozkow hole [0,0,-1] from [45.5,40.5,0] to [50.5,45.5,5] 0t7z-6jzs-314-5eix-rf59-@xyze"
    ]
   },
   {
    "name": "Wózek prawy",
    "faces": [
-    "sruby_wozkow hole [0,0,-1] from [-50.25,14.75,0] to [-45.75,19.25,10] 0t7z-6bge-314-or93-1u23-@q6l8",
-    "sruby_wozkow hole [0,0,-1] from [-50.25,40.75,0] to [-45.75,45.25,10] 0t7z-lawa-314-iid6-j55u-@xyze",
-    "sruby_wozkow hole [0,0,-1] from [-24.25,14.75,0] to [-19.75,19.25,10] 0t7z-66t4-314-j55u-iid6-@0ckj",
-    "sruby_wozkow hole [0,0,-1] from [-24.25,40.75,0] to [-19.75,45.25,10] 0t7z-gplw-314-1u23-or93-@giep"
+    "sruby_wozkow hole [0,0,-1] from [219.5,14.5,0] to [224.5,19.5,5] 0t7z-6bge-314-i3dr-l80v-@w4db",
+    "sruby_wozkow hole [0,0,-1] from [219.5,40.5,0] to [224.5,45.5,5] 0t7z-lawa-314-zll2-7mky-@u059",
+    "sruby_wozkow hole [0,0,-1] from [245.5,14.5,0] to [250.5,19.5,5] 0t7z-66t4-314-7mky-zll2-@qc2w",
+    "sruby_wozkow hole [0,0,-1] from [245.5,40.5,0] to [250.5,45.5,5] 0t7z-gplw-314-l80v-i3dr-@izwm"
    ]
   }
  ],
  "forces": [
   {
-   "name": "Robot",
+   "name": "Robot, połowa na każdą z dwóch płyt",
    "faces": [
-    "sruby_siodla hole [0,0,-1] from [-188.25,-15.25,0] to [-181.75,-8.75,10] 0t7z-kip0-314-huqt-141p-@kdnj",
-    "sruby_siodla hole [0,0,-1] from [-169.25,-15.25,0] to [-162.75,-8.75,10] 0t7z-c87e-314-w64r-uzkj-@eld4",
-    "sruby_siodla hole [0,0,-1] from [-188.25,44.75,0] to [-181.75,51.25,10] 0t7z-rn25-314-uzkj-w64r-@i9fh",
-    "sruby_siodla hole [0,0,-1] from [-169.25,44.75,0] to [-162.75,51.25,10] 0t7z-tmgn-314-141p-huqt-@796u",
-    "sruby_siodla hole [0,0,-1] from [-95.25,-11.25,0] to [-88.75,-4.75,10] 0t7z-mzem-314-y45i-huqt-@olur",
-    "sruby_siodla hole [0,0,-1] from [-95.25,44.75,0] to [-88.75,51.25,10] 0t7z-f1jl-314-tcgf-uzkj-@efvg"
+    "sruby_siodla hole [0,0,-1] from [181.75,-15.25,0] to [188.25,-8.75,5] 0t7z-742g-241-6a56-73b8-@kdnj",
+    "sruby_siodla hole [0,0,-1] from [162.75,-15.25,0] to [169.25,-8.75,5] 0t7z-c87e-241-pt3s-ne4i-@eld4",
+    "sruby_siodla hole [0,0,-1] from [181.75,44.75,0] to [188.25,51.25,5] 0t7z-f1jl-241-ne4i-pt3s-@i9fh",
+    "sruby_siodla hole [0,0,-1] from [162.75,44.75,0] to [169.25,51.25,5] 0t7z-tmgn-241-73b8-6a56-@796u",
+    "sruby_siodla hole [0,0,-1] from [88.75,-11.25,0] to [95.25,-4.75,5] 0t7z-96x6-241-g1wf-6a56-@olur",
+    "sruby_siodla hole [0,0,-1] from [88.75,44.75,0] to [95.25,51.25,5] 0t7z-rn25-241-mhcc-ne4i-@efvg"
    ],
-   "through": [69,-134,50],
-   "newtons": [0,0,-302.9]
+   "through": ["-43 mm","-197 mm","50 mm"],
+   "force": [0,0,"-166.3 N"],
+   "supports": false
   }
  ]
 }

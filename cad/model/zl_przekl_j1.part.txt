@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: przekładnia J1" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M3×10 ISO 4762"
+  // 4 szt., przekładnia J1
+  sketch trzpien_1_o on xy(-5 mm) { o = repeat(circle(d: 2.4 mm), at: [[-15.5 mm, -95.5 mm], [-15.5 mm, -64.5 mm], [15.5 mm, -95.5 mm], [15.5 mm, -64.5 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 10.2 mm)
+  sketch leb_1_o on xy(5 mm) { o = repeat(circle(d: 4.5 mm), at: [[-15.5 mm, -95.5 mm], [-15.5 mm, -64.5 mm], [15.5 mm, -95.5 mm], [15.5 mm, -64.5 mm]]) }
+  leb_1 = extrude(leb_1_o, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

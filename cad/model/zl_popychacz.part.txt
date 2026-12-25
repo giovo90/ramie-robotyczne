@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: popychacz do nośnika, łeb stożkowy" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M4×12 ISO 10642"
+  // 2 szt., popychacz do nośnika, łeb stożkowy; do każdej: wkładka mosiężna M4×8
+  sketch trzpien_1_o on xy(-29.5 mm) { o = repeat(circle(d: 3.2 mm), at: [[4 mm, 54.6 mm], [19 mm, 54.6 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 12.2 mm)
+  sketch leb_1_o on xy(-17.5 mm) { o = repeat(circle(d: 5.6 mm), at: [[4 mm, 54.6 mm], [19 mm, 54.6 mm]]) }
+  leb_1 = extrude(leb_1_o, 1.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

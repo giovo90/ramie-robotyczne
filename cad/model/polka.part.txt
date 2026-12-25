@@ -1,18 +1,32 @@
-partdown 2
-part "Półka odkładcza" {
-  material "Plywood" (density: 0.00068 g/mm3, modulus: 8000 MPa, yield: 30 MPa)
-  color "#d9b67e"
-  made by cnc_router
+partdown 3
+part "Półka odkładcza, połówka" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 20)
+  // Początek: środek półki, spód; połówka od strony +y, druga jest jej lustrem; dwie połówki skręcone trzema M5
   // why: powierzchnia na tej samej wysokości co stół MK4, robot odkłada jednym ruchem
-  param wysokosc: length = 88 in 60..200 "Wysokość półki nad blatem"
-  param szerokosc: length = 262 in 200..380 "Szerokość"
-  param glebokosc: length = 264 in 200..350 "Głębokość"
-  sketch bok_l on xy { o = rect(glebokosc - 18, 12, center: [glebokosc / 2 - 2, 21 - szerokosc / 2]) + rect(glebokosc - 18, 12, center: [glebokosc / 2 - 2, szerokosc / 2 - 21]) }
-  boki = extrude(bok_l, wysokosc - 6)
-  sketch blat_obrys on xy(wysokosc - 12) { o = rect(glebokosc, szerokosc, center: [glebokosc / 2 + 3, 0], corner: 5) }
-  blat = extrude(blat_obrys, 12)
-  // Ogranicznik tylny
-  sketch tyl on xy(wysokosc - 12) { o = rect(8, szerokosc, center: [glebokosc - 1, 0]) }
-  ogranicznik = extrude(tyl, 22)
+  param wysokosc: length = 88 mm in 60..200 mm "Wysokość półki nad blatem"
+  param szerokosc: length = 262 mm in 200..380 mm "Szerokość całej półki"
+  param glebokosc: length = 257 mm in 200..340 mm "Głębokość płyty"
+  let w = szerokosc / 2
+  let l = glebokosc - 5 mm
+  sketch blat_obrys on xy(wysokosc - 8 mm) { o = rect(l, w - 0.1 mm, center: [6 mm + l / 2, w / 2 + 0.05 mm], corner: 2 mm) }
+  blat = extrude(blat_obrys, 8 mm)
+  sketch sciany_obrys on xy { o = rect(l, 5 mm, center: [6 mm + l / 2, 2.6 mm]) + rect(l, 5 mm, center: [6 mm + l / 2, w - 2.5 mm]) + rect(8 mm, w - 0.1 mm, center: [glebokosc - 3 mm, w / 2 + 0.05 mm]) + rect(5 mm, w - 0.1 mm, center: [6 mm + l / 2, w / 2 + 0.05 mm]) }
+  sciany = extrude(sciany_obrys, wysokosc - 6 mm)
+  // Stopka z fasolkami na wkręty; skos 45 stopni drukuje się bez podpór (blat na stole drukarki)
+  sketch stopka_obrys on yz(24 mm) { o = polygon([[w - 2 mm, 0], [w - 30 mm, 0], [w - 30 mm, 7 mm], [w - 7 mm, 30 mm], [w - 2 mm, 30 mm]]) }
+  stopka = extrude(stopka_obrys, glebokosc - 60 mm)
+  sketch otwory on xy(30 mm) { o = repeat(slot(from: [0, -4 mm], to: [0, 4 mm], width: 9 mm), at: [[45 mm, w - 20 mm], [glebokosc - 60 mm, w - 20 mm]]) }
+  luz_lba = cut(otwory, depth: 25 mm)
+  sketch fasolki on xy(6 mm) { o = repeat(slot(from: [0, -4 mm], to: [0, 4 mm], width: 4.6 mm), at: [[45 mm, w - 20 mm], [glebokosc - 60 mm, w - 20 mm]]) }
+  wkrety = cut(fasolki, depth: 7 mm)
+  sketch poziom on xy(32 mm) { o = repeat(circle(d: 8 mm), at: [[70 mm, w - 18 mm], [glebokosc - 85 mm, w - 18 mm]]) }
+  poziomowanie = cut(poziom, depth: 33 mm)
+  frame srodek = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  skrecenie = hole(srodek, at: [[40 mm, 45 mm], [90 mm, 45 mm], [glebokosc - 50 mm, 45 mm]], d: 5.5 mm, depth: 12 mm)
+  frame tyl = place(origin: [glebokosc + 1 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  ogranicznik = hole(tyl, at: [[20 mm, wysokosc - 24 mm]], d: 5.6 mm, depth: 7 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [6 mm + l / 2, w / 2, wysokosc], z: [0, 0, -1])
 }

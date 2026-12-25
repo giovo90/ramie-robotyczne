@@ -1,0 +1,11 @@
+partdown 3
+part "Przewód: silnik posuwu, serwo, czujniki wzdłuż L2 i przez wał J3" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Wiązka Ø8: silnik posuwu, serwo, czujniki wzdłuż L2 i przez wał J3"
+  param l_: length = 320 mm in 260..380 mm "Długość ramienia"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[0, 0, -72 mm], [0, 0, 54 mm], [62 mm, 0, 54 mm], [62 mm, 37 mm, 54 mm], [222 mm, 37 mm, 54 mm], [222 mm, 37 mm, 94 mm], [l_, 37 mm, 94 mm], [l_, 0, 94 mm], [l_, 0, -62 mm]], d: 8 mm, bend: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

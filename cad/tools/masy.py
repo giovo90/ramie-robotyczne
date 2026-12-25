@@ -22,7 +22,7 @@ if __name__=='__main__':
     GL={'mk4':PLYTY['mk4'][1],'x1':PLYTY['x1'][1],'h2d':PLYTY['h2d'][1]}; ARK={'mk4':'arkusz_m1','x1':'arkusz_x1','h2d':'arkusz_h2d'}
     LAD={t:1.0+(r.g[n]+r.g['zaczep_r'])/1000 for t,n in ARK.items()}   # wydruk 1 kg + płyta + zaczep, płyty do zważenia
     M_PL=LAD['h2d']; print('Ładunek [kg]:',{k:round(v,2) for k,v in LAD.items()})
-    poz={'chwytanie H2D, posuw 292':q(S(0,HB+300,u=OUT,wy=100)),'stacja H2D':q(S(0,STACJE['h2d']['T'],wy=wy(STACJE['h2d']))),'przejazd z płytą H2D':q(S(0,986,wx=PLYTY['h2d'][2],wy=PLYTY['h2d'][3])),'przed krawędzią':dict(os_x=0,os_z=0,**dict(zip(('j1','j2','j3'),ik(600,PASS['wy'],0))),posuw=IN),'pełny wysięg':dict(os_x=0,os_z=226,j1=90,j2=0,j3=0,posuw=IN)}
+    poz={'chwytanie H2D, posuw 292':q(S(0,HB+300,u=OUT,wy=wy(STACJE['h2d']))),'przejazd z płytą H2D':q(S(0,986,wx=PLYTY['h2d'][2],wy=PLYTY['h2d'][3])),'otwieranie drzwi, najdalej od stołu':q(S(0,1123,wx=-491,wy=-495,phi=135)),'przed krawędzią':q(S(0,ZR,**PASS)),'pełny wysięg':dict(os_x=0,os_z=226,j1=90,j2=0,j3=0,posuw=IN)}
     out={}
     for n,q_ in poz.items():
         T=r.T(q_); print('\n==',n)
@@ -32,7 +32,7 @@ if __name__=='__main__':
             m,c=st.grupa(nm,T); m2=m+M_PL; c2=(m*c+M_PL*pl)/m2
             os_=np.array(r.J[j]['axis'][0],float)
             i=OSIE.index(j); Tp=T[OSIE[i-1]] if i else np.eye(4); p=Tp[:3,:3]@os_+Tp[:3,3]
-            if j=='os_x': p=np.array([-135.,30,874])+[q_['os_x'],0,0]
+            if j=='os_x': p=np.array([135.,30,874])+[q_['os_x'],0,0]
             if j=='os_z': p=Tp[:3,:3]@np.array([r.M0['szyna_z'][0,3],-125,0])+Tp[:3,3]
             d=c2-p; Mx,My=m2*g*d[1]/1000,m2*g*d[0]/1000
             print(f'  {j:5s} masa {m:5.2f} kg + ładunek {M_PL:.2f}, środek dx={d[0]:6.0f} dy={d[1]:6.0f} mm, moment {math.hypot(Mx,My):5.1f} Nm (Mx {Mx:.1f}, My {My:.1f})')

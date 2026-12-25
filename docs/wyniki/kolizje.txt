@@ -1,17 +1,17 @@
-Pary stykające się z zasady (łożyska, taca, szczęki): ciegno/szczeka_g, drzwi_h2d/h2d, drzwi_x1/x1, guma_d1/zaczep_r, guma_d2/zaczep_r, guma_g1/zaczep_r, guma_g2/zaczep_r, loz_j1d/wal_j1, loz_j1g/wal_j1, loz_j2d/wal_j2, loz_j2g/wal_j2, loz_j3d/wal_j3, loz_j3g/wal_j3, policzek_l/rolka_k, sprezyna_1/szczeka_g, sprezyna_2/szczeka_g
+Pary stykające się z zasady (łożyska, taca, szczęki): ciegno/szczeka_g, drzwi_h2d/h2d, drzwi_x1/x1, guma_d1/zaczep_r, guma_d2/zaczep_r, guma_g1/zaczep_r, guma_g2/zaczep_r, k_l1/k_l2, korpus/kranc_t0, loz_j1d/wal_j1, loz_j1g/dystans_j1, loz_j1g/wal_j1, loz_j2d/wal_j2, loz_j2g/dystans_j2, loz_j2g/wal_j2, loz_j3d/wal_j3, loz_j3g/dystans_j3, loz_j3g/wal_j3, pas_j1/kolo_j1, pas_j2/kolo_j2, pas_j3/kolo_j3, sprezyna_1/szczeka_g, sprezyna_2/szczeka_g, zl_zderzak/zl_kowadelko
 mk4_1 -> polka_1: 600 położeń, kolizje: 0
-regal -> mk4_1: 552 położeń, kolizje: 0
+regal -> mk4_1: 564 położeń, kolizje: 0
 mk4_2 -> polka_2: 600 położeń, kolizje: 0
-regal -> mk4_2: 552 położeń, kolizje: 0
-x1 -> polka_3: 948 położeń, kolizje: 0
-regal -> x1: 912 położeń, kolizje: 0
-h2d -> polka_4: 936 położeń, kolizje: 0
-regal_h -> h2d: 900 położeń, kolizje: 0
+regal -> mk4_2: 564 położeń, kolizje: 0
+x1 -> polka_3: 864 położeń, kolizje: 0
+regal -> x1: 840 położeń, kolizje: 0
+h2d -> polka_4: 864 położeń, kolizje: 0
+regal_h -> h2d: 840 położeń, kolizje: 0
 mk4_1 -> polka_4: 600 położeń, kolizje: 0
-regal -> mk4_1: 552 położeń, kolizje: 0
-Przejazd +-400 mm z płytą H2D, baza x=-1930: 160 położeń, kolizje: 0
-Przejazd +-400 mm z płytą H2D, baza x=900: 160 położeń, kolizje: 0
-Przejazd +-400 mm z płytą H2D, baza x=1700: 160 położeń, kolizje: 0
+regal -> mk4_1: 564 położeń, kolizje: 0
+Przejazd +-400 mm z płytą H2D, baza x=-1700: 240 położeń, kolizje: 0
+Przejazd +-400 mm z płytą H2D, baza x=400: 240 położeń, kolizje: 0
+Przejazd +-400 mm z płytą H2D, baza x=2100: 240 położeń, kolizje: 0
 Zasięg 600 mm w głąb, T=+250: 1 położeń, kolizje: 0
 Zasięg 200 mm do tyłu: 1 położeń, kolizje: 0
 WYNIK: bez kolizji

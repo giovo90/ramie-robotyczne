@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: krańcówka górna Z" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#5a6d80"
+  bought
+  designation "Przewód Ø2.4: krańcówka górna Z"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[163.2 mm, -173 mm, 348 mm], [163.2 mm, -173 mm, 338 mm], [133.5 mm, -173 mm, 338 mm], [133.5 mm, -173 mm, -200 mm], [170 mm, -173 mm, -200 mm], [170 mm, -165.5 mm, -200 mm]], d: 2.4 mm, bend: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

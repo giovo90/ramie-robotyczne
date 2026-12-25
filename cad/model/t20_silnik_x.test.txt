@@ -1,22 +1,22 @@
 {
  "title": "Płyta silnika X, zablokowany napęd",
- "format": "3.154",
+ "format": "5.158",
  "target": 2,
  "body": "plyta_mx",
  "inputs": [
   "plyta_silnika_x.grubosc"
  ],
- "partMaterial": "6061-T6",
+ "partMaterial": "6082-T6",
  "madeFor": {
-  "loads": "source=d16hbwn22166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,2,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,0 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,2,0 73q1i,2,0 7q7gh,2,0 7zrrg,6,1 80dyi,2,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9stok,2,0 9vpd1,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,1 gy98h,4,0 i51ko,1,0 i9uef,2,0 jexfi,2,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,14,0 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,2,1 szlp6,1,0 tm3f4,1,0 tzxei,2,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 vh35h,1,0 w8x6l,1,0 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,0 zjm2x,2,0 ztcuq,1,0;7zrrg:contact=-274,-80,-265.7,-204.3 -58,58,13,47 0,5,0,5;fgvcb:contact=-274,-80,-266.5,-209.5 -58,58,-53.5,3.5 0,5,0,5;sfwor:contact=-274,-80,-272,-80 -58,58,-30,58 0,5,0,0;sfwor:material=6061-T6;plyta_silnika_x.grubosc=5;#=1nwyqxf",
-  "touches": "0=0;1=1;1:fgvcb=1;2=0.78;2:fgvcb=0.72",
-  "strength": "formed=;settings=1o5yncp;layers=",
-  "answer": "source=d16hbwn22166136261;axis=z;solid=1621603249;strength=3673184331;up=[0,0,1];asked=2081454708;seconds=6",
-  "edges": "6jzukz=x -238~-238 -264.17~-211.83 middle min0:-257.15 max0:-218.85,y -25~-25 -51.17~1.17 middle min0:-44.15 max0:-5.85,z 15~15 0~5 near max:5 max:5|centrowanie hole [0,0,-1] from [-257.15,-44.15,0] to [-218.85,-5.85,5] 0t7z-lpm3-41-@jiq0;11f57gl=x -238~-238 -268.6~-207.4 middle min0:-257.15 max0:-218.85,y -6.9~-6.9 -9.5~-4.3 middle min:-9.5 max:-4.3,z 15~15 0~5 near max:5 max:5|centrowanie hole [0,0,-1] from [-257.15,-44.15,0] to [-218.85,-5.85,5] 0t7z-lpm3-41-@jiq0"
+  "loads": "source=dftznum2166136261;axis=z;parts=0972g,3,0 0cgmo,1,0 0ei3d,1,0 0yvlh,2,0 16qle,1,0 19euw,1,0 1b4jz,1,0 1c82t,7,0 1cz4e,1,0 1efg4,1,0 1tufh,3,0 2eui5,2,0 2khi6,1,0 2lfwi,2,0 2tt6q,1,0 2u7fn,10,0 2vzel,1,0 31eg2,1,0 36ph2,1,0 36ve9,1,0 3wxhs,5,0 400nm,1,0 41325,2,0 49ig3,2,0 4t4pm,3,0 4whfn,1,0 4wunx,1,0 4xhqn,1,0 584jf,1,0 5cz3x,11,0 5d0gz,1,0 5faz5,1,0 5ml7a,4,0 5og5w,1,0 61aj7,1,0 63vv0,1,0 68p0w,11,0 6abak,1,0 6ahr3,1,0 6h3qv,2,0 6m6kj,2,0 6szcd,1,1 70mt5,2,0 73q1i,2,0 7q2q1,10,0 7q7gh,2,0 7y8x4,1,0 7zrrg,6,1 80dyi,2,0 80wdb,1,0 864xb,1,0 89pwk,1,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9mklp,1,0 9stok,2,0 9vpd1,1,0 9vqkd,1,0 9zsga,1,0 a4avl,1,0 a9jxt,1,1 aefe6,1,0 alxs4,1,0 ash7p,1,0 aubno,1,1 bi98u,2,0 c02f8,1,0 ckue8,1,0 clnpy,1,0 cq3uc,1,0 d1p2n,2,0 d66bg,1,1 d7d4s,1,1 djv2o,11,0 e12rc,2,0 e64xs,1,0 edqps,2,0 envbe,2,0 evy5w,2,0 ewets,1,0 f4tdg,6,0 f8gps,2,0 fb30s,1,0 fdjhg,1,0 fgvcb,1,1 fo0iu,1,0 fo5ov,1,0 garhp,1,0 gy98h,4,0 h9qct,2,0 hxu53,1,0 i51ko,1,0 i9uef,3,0 iah83,4,0 id8po,6,0 iortk,1,0 isdva,1,0 jat7z,1,0 jexfi,2,0 jgjkz,1,0 jsdjx,1,0 jugfu,1,0 kpao3,4,0 kspqi,1,0 l3ube,1,0 la8lq,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 lxe8k,1,0 m6rk6,1,0 m7d5m,2,0 mvmj5,6,0 mx32g,1,0 ndck8,1,0 ndyp8,1,0 nka3c,1,0 o01s2,1,0 o2q39,1,0 o33k2,1,0 o4vin,1,0 oabcf,1,0 oepbq,1,0 og20f,1,0 om399,1,0 or6v6,14,0 oto5w,1,1 oymru,1,0 p2e1f,1,0 p2w47,1,0 pc7ll,1,0 peg6u,1,0 plfel,2,0 q0m3y,1,0 qaxyi,1,0 qebvh,1,0 qruhz,8,0 qsg36,1,0 r22xs,3,0 rac23,1,0 rbllg,2,0 rfm1i,1,0 rngdq,4,0 sfo42,2,0 sfwor,4,1 skk2j,1,0 srndf,1,0 szlp6,1,0 t54nu,1,0 tm3f4,1,0 tzxei,2,0 u2mwi,1,0 u58u5,1,0 ubupa,2,0 ugom3,1,0 ui17e,4,0 us10k,1,0 ut8gl,1,0 uuznd,2,0 v6pq9,1,0 vec3i,3,0 vl7k6,1,0 vovrr,2,0 vt4ws,1,0 vta0v,2,0 w01yt,1,0 w6wg5,2,0 w8x6l,1,0 wt2na,1,0 wwp1q,4,0 wyk1v,14,0 wz88i,1,0 xjg3a,7,0 y2d3x,1,0 ygo79,10,0 ygowm,4,0 yy047,1,0 yz01h,2,0 yzgcy,1,0 z0j2o,4,0 zb6l5,1,0 zjm2x,4,0 ztcuq,1,0 zw6la,1,0 zzzvy,1,0;6szcd:contact=80,274,80,87 -58,58,47.7,58 0,5,0,5;7zrrg:contact=80,274,204.3,265.7 -58,58,13,47 0,5,0,5;a9jxt:contact=80,274,206.3,269.8 -58,58,-10.6,-3.2 0,5,0.2,5;aubno:contact=80,274,80,189.5 -58,58,-54.5,58 0,5,0,5;d66bg:contact=80,274,80,251 -58,58,14.1,45.9 0,5,0,4;d7d4s:contact=80,274,210.9,265.1 -58,58,-52,2 0,5,0,4.9;fgvcb:contact=80,274,209.5,266.5 -58,58,-53.5,3.5 0,5,0,5;oto5w:contact=80,274,87,190 -58,58,-17.8,53.8 0,5,0,5;sfwor:contact=80,274,80,272 -58,58,-30,58 0,5,0,0;aubno:material=PVC cable;oto5w:material=Steel 8.8;plyta_silnika_x.grubosc @ plyta_silnika_x.grubosc:mm1:5 @ plyta_silnika_x.grubosc=5;fgvcb:layout=5930,0,238,-25,-28,194,116,5;d7d4s:layout=2930,0,238,-25,-5.9,194,116,5;a9jxt:layout=1910,0,238,-6.9,15.2,194,116,5;#=gfd4tl",
+  "touches": "0=1;0:aubno=1;0:oto5w=1;1=1;1:fgvcb=1;1:d7d4s=1;2=1;2:fgvcb=0.79;2:d7d4s=0.54;2:a9jxt=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=350240581;yield=250",
+  "answer": "source=dftznum2166136261;axis=z;solid=3586811414;strength=3186267062;up=[0,0,1];asked=3650265180;seconds=4",
+  "edges": "1vxzr9i=x 238~238 211.83~264.17 middle max0:257.15 min0:218.85,y -25~-25 -51.17~1.17 middle min0:-44.15 max0:-5.85,z 15~15 0~2.4 near max:2.4 max:2.4|centrowanie hole [0,0,-1] from [218.85,-44.15,0] to [257.15,-5.85,5] 0t7z-lpm3-41-@jiq0;11tr8ls=x 238~238 207.9~268.1 middle max0:219.63 min1:256.39,y -6.9~-6.9 -9~-4.8 middle min:-9 max:-4.8,z 15~15 0~5 near max:5 max:5|silnik concave [0,0,1] from [209.23,-6.62,2.4] to [219.63,3.76,5] 0t7z-bkrc-83-no3w-t7h5-@of88|silnik concave [0,0,1] from [256.39,-6.63,2.4] to [266.77,3.77,5] 0t7z-seke-83-cpkp-53tv-@e7fl"
  },
  "partBox": [
-  [-274,-58,0],
-  [-80,58,5]
+  [80,-58,0],
+  [274,58,5]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -24,11 +24,11 @@
   {
    "name": "Śruby M6",
    "faces": [
-    "sruby_siodla hole [0,0,-1] from [-188.25,-15.25,0] to [-181.75,-8.75,5] 0t7z-k4dz-241-huqt-141p-@kdnj",
-    "sruby_siodla hole [0,0,-1] from [-169.25,-15.25,0] to [-162.75,-8.75,5] 0t7z-btwd-241-w64r-uzkj-@eld4",
-    "sruby_siodla hole [0,0,-1] from [-188.25,44.75,0] to [-181.75,51.25,5] 0t7z-s1d6-241-uzkj-w64r-@i9fh",
-    "sruby_siodla hole [0,0,-1] from [-169.25,44.75,0] to [-162.75,51.25,5] 0t7z-u0ro-241-141p-huqt-@796u",
-    "sruby_siodla hole [0,0,-1] from [-95.25,-11.25,0] to [-88.75,-4.75,5] 0t7z-ml3l-241-huqt-uzkj-@olur"
+    "sruby_siodla hole [0,0,-1] from [181.75,-15.25,0] to [188.25,-8.75,5] 0t7z-vq3e-241-6a56-73b8-@kdnj",
+    "sruby_siodla hole [0,0,-1] from [162.75,-15.25,0] to [169.25,-8.75,5] 0t7z-qu18-241-pt3s-ne4i-@eld4",
+    "sruby_siodla hole [0,0,-1] from [181.75,44.75,0] to [188.25,51.25,5] 0t7z-s8tj-241-ne4i-pt3s-@i9fh",
+    "sruby_siodla hole [0,0,-1] from [162.75,44.75,0] to [169.25,51.25,5] 0t7z-gi11-241-73b8-6a56-@796u",
+    "sruby_siodla hole [0,0,-1] from [88.75,-11.25,0] to [95.25,-4.75,5] 0t7z-8sm5-241-6a56-ne4i-@olur"
    ]
   }
  ],
@@ -36,23 +36,23 @@
   {
    "name": "Naciąg pasa na kole",
    "faces": [
-    "silnik hole [0,0,-1] from [-264.17,-51.17,0] to [-258.97,-45.97,5] 0t7z-lbb2-302-7g1t-4e9h-@2rvn",
-    "silnik hole [0,0,-1] from [-264.17,-4.03,0] to [-258.97,1.17,5] 0t7z-bkrc-302-1crn-1qyn-@evqp",
-    "silnik hole [0,0,-1] from [-217.03,-51.17,0] to [-211.83,-45.97,5] 0t7z-em1k-302-1crn-1qyn-@ojx8",
-    "silnik hole [0,0,-1] from [-217.03,-4.03,0] to [-211.83,1.17,5] 0t7z-seke-302-7g1t-4e9h-@0eai"
+    "silnik hole [0,0,1] from [211.83,-51.17,0] to [217.03,-45.97,2.4] 0t7z-lbb2-145-rm7w-fp4y-@2rvn",
+    "silnik hole [0,0,1] from [211.83,-4.03,0] to [217.03,1.17,2.4] 0t7z-bkrc-145-e1lc-kjhe-@evqp",
+    "silnik hole [0,0,1] from [258.97,-51.17,0] to [264.17,-45.97,2.4] 0t7z-em1k-145-kjhe-e1lc-@ojx8",
+    "silnik hole [0,0,1] from [258.97,-4.03,0] to [264.17,1.17,2.4] 0t7z-seke-145-fp4y-rm7w-@0eai"
    ],
-   "through": [-238,-25,15],
-   "newtons": [0,-300,-10],
+   "through": ["238 mm","-25 mm","15 mm"],
+   "force": [0,"-300 N","-10 N"],
    "supports": false
   },
   {
    "name": "Rolki",
    "faces": [
-    "rolki hole [0,0,-1] from [-268.6,-9.5,0] to [-263.4,-4.3,5] 0t7z-m3x4-302-ccaz-@k7fa",
-    "rolki hole [0,0,-1] from [-212.6,-9.5,0] to [-207.4,-4.3,5] 0t7z-s0yb-302-kcwv-@ey31"
+    "rolki hole [0,0,-1] from [263.9,-9,0] to [268.1,-4.8,5] 0t7z-s0yb-312-p0eg-@k7fa",
+    "rolki hole [0,0,-1] from [207.9,-9,0] to [212.1,-4.8,5] 0t7z-m3x4-312-xuu8-@ey31"
    ],
-   "through": [-238,-6.9,15],
-   "newtons": [0,300,0],
+   "through": ["238 mm","-6.9 mm","15 mm"],
+   "force": [0,"300 N",0],
    "supports": false
   }
  ]

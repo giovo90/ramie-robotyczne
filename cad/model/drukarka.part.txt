@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Prusa MK4" {
   material "6061-T6"
   color "#4b5057"
@@ -6,39 +6,39 @@ part "Prusa MK4" {
   designation "Prusa MK4 (istnieje)"
   mass 7000 g
   // rough: uproszczona bryła, wymiary przyjęte z projektu zmieniacza, nie zmierzone
-  param glowica_z: length = 120 in 0..220 "Podniesienie głowicy"
-  sketch plate_plan on xz(-41) { o = rect(390, 380, center: [0, 190], corner: 12) - rect(290, 230, center: [0, 215], corner: 8) - rect(270, 100, center: [0, 50]) }
-  plate = extrude(plate_plan, 6)
-  sketch rails_plan on xy(8) { o = rect(30, 410, center: [-150, 30]) + rect(30, 410, center: [150, 30]) }
-  rails = extrude(rails_plan, 30)
-  sketch ends_plan on xy(0) { o = rect(330, 8, center: [0, -179], corner: 3) + rect(330, 8, center: [0, 239], corner: 3) }
-  ends = extrude(ends_plan, 60)
-  sketch lcd_plan on xy(8) { o = rect(150, 42, center: [0, -204], corner: 6) }
-  lcd = extrude(lcd_plan, 50)
-  sketch psu_plan on xy(60) { o = rect(55, 59, center: [-167.5, 70.5], corner: 4) + rect(55, 49, center: [167.5, 65.5], corner: 4) }
-  psu = extrude(psu_plan, 160)
-  sketch zmot_plan on xy(0) { o = rect(42, 50, center: [-172, 10], corner: 4) + rect(42, 50, center: [172, 10], corner: 4) }
-  zmot = extrude(zmot_plan, 42)
-  sketch zrod_plan on xy(40) { o = repeat(circle(d: 9), at: [[-172, -2], [-172, 18], [172, -2], [172, 18]]) }
-  zrod = extrude(zrod_plan, 325)
-  sketch ztop_plan on xy(360) { o = rect(40, 53, center: [-172, 14.5], corner: 4) + rect(40, 53, center: [172, 14.5], corner: 4) }
-  ztop = extrude(ztop_plan, 16)
+  param glowica_z: length = 120 mm in 0..220 mm "Podniesienie głowicy"
+  sketch plate_plan on xz(-41 mm) { o = rect(390 mm, 380 mm, center: [0, 190 mm], corner: 12 mm) - rect(290 mm, 230 mm, center: [0, 215 mm], corner: 8 mm) - rect(270 mm, 100 mm, center: [0, 50 mm]) }
+  plate = extrude(plate_plan, 6 mm)
+  sketch rails_plan on xy(8 mm) { o = rect(30 mm, 410 mm, center: [-150 mm, 30 mm]) + rect(30 mm, 410 mm, center: [150 mm, 30 mm]) }
+  rails = extrude(rails_plan, 30 mm)
+  sketch ends_plan on xy(0) { o = rect(330 mm, 8 mm, center: [0, -179 mm], corner: 3 mm) + rect(330 mm, 8 mm, center: [0, 239 mm], corner: 3 mm) }
+  ends = extrude(ends_plan, 60 mm)
+  sketch lcd_plan on xy(8 mm) { o = rect(150 mm, 42 mm, center: [0, -204 mm], corner: 6 mm) }
+  lcd = extrude(lcd_plan, 50 mm)
+  sketch psu_plan on xy(60 mm) { o = rect(55 mm, 59 mm, center: [-167.5 mm, 70.5 mm], corner: 4 mm) + rect(55 mm, 49 mm, center: [167.5 mm, 65.5 mm], corner: 4 mm) }
+  psu = extrude(psu_plan, 160 mm)
+  sketch zmot_plan on xy(0) { o = rect(42 mm, 50 mm, center: [-172 mm, 10 mm], corner: 4 mm) + rect(42 mm, 50 mm, center: [172 mm, 10 mm], corner: 4 mm) }
+  zmot = extrude(zmot_plan, 42 mm)
+  sketch zrod_plan on xy(40 mm) { o = repeat(circle(d: 9 mm), at: [[-172 mm, -2 mm], [-172 mm, 18 mm], [172 mm, -2 mm], [172 mm, 18 mm]]) }
+  zrod = extrude(zrod_plan, 325 mm)
+  sketch ztop_plan on xy(360 mm) { o = rect(40 mm, 53 mm, center: [-172 mm, 14.5 mm], corner: 4 mm) + rect(40 mm, 53 mm, center: [172 mm, 14.5 mm], corner: 4 mm) }
+  ztop = extrude(ztop_plan, 16 mm)
   // Stół grzewczy wysunięty do przodu, powierzchnia na z = 88
-  sketch bed_plan on xy(82) { o = rect(254, 241, center: [0, -104.5], corner: 6) }
-  bed = extrude(bed_plan, 6)
-  sketch carriage_plan on xy(30) { o = rect(180, 130, center: [0, -105], corner: 10) }
-  carriage = extrude(carriage_plan, 53)
-  sketch yrod_plan on xy(35) { o = rect(10, 418, center: [-70, 30]) + rect(10, 418, center: [70, 30]) }
-  yrod = extrude(yrod_plan, 10)
+  sketch bed_plan on xy(82 mm) { o = rect(254 mm, 241 mm, center: [0, -104.5 mm], corner: 6 mm) }
+  bed = extrude(bed_plan, 6 mm)
+  sketch carriage_plan on xy(30 mm) { o = rect(180 mm, 130 mm, center: [0, -105 mm], corner: 10 mm) }
+  carriage = extrude(carriage_plan, 53 mm)
+  sketch yrod_plan on xy(35 mm) { o = rect(10 mm, 418 mm, center: [-70 mm, 30 mm]) + rect(10 mm, 418 mm, center: [70 mm, 30 mm]) }
+  yrod = extrude(yrod_plan, 10 mm)
   // Oś X z głowicą
-  sketch xend_plan on xy(100 + glowica_z) { o = rect(40, 46, center: [-172, 7], corner: 6) + rect(40, 46, center: [172, 7], corner: 6) }
-  xend = extrude(xend_plan, 65)
-  sketch xrod_plan on yz(-155) { o = circle(d: 8, center: [-2, 110 + glowica_z]) + circle(d: 8, center: [-2, 155 + glowica_z]) }
-  xrod = extrude(xrod_plan, 310)
-  sketch head_plan on xy(104 + glowica_z) { o = rect(63, 50, center: [100, -17], corner: 6) }
-  head = extrude(head_plan, 66)
-  sketch nozzle_plan on xy(89 + glowica_z) { o = circle(d: 8, center: [100, 0]) }
-  nozzle = extrude(nozzle_plan, 18)
+  sketch xend_plan on xy(100 mm + glowica_z) { o = rect(40 mm, 46 mm, center: [-172 mm, 7 mm], corner: 6 mm) + rect(40 mm, 46 mm, center: [172 mm, 7 mm], corner: 6 mm) }
+  xend = extrude(xend_plan, 65 mm)
+  sketch xrod_plan on yz(-155 mm) { o = circle(d: 8 mm, center: [-2 mm, 110 mm + glowica_z]) + circle(d: 8 mm, center: [-2 mm, 155 mm + glowica_z]) }
+  xrod = extrude(xrod_plan, 310 mm)
+  sketch head_plan on xy(104 mm + glowica_z) { o = rect(63 mm, 50 mm, center: [100 mm, -17 mm], corner: 6 mm) }
+  head = extrude(head_plan, 66 mm)
+  sketch nozzle_plan on xy(89 mm + glowica_z) { o = circle(d: 8 mm, center: [100 mm, 0]) }
+  nozzle = extrude(nozzle_plan, 18 mm)
   color bed.top "#22262b"
   color head "#e07b39"
   color lcd "#2b2f34"

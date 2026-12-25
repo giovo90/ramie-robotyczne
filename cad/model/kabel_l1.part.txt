@@ -1,0 +1,11 @@
+partdown 3
+part "Przewód: wiązka ramienia wzdłuż L1" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Wiązka Ø9: wiązka ramienia wzdłuż L1"
+  param l_: length = 320 mm in 260..380 mm "Długość ramienia"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[0, 0, -128 mm], [0, 0, 54 mm], [110 mm, 0, 54 mm], [110 mm, 0, -8 mm], [126 mm, 36 mm, -8 mm], [262 mm, 36 mm, -8 mm], [285 mm, 20 mm, -26 mm], [l_, 0, -26 mm], [l_, 0, -8 mm]], d: 9 mm, bend: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

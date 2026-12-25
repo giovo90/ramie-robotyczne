@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: głowica dolna do czół profili" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M6×35 ISO 4762"
+  // 4 szt., głowica dolna do czół profili; do każdej: podkładka
+  sketch trzpien_1_o on xy(-20.2 mm) { o = repeat(circle(d: 4.9 mm), at: [[15 mm, -30 mm], [-5 mm, -30 mm], [15 mm, 30 mm], [-5 mm, 30 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 35.2 mm)
+  sketch leb_1_o on xy(-26 mm) { o = repeat(circle(d: 9 mm), at: [[15 mm, -30 mm], [-5 mm, -30 mm], [15 mm, 30 mm], [-5 mm, 30 mm]]) }
+  leb_1 = extrude(leb_1_o, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

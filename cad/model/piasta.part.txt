@@ -1,13 +1,19 @@
-partdown 2
-part "Wał drążony" {
+partdown 3
+part "Wał drążony podtoczony" {
   material "6061-T6"
   color "#d3d7db"
   made by saw then turn
-  param dz: length = 30 in 12..40 "Średnica zewnętrzna"
-  param di: length = 20 in 6..30 "Średnica wewnętrzna"
-  param dlugosc: length = 143 in 40..200 "Długość"
+  // why: rura jest podtoczona na obu końcach; grubszy środek siedzi między łożyskami i opiera się o ich bieżnie wewnętrzne, więc rura nie przesunie się w górę ani w dół
+  param dz: length = 30 mm in 12..40 mm "Średnica pod łożyska"
+  param dr: length = 32 mm in 14..44 mm "Średnica surowej rury"
+  param di: length = 20 mm in 6..30 mm "Średnica wewnętrzna"
+  param dol: length = 11 mm in 5..100 mm "Podtoczenie dolne, długość"
+  param srodek: length = 56 mm in 10..100 mm "Długość między łożyskami"
+  param dlugosc: length = 141 mm in 40..200 mm "Długość całkowita"
   sketch profil on xy { o = circle(d: dz) - circle(d: di) }
   rura = extrude(profil, dlugosc)
-  fazy = chamfer(edges(rura.top + rura.bottom, circular), 0.7)
+  sketch gruby on xy(dol) { o = circle(d: dr) - circle(d: di) }
+  srodek_rury = extrude(gruby, srodek)
+  fazy = chamfer(edges(rura.top + rura.bottom, circular), 0.7 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

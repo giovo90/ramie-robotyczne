@@ -1,0 +1,15 @@
+partdown 3
+part "Śruby: śruba prostowania, ustawia poziom tacy (1 obrót = 0,9°)" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M6×45 ISO 4017"
+  // 1 szt., śruba prostowania, ustawia poziom tacy (1 obrót = 0,9°); do każdej: 2 nakrętki
+  sketch trzpien_1_o on yz(-50.2 mm) { o = repeat(circle(d: 4.9 mm), at: [[44.5 mm, -48 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 45.2 mm)
+  sketch leb_1_o on yz(-54.08 mm) { o = repeat(polygon([[5.100 mm, 2.944 mm], [0.000, 5.889 mm], [-5.100 mm, 2.944 mm], [-5.100 mm, -2.944 mm], [-0.000, -5.889 mm], [5.100 mm, -2.944 mm]]), at: [[44.5 mm, -48 mm]]) }
+  leb_1 = extrude(leb_1_o, 4.08 mm)
+  sketch nakretka_1_o on yz(-20.8 mm) { o = repeat(polygon([[5.000 mm, 2.887 mm], [0.000, 5.774 mm], [-5.000 mm, 2.887 mm], [-5.000 mm, -2.887 mm], [-0.000, -5.774 mm], [5.000 mm, -2.887 mm]]), at: [[44.5 mm, -48 mm]]) }
+  nakretka_1 = extrude(nakretka_1_o, 4.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -14,12 +14,18 @@ for(const c of D.ciala){const m=new T.Mesh(G[c.s],new T.MeshStandardMaterial({co
 const cam=new T.PerspectiveCamera(32,W/H,20,20000);cam.up.set(0,0,1);
 const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
 const mix=(a,b,t)=>a+(b-a)*t;
+// prowadnik kablowy: ogniwa co podziałka po torze prosta, łuk, prosta; długość stała, pętla idzie o połowę drogi
+const PR=D.prowadniki.map(p=>{const L=p.staly+p.ruchomy+Math.PI*p.r,n=Math.floor(L/p.podzialka),m=new T.InstancedMesh(new T.BoxGeometry(p.podzialka*.86,p.szer,p.wys),new T.MeshStandardMaterial({color:p.c,roughness:.7}),n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;S.add(m);return{...p,L,N:n,mesh:m,M:new T.Matrix4().fromArray(p.m)}});
+const ogniwa=(k,Q)=>{for(const p of PR){const d=p.zn*(k.q[p.o]-p.q0),s=p.staly+d/2,G=Q[p.g]?Q[p.g].clone().multiply(p.M):p.M;
+ for(let j=0;j<p.N;j++){const l=(j+.5)*p.podzialka,a=Math.PI*p.r;let x,z,f;if(l<s){x=l;z=0;f=0}else if(l<s+a){f=(l-s)/p.r;x=s+p.r*Math.sin(f);z=p.r*(1-Math.cos(f))}else{x=s-(l-s-a);z=2*p.r;f=Math.PI}
+  const m=new T.Matrix4().makeRotationY(-f);m.setPosition(x,0,z);p.mesh.setMatrixAt(j,m.premultiply(G))}p.mesh.instanceMatrix.needsUpdate=true}};
 window.klatka=i=>{R.shadowMap.needsUpdate=true;const k=K.klatki[i],Q={};for(const g in k.t)Q[g]=new T.Matrix4().fromArray(k.t[g]);
  const u=new Set(k.u);for(const n in C){const m=C[n];m.visible=!u.has(n);if(Q[m.g])m.matrix.multiplyMatrices(Q[m.g],m.M);m.matrixWorldNeedsUpdate=true}
- const bx=k.q.os_x,c2=i>=K.ciecie;L.position.set(bx+900,-1500,3200);L.target.position.set(bx,200,800);
+ ogniwa(k,Q);
+ const bx=k.q.os_x-250,c2=i>=K.ciecie;L.position.set(bx+900,-1500,3200);L.target.position.set(bx,200,800);
  const rend=(P,A,f,v)=>{cam.fov=f;cam.aspect=v[2]/v[3];cam.updateProjectionMatrix();cam.position.set(...P);cam.lookAt(...A);R.setViewport(...v);R.setScissor(...v);R.setScissorTest(true);R.render(S,cam)};
- if(c2)rend([bx+2100,-2500,1500],[bx+330,60,880],36,[0,0,W,H]);
- else{rend([bx+1250,-1650,2050],[bx+150,120,1020],36,[0,0,W,H]);cam.up.set(0,1,0);rend([bx+150,130,4600],[bx+150,130,0],17,[W-376,H-316,360,300]);cam.up.set(0,0,1);
+ if(c2)rend([bx-1500,-2600,1500],[bx+80,60,880],36,[0,0,W,H]);
+ else{rend([bx-950,-1750,2000],[bx+50,120,1000],36,[0,0,W,H]);cam.up.set(0,1,0);rend([bx+50,130,4600],[bx+50,130,0],17,[W-376,H-316,360,300]);cam.up.set(0,0,1);
   const [px,py,pz]=k.p;cam.near=1080;rend([px-1200,py+120,pz],[px,py+120,pz-10],22,[W-376,H-632,360,300]);cam.near=20}
  x.drawImage(R.domElement,0,0);
  if(!c2){x.strokeStyle='#5b6168';x.lineWidth=2;x.strokeRect(W-376,16,360,300);x.fillStyle='rgba(255,255,255,.85)';x.fillRect(W-375,17,358,26);x.fillRect(W-375,333,358,26);x.fillStyle='#1d2226';x.font='15px sans-serif';x.fillText('Widok z góry',W-366,36);x.strokeRect(W-376,332,360,300);x.fillText('Chwytak z boku, pochylenie '+k.q.pochylenie.toFixed(1).replace('.',',')+'°',W-366,352)}

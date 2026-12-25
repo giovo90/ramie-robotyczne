@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Ząb tacy" {
-  material "6061-T6"
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
   color "#aab2ba"
   made by laser then thread
   // Początek: koniec w korpusie, x w stronę drukarki, z = 0 w osi zęba
-  param dlugosc: length = 348 in 200..400 "Długość"
-  param grubosc: length = 5 in 4..8 "Grubość blachy"
+  param dlugosc: length = 348 mm in 200..400 mm "Długość"
+  param grubosc: length = 5 mm in 4..8 mm "Grubość blachy"
   // why: hak na końcu wchodzi od góry w ucho na drzwiach X1 i H2D; ten sam ruch otwiera i zamyka drzwi
-  sketch obrys on xz(-grubosc / 2) { o = polygon([[0, -10], [dlugosc - 8, -10], [dlugosc - 8, -26], [dlugosc, -26], [dlugosc, 10], [0, 10]]) }
+  sketch obrys on xz(-grubosc / 2) { o = polygon([[0, -10 mm], [dlugosc - 8 mm, -10 mm], [dlugosc - 8 mm, -26 mm], [dlugosc, -26 mm], [dlugosc, 10 mm], [0, 10 mm]]) }
   zab = extrude(obrys, grubosc)
   // Gwinty M4 w blasze, śruby wchodzą od boku korpusu
-  sruby = hole(zab.front, at: [[7, 0], [21, 0]], thread: "M4")
+  sruby = hole(zab.front, at: [[7 mm, 0], [21 mm, 0]], thread: "M4")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,15 +1,16 @@
-partdown 2
+partdown 3
 part "Szyna HGR15 osi X" {
   material "1055 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 560 MPa)
   color "#b9bfc6"
   bought
-  designation "HGR15R, L = {dlugosc} mm"
-  param dlugosc: length = 3000 in 500..4000 "Długość odcinka"
-  let n = floor(dlugosc / 60)
+  designation "HGR15R, L = {dlugosc:mm} mm"
+  param dlugosc: length = 3000 mm in 500..4000 mm "Długość odcinka"
+  let n = floor(dlugosc / 60 mm)
   // rough: profil bieżni uproszczony, H = 15, W = 15 według katalogu HIWIN
-  sketch profil on yz { o = polygon([[-7.5, 0], [7.5, 0], [7.5, 6], [6, 8], [7.5, 10.5], [7.5, 15], [-7.5, 15], [-7.5, 10.5], [-6, 8], [-7.5, 6]]) }
+  sketch profil on yz { o = polygon([[-7.5 mm, 0], [7.5 mm, 0], [7.5 mm, 6 mm], [6 mm, 8 mm], [7.5 mm, 10.5 mm], [7.5 mm, 15 mm], [-7.5 mm, 15 mm], [-7.5 mm, 10.5 mm], [-6 mm, 8 mm], [-7.5 mm, 6 mm]]) }
   szyna = extrude(profil, dlugosc)
   // Otwory pod M4 co 60 mm
-  otwory = hole(szyna.side(edge[6]), at: row(from: [30, 0], to: [30 + 60 * (n - 1), 0], count: n), d: 4.5, counterbore_d: 7.5, counterbore_depth: 5.3)
+  frame gora = place(origin: [0, 0, 15 mm], z: [0, 0, 1], x: [1, 0, 0])
+  otwory = hole(gora, at: row(from: [30 mm, 0], to: [30 mm + 60 mm * (n - 1), 0], count: n), d: 4.5 mm, counterbore_d: 7.5 mm, counterbore_depth: 5.3 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

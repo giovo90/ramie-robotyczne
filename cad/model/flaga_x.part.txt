@@ -1,0 +1,17 @@
+partdown 3
+part "Flaga pozycji osi X" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: spód blatu, w osi śruby-flagi; czujnik indukcyjny widzi łeb stalowej śruby M6
+  // why: każda stacja ma własną flagę; fasolka daje 20 regulacji wzdłuż szyny, a wkręcanie śruby M6 ustawia odległość od czujnika
+  sketch obrys on xy { o = rect(62 mm, 24 mm, center: [19 mm, 0], corner: 4 mm) }
+  plytka = extrude(obrys, 7 mm, down: true)
+  sketch fasolka_obrys on plytka.end { o = slot(from: [22 mm, 0], to: [42 mm, 0], width: 4.6 mm) }
+  fasolka = cut(fasolka_obrys)
+  sketch leb_obrys on plytka.end { o = slot(from: [22 mm, 0], to: [42 mm, 0], width: 9 mm) }
+  leb = cut(leb_obrys, depth: 3 mm)
+  wkladka = hole(plytka.end, at: [0, 0], d: 8 mm, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [19 mm, 0, 0], z: [0, 0, -1])
+}

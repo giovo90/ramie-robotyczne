@@ -1,22 +1,33 @@
-partdown 2
+partdown 3
 part "Bok regału na czyste płyty" {
-  material "Plywood" (density: 0.00068 g/mm3, modulus: 8000 MPa, yield: 30 MPa)
-  color "#d9b67e"
-  made by cnc_router
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 20)
   param poziomy: count = 7 in 2..10 "Liczba płyt"
-  param podzialka: length = 26 in 24..40 "Odstęp płyt w pionie"
-  param pierwszy: length = 75 in 70..150 "Wysokość przodu pierwszej płyty"
-  param glebokosc: length = 257 in 200..340 "Głębokość płyty"
+  param podzialka: length = 26 mm in 24..40 mm "Odstęp płyt w pionie"
+  param pierwszy: length = 75 mm in 70..150 mm "Wysokość przodu pierwszej płyty"
+  param glebokosc: length = 257 mm in 200..340 mm "Głębokość płyty"
   // why: wysunięty chwytak stoi pod kątem 15 stopni, więc rowki mają ten sam spadek do tyłu; płyta sama zjeżdża do oporu
-  param spadek: angle = 15 in 0..20 "Pochylenie rowków"
-  let h = pierwszy + poziomy * podzialka + 12
+  param spadek: angle = 15 deg in 0..20 deg "Pochylenie rowków"
+  let h = pierwszy + poziomy * podzialka + 12 mm
   let dl = glebokosc * cos(spadek)
   let c = cos(spadek)
   let s = sin(spadek)
-  // Ścianka 15 mm, płyta wchodzi w rowek głębokości 9 mm
-  sketch obrys on xz { o = rect(dl + 17, h, center: [(dl + 17) / 2 + 2, h / 2], corner: 3) }
-  sciana = extrude(obrys, 15)
-  sketch rowki on sciana.front { o = repeat(polygon([[-4 * c, 4 * s], [(glebokosc + 2) * c, 0 - (glebokosc + 2) * s], [(glebokosc + 2) * c + 3.5 * s, 3.5 * c - (glebokosc + 2) * s], [3.5 * s - 4 * c, 3.5 * c + 4 * s]]), at: row(from: [0, pierwszy], to: [0, pierwszy + (poziomy - 1) * podzialka], count: poziomy)) }
-  rowek = cut(rowki, depth: 9)
+  // why: 319 na 211 dla płyt H2D, mieści się na stole H2D
+  // Ścianka 15, płyta wchodzi w rowek głębokości 9
+  sketch obrys on xz { o = rect(dl + 10 mm, h, center: [(dl + 10 mm) / 2 + 5 mm, h / 2], corner: 3 mm) }
+  sciana = extrude(obrys, 15 mm)
+  // Stopka do wewnątrz: wkręty do blatu w fasolkach, śruby M6 poziomują regał
+  sketch stopka_obrys on xz(14 mm) { o = rect(150 mm, 8 mm, center: [100 mm, 4 mm], corner: 1 mm) }
+  stopka = extrude(stopka_obrys, 26 mm)
+  sketch rowki on sciana.front { o = repeat(polygon([[-4 mm * c, 4 mm * s], [(glebokosc + 2 mm) * c, 0 - (glebokosc + 2 mm) * s], [(glebokosc + 2 mm) * c + 3.5 mm * s, 3.5 mm * c - (glebokosc + 2 mm) * s], [3.5 mm * s - 4 mm * c, 3.5 mm * c + 4 mm * s]]), at: row(from: [0, pierwszy], to: [0, pierwszy + (poziomy - 1) * podzialka], count: poziomy)) }
+  rowek = cut(rowki, depth: 9 mm)
+  sketch fasolki on xy(8 mm) { o = repeat(slot(from: [-5 mm, 0], to: [5 mm, 0], width: 4.6 mm), at: [[45 mm, -30 mm], [155 mm, -30 mm]]) }
+  wkrety = cut(fasolki, depth: 8 mm)
+  poziomowanie = hole(stopka.top, at: [[70 mm, -30 mm], [130 mm, -30 mm]], d: 8 mm)
+  // Śruby M5 łączników, w tylnej krawędzi
+  frame zewn = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  laczniki = hole(zewn, at: [[dl + 8 mm, -15 mm], [dl + 8 mm, -45 mm], [dl + 8 mm, 25 mm - h], [dl + 8 mm, 55 mm - h]], d: 5.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [130 mm, 0, 130 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

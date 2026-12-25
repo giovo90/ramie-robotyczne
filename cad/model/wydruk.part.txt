@@ -1,12 +1,12 @@
-partdown 2
+partdown 3
 part "Przykładowy wydruk" {
   material "PLA"
   color "#6fae4a"
   made by print(walls: 2, infill: 20)
-  sketch s on xy { o = gear(28, module: 2.5) - circle(d: 24) }
-  zebnik = extrude(s, 16)
-  sketch h on xy { o = circle(d: 40) - circle(d: 24) }
-  piasta = extrude(h, 55)
+  sketch s on xy { o = gear(28, module: 2.5 mm) - circle(d: 24 mm) }
+  zebnik = extrude(s, 16 mm)
+  sketch h on xy { o = circle(d: 40 mm) - circle(d: 24 mm) }
+  piasta = extrude(h, 55 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

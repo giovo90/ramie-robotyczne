@@ -1,19 +1,19 @@
 {
- "title": "Kołnierz J3, odrywanie płyty H2D",
- "format": "3.154",
+ "title": "Kołnierz J3",
+ "format": "5.158",
  "target": 2,
  "body": "kolnierz",
  "inputs": [
-  "wydruk.grams",
-  "arkusz.grams"
+  "wydruk_r.mass",
+  "arkusz_r.mass"
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d43ttoq2166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,2,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,0 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,0 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,0 6h3qv,2,0 6m6kj,2,0 73q1i,2,0 7q7gh,2,0 7zrrg,6,0 80dyi,2,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9stok,2,0 9vpd1,1,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 i51ko,1,0 i9uef,2,0 jexfi,2,0 k4get,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,14,0 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,1 rbllg,2,0 rngdq,4,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 tzxei,2,0 u58u5,1,0 ugom3,1,0 vec3i,3,0 vh35h,1,0 w8x6l,1,1 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,0 zjm2x,2,0 ztcuq,1,0;r22xs:contact=-31.5,31.5,-10,10 -31.5,31.5,-10,10 0,32,5,32;w8x6l:contact=-31.5,31.5,-31.5,31.5 -31.5,31.5,-31.5,31.5 0,32,0,0;r22xs:material=6061-T6;wydruk.grams=84.57739;arkusz.grams=4440.445;making=22kmw6;weighed=162o8sc,eqgv 13utch4,1se9rht;#=1o8okz0",
-  "touches": "0=0.9;0:r22xs=0.85;1=0",
+  "loads": "source=dftznum2166136261;axis=z;parts=0972g,3,0 0cgmo,1,0 0ei3d,1,0 0yvlh,2,0 16qle,1,0 19euw,1,0 1b4jz,1,0 1c82t,7,0 1cz4e,1,0 1efg4,1,0 1tufh,3,0 2eui5,2,0 2khi6,1,0 2lfwi,2,0 2tt6q,1,1 2u7fn,10,0 2vzel,1,0 31eg2,1,0 36ph2,1,0 36ve9,1,0 3wxhs,5,0 400nm,1,1 41325,2,0 49ig3,2,0 4t4pm,3,0 4whfn,1,0 4wunx,1,0 4xhqn,1,0 584jf,1,0 5cz3x,11,0 5d0gz,1,0 5faz5,1,0 5ml7a,4,0 5og5w,1,0 61aj7,1,0 63vv0,1,0 68p0w,11,0 6abak,1,0 6ahr3,1,0 6h3qv,2,0 6m6kj,2,0 6szcd,1,0 70mt5,2,0 73q1i,2,0 7q2q1,10,0 7q7gh,2,0 7y8x4,1,0 7zrrg,6,0 80dyi,2,0 80wdb,1,0 864xb,1,0 89pwk,1,1 8aggd,1,0 8snpc,1,0 9eco7,1,0 9mklp,1,0 9stok,2,0 9vpd1,1,0 9vqkd,1,0 9zsga,1,0 a4avl,1,0 a9jxt,1,0 aefe6,1,0 alxs4,1,0 ash7p,1,0 aubno,1,0 bi98u,2,0 c02f8,1,0 ckue8,1,0 clnpy,1,0 cq3uc,1,0 d1p2n,2,0 d66bg,1,0 d7d4s,1,0 djv2o,11,0 e12rc,2,0 e64xs,1,0 edqps,2,0 envbe,2,0 evy5w,2,0 ewets,1,1 f4tdg,6,0 f8gps,2,0 fb30s,1,0 fdjhg,1,0 fgvcb,1,0 fo0iu,1,0 fo5ov,1,0 garhp,1,0 gy98h,4,0 h9qct,2,0 hxu53,1,0 i51ko,1,0 i9uef,3,0 iah83,4,0 id8po,6,0 iortk,1,0 isdva,1,0 jat7z,1,0 jexfi,2,0 jgjkz,1,0 jsdjx,1,0 jugfu,1,0 k4get,1,0 kpao3,4,0 l3ube,1,0 la8lq,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 lxe8k,1,0 m6rk6,1,0 m7d5m,2,0 mvmj5,6,0 mx32g,1,0 ndck8,1,0 ndyp8,1,0 nka3c,1,0 o01s2,1,0 o2q39,1,0 o33k2,1,0 o4vin,1,0 oabcf,1,0 oepbq,1,0 og20f,1,0 om399,1,1 or6v6,14,0 oto5w,1,0 oymru,1,0 p2e1f,1,0 p2w47,1,0 pc7ll,1,0 peg6u,1,0 plfel,2,0 q0m3y,1,0 qaxyi,1,0 qebvh,1,0 qruhz,8,0 qsg36,1,0 r22xs,3,1 rac23,1,0 rbllg,2,0 rfm1i,1,0 rngdq,4,0 sfo42,2,0 sfwor,4,0 skk2j,1,0 srndf,1,0 szlp6,1,0 t54nu,1,0 tm3f4,1,0 tzxei,2,0 u2mwi,1,0 u58u5,1,0 ubupa,2,0 ugom3,1,0 ui17e,4,0 us10k,1,0 ut8gl,1,0 uuznd,2,0 v6pq9,1,0 vec3i,3,0 vl7k6,1,0 vovrr,2,0 vt4ws,1,0 vta0v,2,0 w01yt,1,0 w6wg5,2,0 w8x6l,1,1 wt2na,1,0 wwp1q,4,0 wyk1v,14,0 wz88i,1,0 xjg3a,7,0 y2d3x,1,0 ygo79,10,0 ygowm,4,0 yy047,1,0 yz01h,2,0 yzgcy,1,0 z0j2o,4,0 zb6l5,1,0 zjm2x,4,0 ztcuq,1,0 zw6la,1,0 zzzvy,1,0;2tt6q:contact=-31.5,31.5,-31.5,4.9 -31.5,31.5,-31.5,14.5 0,32,0,32;400nm:contact=-31.5,31.5,-3.5,31.5 -31.5,31.5,-31.5,3.5 0,32,0,1;89pwk:contact=-31.5,31.5,-22.2,22.2 -31.5,31.5,-22.2,22.2 0,32,0,22;ewets:contact=-31.5,31.5,-31.5,-2.8 -31.5,31.5,-8.2,-2.8 0,32,0,3;om399:contact=-31.5,31.5,-27.5,-20.5 -31.5,31.5,-16,18 0,32,22,30;r22xs:contact=-31.5,31.5,-11,11 -31.5,31.5,-11,11 0,32,5,32;w8x6l:contact=-31.5,31.5,-31.5,31.5 -31.5,31.5,-31.5,31.5 0,32,0,0;r22xs:material=6061-T6;2tt6q:material=PVC cable;89pwk:material=Steel 8.8;wydruk_r.mass @ wydruk_r.mass:g1:42.28869 @ wydruk_r.mass=42.28869;arkusz_r.mass @ arkusz_r.mass:g1:240.4541 @ arkusz_r.mass=240.4541;or6v6:layout=1130000,655.6,491,-1410.8,-58.3,63,62.9,32;80dyi:layout=11200,1653,367.2,-1645,-40.5,63,62.9,32;2tt6q:layout=55700,0,-59.6,-149.6,79,63,62.9,32;89pwk:layout=1970,0,0,0,6.5,63,62.9,32;making=1rvtp54;weighed=162o8sc,eqgv 13utch4,1se9rht;#=uzdkoq",
+  "touches": "0=1;0:r22xs=0.85;0:2tt6q=0.41;0:89pwk=0.72;1=1;1:2tt6q=0.25;1:89pwk=1",
   "strength": "formed=",
-  "answer": "source=d43ttoq2166136261;axis=z;solid=823770171;strength=3289174931;up=[0,0,1];asked=2000439541;seconds=33",
-  "edges": "10mctmr=x 186~186 -20.98~20.98 near max:20.98 max:20.98,y 0~0 -20.98~20.98 middle max0:-2.58 min1:2.58,z -45~-45 0~16 near min:0 min:0|zbrojenie hole [0,0,-1] from [13.71,-5.58,0] to [16.71,-2.58,32] 0t7z-j1te-313-yawe-gndw-@c0rb|zbrojenie hole [0,0,-1] from [13.71,2.58,0] to [16.71,5.58,32] 0t7z-b36s-313-gbgx-ddf1-@wud9"
+  "answer": "source=dftznum2166136261;axis=z;solid=1291140655;strength=1870283900;up=[0,0,1];asked=515918290;seconds=52",
+  "edges": "4zx6l9=x 190.43~190.43 -20.98~20.98 near max:20.98 max:20.98,y 0~0 -20.98~20.98 middle max0:-2.58 min1:2.58,z -45~-45 0~16 near min:0 min:0|zbrojenie hole [0,0,-1] from [13.71,-5.58,0] to [16.71,-2.58,32] 0t7z-j1te-313-yawe-gndw-@c0rb|zbrojenie hole [0,0,-1] from [13.71,2.58,0] to [16.71,5.58,32] 0t7z-b36s-313-gbgx-ddf1-@wud9"
  },
  "partBox": [
   [-31.5,-31.5,0],
@@ -21,7 +21,7 @@
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
- "seconds": 600,
+ "loadDuration": "3600 s",
  "clamps": [
   {
    "name": "Wał J3",
@@ -32,15 +32,15 @@
  ],
  "forces": [
   {
-   "name": "Podajnik",
+   "name": "Widły",
    "faces": [
-    "sruby hole [0,0,1] from [14.38,14.38,0] to [20.98,20.98,16] 0t7z-seke-314-gdgo-eai6-@xojz",
+    "sruby hole [0,0,1] from [-20.98,-20.98,0] to [-14.38,-14.38,16] 0t7z-lbb2-314-gdgo-eai6-@l5t9",
     "sruby hole [0,0,1] from [-20.98,14.38,0] to [-14.38,20.98,16] 0t7z-bkrc-314-9swv-uusf-@jdco",
     "sruby hole [0,0,1] from [14.38,-20.98,0] to [20.98,-14.38,16] 0t7z-em1k-314-9swv-uusf-@mvxy",
-    "sruby hole [0,0,1] from [-20.98,-20.98,0] to [-14.38,-14.38,16] 0t7z-lbb2-314-gdgo-eai6-@l5t9"
+    "sruby hole [0,0,1] from [14.38,14.38,0] to [20.98,20.98,16] 0t7z-seke-314-gdgo-eai6-@xojz"
    ],
-   "through": [186,0,-45],
-   "newtons": [0,0,-47.1],
+   "through": ["190.43 mm",0,"-45 mm"],
+   "force": [0,0,"-55.8 N"],
    "supports": false
   }
  ]

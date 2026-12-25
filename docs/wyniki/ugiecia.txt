@@ -1,11 +1,14 @@
 Profil 20x40: A=286 mm2, I=4.46 i 1.30 cm4
 Kolumna: A=1313 mm2, Ix=77.6 cm4, Iy=39.0 cm4
-Podatności: {'j3': '5.48e-06', 'j2': '3.35e-07', 'j1': '3.42e-07', 'rb': '5.20e-08', 'rt': '2.68e-07', 'sy': '8.09e-08', 'sx': '8.42e-08'}
-stacja H2D: 16.98 mm, bez ładunku 7.82, przyrost od ładunku 1.48 kg 9.16
-    narzędzie i J3 6.06, J2 3.36, profile L1 2.45, profile L2 0.27, J1 i wózek Z 4.04, kolumna 0.06, siodło i płyta X 0.21, blat 0.52
-przed krawędzią, +400: 28.32 mm, bez ładunku 16.45, przyrost od ładunku 1.48 kg 11.86
-    narzędzie i J3 6.06, J2 3.55, profile L1 1.70, profile L2 0.24, J1 i wózek Z 10.89, kolumna 0.53, siodło i płyta X 4.49, blat 0.85
-przed krawędzią, -400: 28.72 mm, bez ładunku 16.74, przyrost od ładunku 1.48 kg 11.98
-    narzędzie i J3 6.06, J2 3.55, profile L1 1.70, profile L2 0.24, J1 i wózek Z 10.89, kolumna 0.93, siodło i płyta X 4.49, blat 0.85
-pełny wysięg w głąb, +226: 24.14 mm, bez ładunku 12.87, przyrost od ładunku 1.48 kg 11.27
-    narzędzie i J3 6.06, J2 3.61, profile L1 1.05, profile L2 0.22, J1 i wózek Z 12.05, kolumna 0.08, siodło i płyta X 0.34, blat 0.73
+Podatności pod ciężarem własnym (pełzanie x2.5): {'j3': '1.57e-06', 'jp': '2.36e-06', 'j2': '3.21e-07', 'j1': '2.43e-07', 'rb': '5.20e-08', 'rt': '2.68e-07', 'sy': '3.67e-08', 'sx': '6.68e-08'}
+Podatności pod ładunkiem: {'j3': '7.53e-07', 'jp': '2.04e-06', 'j2': '1.94e-07', 'j1': '1.45e-07', 'rb': '5.20e-08', 'rt': '2.68e-07', 'sy': '2.01e-08', 'sx': '5.69e-08'}
+stacja H2D: 15.9 mm, w tym ciężar własny 10.2, ładunek 1.48 kg 5.7
+    chwytak i J3 4.39, J2 2.55, profile L1 2.63, profile L2 0.35, J1 i wózek Z 4.05, kolumna 0.13, siodła i płyty X 1.04, blat 0.71
+przejazd z płytą H2D: 14.7 mm, w tym ciężar własny 9.6, ładunek 1.48 kg 5.1
+    chwytak i J3 4.39, J2 1.89, profile L1 1.95, profile L2 0.34, J1 i wózek Z 4.01, kolumna 0.08, siodła i płyty X 1.10, blat 0.92
+przed krawędzią, +400: 21.4 mm, w tym ciężar własny 14.8, ładunek 1.48 kg 6.6
+    chwytak i J3 4.39, J2 3.30, profile L1 2.06, profile L2 0.25, J1 i wózek Z 7.86, kolumna 0.73, siodła i płyty X 1.88, blat 0.97
+przed krawędzią, -400: 21.5 mm, w tym ciężar własny 14.9, ładunek 1.48 kg 6.6
+    chwytak i J3 4.39, J2 3.30, profile L1 2.06, profile L2 0.25, J1 i wózek Z 7.86, kolumna 0.78, siodła i płyty X 1.88, blat 0.97
+pełny wysięg w głąb, +226: 21.4 mm, w tym ciężar własny 14.6, ładunek 1.48 kg 6.8
+    chwytak i J3 4.39, J2 3.35, profile L1 1.21, profile L2 0.24, J1 i wózek Z 8.83, kolumna 0.13, siodła i płyty X 2.40, blat 0.83

@@ -6,7 +6,7 @@ P,BUILT,O=sys.argv[1:4]; CAD=os.environ.get('CAD','cad')
 sys.path.insert(0,O+'/tools'); import bom
 m=bom.zbierz(BUILT,P+'/main.asm.txt'); tr=str.maketrans('ąćęłńóśźżĄĆĘŁŃÓŚŹŻ×Ø','acelnoszzACELNOSZZxO'); J=[]
 for x in m:
-    if x['zrodlo'] in('druk','zlecić','ciąć'):
+    if x['zrodlo'] in('druk','zlecić','ciąć','toczyć'):
         n=f"{x['poz']:02d}_"+re.sub('[^a-z0-9]+','_',x['nazwa'].lower().translate(tr)).strip('_')[:40]; b=x['bryly'][0]
         J.append((['--body',b,'--step',f'{O}/step/{n}.step']))
         if x['zrodlo']=='druk': J.append((['--body',b,'--stl',f'{O}/stl/{n}.stl']))

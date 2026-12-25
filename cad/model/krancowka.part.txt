@@ -1,0 +1,20 @@
+partdown 3
+part "Krańcówka KW12-3 z rolką" {
+  material "Switch" (density: 1.4 g/cm3)
+  color "#2f3a45"
+  bought
+  designation "Mikroprzełącznik KW12-3 z dźwignią i rolką, 5 A, styki NO/NC"
+  mass 3 g
+  // Początek: środek między otworami mocującymi, spód; rolka w stronę +x
+  // rough: dźwignia pokazana wciśnięta, wymiary typowe, sprawdzić przed drukiem
+  sketch korpus_obrys on xy { o = rect(10.2 mm, 20 mm, center: [2.2 mm, 0], corner: 0.8 mm) - circle(d: 2.4 mm, center: [0, -4.75 mm]) - circle(d: 2.4 mm, center: [0, 4.75 mm]) }
+  korpus = extrude(korpus_obrys, 6.4 mm)
+  sketch dzwignia_obrys on xy(1.4 mm) { o = polygon([[7 mm, -8.5 mm], [8 mm, -8.5 mm], [10.4 mm, 5.5 mm], [9.4 mm, 5.5 mm]]) }
+  dzwignia = extrude(dzwignia_obrys, 3.6 mm)
+  sketch rolka_obrys on xy(1.6 mm) { o = circle(d: 4.8 mm, center: [11.6 mm, 5 mm]) }
+  rolka = extrude(rolka_obrys, 3.2 mm)
+  sketch styki_obrys on xy(1.7 mm) { o = repeat(rect(3.4 mm, 0.6 mm), at: [[-4.1 mm, -8 mm], [-4.1 mm, 0], [-4.1 mm, 8 mm]]) }
+  styki = extrude(styki_obrys, 3 mm)
+  color rolka.end "#d9dde1"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

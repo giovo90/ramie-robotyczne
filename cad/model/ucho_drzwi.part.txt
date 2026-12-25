@@ -1,16 +1,16 @@
-partdown 2
+partdown 3
 part "Ucho na drzwi" {
   material "PETG"
   color "#e07b39"
   made by print(walls: 6, infill: 20)
   // Początek: wolna krawędź drzwi na licu szyby; x poza drzwi, y w stronę ramienia, z w górę
-  param wysuniecie: length = 14 in 12..30 "Wystawanie otworu poza drzwi"
+  param wysuniecie: length = 14 mm in 12..30 mm "Wystawanie otworu poza drzwi"
   // Stopa klejona do szyby taśmą VHB
-  sketch stopa_obrys on xz(-6) { o = rect(50, 40, center: [-27, 0], corner: 4) }
-  stopa = extrude(stopa_obrys, 5)
+  sketch stopa_obrys on xz(-6 mm) { o = rect(50 mm, 40 mm, center: [-27 mm, 0], corner: 4 mm) }
+  stopa = extrude(stopa_obrys, 5 mm)
   // Ucho na hak zęba tacy
-  sketch ucho_obrys on xy(-3) { o = rect(36, 14, center: [-20, 13], corner: 2) + rect(wysuniecie + 6, 14, center: [wysuniecie / 2 - 5, 13]) + circle(d: 26, center: [wysuniecie, 16]) - circle(d: 16, center: [wysuniecie, 16]) }
-  ucho = extrude(ucho_obrys, 6)
+  sketch ucho_obrys on xy(-3 mm) { o = rect(36 mm, 14 mm, center: [-20 mm, 13 mm], corner: 2 mm) + rect(wysuniecie + 6 mm, 14 mm, center: [wysuniecie / 2 - 5 mm, 13 mm]) + circle(d: 26 mm, center: [wysuniecie, 16 mm]) - circle(d: 16 mm, center: [wysuniecie, 16 mm]) }
+  ucho = extrude(ucho_obrys, 6 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [-20, 1, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [-20 mm, 1 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
 }

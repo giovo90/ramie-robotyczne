@@ -1,17 +1,17 @@
-partdown 2
+partdown 3
 part "Płyta wózków osi Z" {
-  material "6061-T6"
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
   color "#c4c9cf"
   made by laser then thread
-  // Początek: oś J1, z = 0 na płaszczyźnie roboczej narzędzia
-  param grubosc: length = 10 in 6..12 "Grubość płyty"
-  sketch obrys on yz(-77) { o = rect(100, 162, center: [28, -10], corner: 5) }
+  // Początek: oś J1, z = 0 na płaszczyźnie roboczej narzędzia; dwie takie płyty leżą na sobie, gwinty przechodzą przez obie
+  param grubosc: length = 5 mm in 4..10 mm "Grubość blachy"
+  sketch obrys on yz(72 mm) { o = rect(115 mm, 162 mm, center: [20.5 mm, -10 mm], corner: 5 mm) - rect(20 mm, 14 mm, center: [-32 mm, -60 mm], corner: 1.5 mm) }
   plyta = extrude(obrys, grubosc)
-  // Dwa wózki HGH15CA, rozstaw 100 mm, oś szyny y = +25 względem J1; łby śrub chowają się w korpusie J1
-  sruby_wozkow = hole(plyta.right, at: [[12, -73], [38, -73], [12, -47], [38, -47], [12, 27], [38, 27], [12, 53], [38, 53]], d: 4.5)
-  // Korpus J1, śruby M5
-  sruby_korpusu = hole(plyta.right, at: [[-13, -78], [-13, -10], [-13, 13], [64, -78], [64, -10], [64, 13]], thread: "M5")
+  // Dwa wózki HGH15CA, rozstaw 100, oś szyny y = +25 względem J1; łby śrub chowają się w korpusie J1
+  sruby_wozkow = hole(plyta.right, at: [[12 mm, -73 mm], [38 mm, -73 mm], [12 mm, -47 mm], [38 mm, -47 mm], [12 mm, 27 mm], [38 mm, 27 mm], [12 mm, 53 mm], [38 mm, 53 mm]], d: 4.8 mm)
+  // Korpus J1, śruby M6 przez obie połówki
+  sruby_korpusu = hole(plyta.right, at: [[31 mm, 14 mm], [-31 mm, 14 mm], [31 mm, -40 mm], [-31 mm, -40 mm], [31 mm, -82 mm], [-31 mm, -82 mm]], thread: "M6")
   // Oprawa nakrętki Tr12
-  sruby_nakretki = hole(plyta.left, at: [[2, -32], [2, 2]], thread: "M5")
+  sruby_nakretki = hole(plyta.right, at: [[-2 mm, -32 mm], [-2 mm, 2 mm], [-26 mm, -15 mm]], thread: "M5")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

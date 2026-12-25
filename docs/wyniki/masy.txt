@@ -1,49 +1,49 @@
 Ładunek [kg]: {'mk4': 1.28, 'x1': 1.3, 'h2d': 1.48}
 
 == chwytanie H2D, posuw 292
-  pochylenie masa  1.81 kg + ładunek 1.48, środek dx=    -0 dy=   304 mm, moment   9.8 Nm (Mx 9.8, My -0.0)
-  j3    masa  2.40 kg + ładunek 1.48, środek dx=    -1 dy=   227 mm, moment   8.6 Nm (Mx 8.6, My -0.0)
-  j2    masa  4.15 kg + ładunek 1.48, środek dx=  -140 dy=   380 mm, moment  22.4 Nm (Mx 21.0, My -7.7)
-  j1    masa  6.25 kg + ładunek 1.48, środek dx=   171 dy=   259 mm, moment  23.5 Nm (Mx 19.6, My 12.9)
-  os_z  masa  8.89 kg + ładunek 1.48, środek dx=   222 dy=   164 mm, moment  28.1 Nm (Mx 16.7, My 22.6)
-  os_x  masa 23.22 kg + ładunek 1.48, środek dx=   104 dy=   -64 mm, moment  29.6 Nm (Mx -15.5, My 25.2)
-
-== stacja H2D
-  pochylenie masa  1.81 kg + ładunek 1.48, środek dx=    -0 dy=   175 mm, moment   5.7 Nm (Mx 5.7, My -0.0)
-  j3    masa  2.40 kg + ładunek 1.48, środek dx=    -1 dy=   117 mm, moment   4.5 Nm (Mx 4.5, My -0.0)
-  j2    masa  4.15 kg + ładunek 1.48, środek dx=  -141 dy=   304 mm, moment  18.5 Nm (Mx 16.8, My -7.8)
-  j1    masa  6.25 kg + ładunek 1.48, środek dx=   171 dy=   217 mm, moment  21.0 Nm (Mx 16.5, My 13.0)
-  os_z  masa  8.89 kg + ładunek 1.48, środek dx=   222 dy=   133 mm, moment  26.4 Nm (Mx 13.5, My 22.6)
-  os_x  masa 23.22 kg + ładunek 1.48, środek dx=   104 dy=   -77 mm, moment  31.4 Nm (Mx -18.6, My 25.2)
+  pochylenie masa  2.42 kg + ładunek 1.48, środek dx=     4 dy=   261 mm, moment  10.0 Nm (Mx 10.0, My 0.2)
+  j3    masa  3.16 kg + ładunek 1.48, środek dx=     3 dy=   186 mm, moment   8.5 Nm (Mx 8.5, My 0.1)
+  j2    masa  5.20 kg + ładunek 1.48, środek dx=  -234 dy=   258 mm, moment  22.8 Nm (Mx 16.9, My -15.3)
+  j1    masa  7.61 kg + ładunek 1.48, środek dx=  -395 dy=    28 mm, moment  35.3 Nm (Mx 2.5, My -35.2)
+  os_z  masa 11.00 kg + ładunek 1.48, środek dx=  -382 dy=   -10 mm, moment  46.8 Nm (Mx -1.2, My -46.8)
+  os_x  masa 26.25 kg + ładunek 1.48, środek dx=  -183 dy=  -138 mm, moment  62.5 Nm (Mx -37.7, My -49.9)
 
 == przejazd z płytą H2D
-  pochylenie masa  1.81 kg + ładunek 1.48, środek dx=    -0 dy=   175 mm, moment   5.7 Nm (Mx 5.7, My -0.0)
-  j3    masa  2.40 kg + ładunek 1.48, środek dx=    -1 dy=   117 mm, moment   4.5 Nm (Mx 4.5, My -0.0)
-  j2    masa  4.15 kg + ładunek 1.48, środek dx=    -7 dy=   344 mm, moment  19.0 Nm (Mx 19.0, My -0.4)
-  j1    masa  6.25 kg + ładunek 1.48, środek dx=   147 dy=    24 mm, moment  11.3 Nm (Mx 1.8, My 11.1)
-  os_z  masa  8.89 kg + ładunek 1.48, środek dx=   205 dy=   -11 mm, moment  20.8 Nm (Mx -1.1, My 20.8)
-  os_x  masa 23.22 kg + ładunek 1.48, środek dx=    97 dy=  -138 mm, moment  40.7 Nm (Mx -33.3, My 23.4)
+  pochylenie masa  2.42 kg + ładunek 1.48, środek dx=     4 dy=   151 mm, moment   5.8 Nm (Mx 5.8, My 0.2)
+  j3    masa  3.16 kg + ładunek 1.48, środek dx=     3 dy=    94 mm, moment   4.3 Nm (Mx 4.3, My 0.1)
+  j2    masa  5.20 kg + ładunek 1.48, środek dx=  -266 dy=    77 mm, moment  18.2 Nm (Mx 5.0, My -17.4)
+  j1    masa  7.61 kg + ładunek 1.48, środek dx=  -385 dy=  -144 mm, moment  36.7 Nm (Mx -12.8, My -34.3)
+  os_z  masa 11.00 kg + ładunek 1.48, środek dx=  -375 dy=  -135 mm, moment  48.8 Nm (Mx -16.5, My -45.9)
+  os_x  masa 26.25 kg + ładunek 1.48, środek dx=  -180 dy=  -195 mm, moment  72.2 Nm (Mx -53.0, My -49.0)
+
+== otwieranie drzwi, najdalej od stołu
+  pochylenie masa  2.42 kg + ładunek 1.48, środek dx=  -104 dy=   109 mm, moment   5.8 Nm (Mx 4.2, My -4.0)
+  j3    masa  3.16 kg + ładunek 1.48, środek dx=   -64 dy=    68 mm, moment   4.3 Nm (Mx 3.1, My -2.9)
+  j2    masa  5.20 kg + ładunek 1.48, środek dx=  -304 dy=   -21 mm, moment  20.0 Nm (Mx -1.4, My -19.9)
+  j1    masa  7.61 kg + ładunek 1.48, środek dx=  -379 dy=  -242 mm, moment  40.2 Nm (Mx -21.6, My -33.9)
+  os_z  masa 11.00 kg + ładunek 1.48, środek dx=  -371 dy=  -207 mm, moment  52.0 Nm (Mx -25.3, My -45.4)
+  os_x  masa 26.25 kg + ładunek 1.48, środek dx=  -178 dy=  -227 mm, moment  78.6 Nm (Mx -61.8, My -48.5)
 
 == przed krawędzią
-  pochylenie masa  1.81 kg + ładunek 1.48, środek dx=   175 dy=     0 mm, moment   5.7 Nm (Mx 0.0, My 5.7)
-  j3    masa  2.40 kg + ładunek 1.48, środek dx=   117 dy=     1 mm, moment   4.5 Nm (Mx 0.0, My 4.5)
-  j2    masa  4.15 kg + ładunek 1.48, środek dx=   335 dy=    72 mm, moment  18.9 Nm (Mx 4.0, My 18.5)
-  j1    masa  6.25 kg + ładunek 1.48, środek dx=   493 dy=   -60 mm, moment  37.7 Nm (Mx -4.5, My 37.4)
-  os_z  masa  8.89 kg + ładunek 1.48, środek dx=   463 dy=   -74 mm, moment  47.7 Nm (Mx -7.5, My 47.1)
-  os_x  masa 23.22 kg + ładunek 1.48, środek dx=   205 dy=  -164 mm, moment  63.6 Nm (Mx -39.7, My 49.7)
+  pochylenie masa  2.42 kg + ładunek 1.48, środek dx=  -151 dy=     4 mm, moment   5.8 Nm (Mx 0.2, My -5.8)
+  j3    masa  3.16 kg + ładunek 1.48, środek dx=   -94 dy=     3 mm, moment   4.3 Nm (Mx 0.1, My -4.3)
+  j2    masa  5.20 kg + ładunek 1.48, środek dx=  -323 dy=    74 mm, moment  21.8 Nm (Mx 4.9, My -21.2)
+  j1    masa  7.61 kg + ładunek 1.48, środek dx=  -484 dy=   -67 mm, moment  43.6 Nm (Mx -6.0, My -43.2)
+  os_z  masa 11.00 kg + ładunek 1.48, środek dx=  -448 dy=   -79 mm, moment  55.6 Nm (Mx -9.7, My -54.8)
+  os_x  masa 26.25 kg + ładunek 1.48, środek dx=  -213 dy=  -170 mm, moment  74.0 Nm (Mx -46.2, My -57.9)
 
 == pełny wysięg
-  pochylenie masa  1.81 kg + ładunek 1.48, środek dx=    -0 dy=   175 mm, moment   5.7 Nm (Mx 5.7, My -0.0)
-  j3    masa  2.40 kg + ładunek 1.48, środek dx=    -1 dy=   117 mm, moment   4.5 Nm (Mx 4.5, My -0.0)
-  j2    masa  4.15 kg + ładunek 1.48, środek dx=    -1 dy=   344 mm, moment  19.0 Nm (Mx 19.0, My -0.0)
-  j1    masa  6.25 kg + ładunek 1.48, środek dx=    -0 dy=   525 mm, moment  39.8 Nm (Mx 39.8, My -0.0)
-  os_z  masa  8.89 kg + ładunek 1.48, środek dx=    95 dy=   362 mm, moment  38.1 Nm (Mx 36.8, My 9.6)
-  os_x  masa 23.22 kg + ładunek 1.48, środek dx=    50 dy=    19 mm, moment  13.1 Nm (Mx 4.6, My 12.2)
-os_x 14.33 kg [-138.4, -86.7, -54.5]
-os_z 2.64 kg [-39.1, -165.6, 88.0]
-j1 2.09 kg [125.5, -228.9, 158.2]
-j2 1.76 kg [218.2, -191.0, 231.9]
-j3 0.59 kg [146.4, -36.4, 145.1]
-pochylenie 1.41 kg [148.3, 34.4, 80.6]
-posuw 0.33 kg [153.6, 27.4, 86.5]
-szczeki 0.08 kg [153.0, 33.9, 112.3]
+  pochylenie masa  2.42 kg + ładunek 1.48, środek dx=     4 dy=   151 mm, moment   5.8 Nm (Mx 5.8, My 0.2)
+  j3    masa  3.16 kg + ładunek 1.48, środek dx=     3 dy=    94 mm, moment   4.3 Nm (Mx 4.3, My 0.1)
+  j2    masa  5.20 kg + ładunek 1.48, środek dx=     2 dy=   333 mm, moment  21.9 Nm (Mx 21.9, My 0.1)
+  j1    masa  7.61 kg + ładunek 1.48, środek dx=     1 dy=   520 mm, moment  46.4 Nm (Mx 46.4, My 0.1)
+  os_z  masa 11.00 kg + ładunek 1.48, środek dx=   -94 dy=   349 mm, moment  44.2 Nm (Mx 42.7, My -11.5)
+  os_x  masa 26.25 kg + ładunek 1.48, środek dx=   -54 dy=    23 mm, moment  15.9 Nm (Mx 6.3, My -14.6)
+os_x 15.25 kg [138.8, -87.0, -56.0]
+os_z 3.38 kg [38.6, -168.6, 81.9]
+j1 2.41 kg [-108.9, -255.2, 159.0]
+j2 2.04 kg [-376.6, -333.1, 234.8]
+j3 0.74 kg [-544.4, -311.3, 162.5]
+pochylenie 1.96 kg [-532.0, -252.5, 78.5]
+posuw 0.38 kg [-539.7, -238.2, 84.2]
+szczeki 0.08 kg [-537.3, -231.3, 112.3]

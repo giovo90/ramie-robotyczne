@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: siodła do boku kolumny, fasolki w blasze ±2,5" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M5×50 ISO 4762"
+  // 4 szt., siodła do boku kolumny, fasolki w blasze ±2,5; do każdej: podkładka, nakrętka rowkowa M5
+  sketch trzpien_1_o on yz(144 mm) { o = repeat(circle(d: 4.1 mm), at: [[-155 mm, 18 mm], [-155 mm, 72 mm], [-95 mm, 18 mm], [-95 mm, 72 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 50.2 mm)
+  sketch leb_1_o on yz(194 mm) { o = repeat(circle(d: 7.5 mm), at: [[-155 mm, 18 mm], [-155 mm, 72 mm], [-95 mm, 18 mm], [-95 mm, 72 mm]]) }
+  leb_1 = extrude(leb_1_o, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

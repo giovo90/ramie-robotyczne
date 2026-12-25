@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Pas osi X HTD5M-15" {
   material "Neoprene belt" (density: 0.00125 g/mm3)
   color "#23262a"
@@ -6,8 +6,8 @@ part "Pas osi X HTD5M-15" {
   designation "HTD5M-15 otwarty, kord stalowy, L = 5300 mm"
   // Pas stoi na boku (szerokość 15 w osi z), zęby w stronę stołu; na bazie idzie pętlą: rolka, koło, rolka
   // rough: ugięcie pętli pokazane w położeniu bazy z modelu
-  param dlugosc: length = 5080 in 1000..6000 "Długość między kotwami"
-  sketch profil on yz(-dlugosc / 2) { o = rect(3.8, 15, center: [0, 7.5]) }
+  param dlugosc: length = 5080 mm in 1000..6000 mm "Długość między kotwami"
+  sketch profil on yz(-dlugosc / 2) { o = rect(3.8 mm, 15 mm, center: [0, 7.5 mm]) }
   pas = extrude(profil, dlugosc)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

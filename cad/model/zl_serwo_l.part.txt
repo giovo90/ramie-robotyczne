@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: serwo do szczęki dolnej" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M3×12 ISO 4762"
+  // 2 szt., serwo do szczęki dolnej; do każdej: wkręca się w wydruk
+  sketch trzpien_1_o on xz(41.5 mm) { o = repeat(circle(d: 2.4 mm), at: [[-12.5 mm, -27 mm], [-12.5 mm, -37 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 12.2 mm)
+  sketch leb_1_o on xz(53.5 mm) { o = repeat(circle(d: 4.5 mm), at: [[-12.5 mm, -27 mm], [-12.5 mm, -37 mm]]) }
+  leb_1 = extrude(leb_1_o, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

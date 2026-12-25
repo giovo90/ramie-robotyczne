@@ -37,6 +37,21 @@ Każdą nową decyzję i daną dopisujemy tutaj.
 | 2026-12-24 | Taca zostaje, bo sama płyta trzymana za przód ugięłaby się o 35 do 70 mm | analiza |
 | 2026-12-24 | Szczęki łapią przyklejony zaczep, bo pod płytą na stole nie ma miejsca na dolną szczękę | analiza |
 | 2026-12-24 | Wymiary X1 i H2D: gabaryty i płyty z danych producenta, wnętrze i drzwi przyjęte | założenie, do zmierzenia |
+| 2026-12-25 | Prowadnik kablowy dopasowany do projektu, przewody w modelu wszędzie, gdzie trzeba | użytkownik |
+| 2026-12-25 | Krańcówki na prostych przełącznikach badają pozycję ramion | użytkownik |
+| 2026-12-25 | Przełącznik weryfikuje pozycję końcową efektora/stołu; „stół” odczytany jako taca chwytaka, sprawdzane 0° i 15° | użytkownik, interpretacja |
+| 2026-12-25 | Pozycja kolumny na X z prostego czujnika; czujniki indukcyjne z modernizacji zostały | użytkownik |
+| 2026-12-25 | Stół jest wykonany i nie jest modelowany; regały i półki drukowane i skręcane; łączniki w modelu | użytkownik |
+| 2026-12-25 | Węzły obrotowe: dolna część z dwóch połówek z gniazdami łożysk, rura podtoczona i oparta na łożyskach, dystans do koła, koło drukowane i przykręcone do górnej części | użytkownik |
+| 2026-12-25 | Bez dużego policzka z krzywką; tacę prostuje ostatnie kilkanaście mm posuwu | użytkownik |
+| 2026-12-25 | Wszystko, co się da, ma mieć regulację | użytkownik |
+| 2026-12-25 | Blachy laserowe z jednego arkusza, dwie grubości tylko przy dużej różnicy | użytkownik |
+| 2026-12-25 | Wszystkie blachy 5 mm EN AW-6082-T6; wyjątek to zaczep płyty 1.4310 1 mm | analiza |
+| 2026-12-25 | Drukarki 80 mm od krawędzi stołu; liczone od krawędzi do przodu obudowy | użytkownik, interpretacja |
+| 2026-12-25 | Ramię po drugiej stronie kolumny niż w v5 | użytkownik |
+| 2026-12-25 | Ponowne sprawdzenie przemieszczeń i kolizji w stanie ugiętym przy maksymalnym obciążeniu | użytkownik |
+| 2026-12-25 | Prąd posuwu ograniczony do 60 %, bo zablokowany napęd obciąża śrubę prostowania | analiza |
+| 2026-12-25 | Wydruk do 180 mm na MK4 i X1 | analiza |
 
 ## Przebieg
 
@@ -90,7 +105,23 @@ Każdą nową decyzję i daną dopisujemy tutaj.
 8. **Wzmocnienia.** Cięższy chwytak i większa płyta obniżyły zapasy: siodło 1,87, kołnierz J3 1,66, szczęka dolna 1,51. Po dodaniu kanałów Ø3, grubszym kołnierzu i nośniku z blachy wszystkie mają co najmniej 2,1.
 9. **Wysokość wydruku.** Do 190 mm na MK4 i X1, bo pochylona płyta podnosi wydruk pod głowicę.
 
+### Wersja 6: czujniki, przewody, mocniejsze węzły, drukarki przy krawędzi
+
+1. **Układ.** Drukarki stoją 80 mm od krawędzi, więc wszystkie stacje przesunięto do przodu, a ramię jest z lewej strony kolumny. Podstawa pod H2D odpadła.
+2. **Węzły.** Dwie połówki, wał z odsadzeniami, dystans i koło przykręcane do górnej części. Rozstaw łożysk J1 zwiększony z 63 do 90 mm po sprawdzeniu ugięć.
+3. **Prostowanie.** Śruba M6 i popychacz zamiast krzywki, 16 mm drogi. Krótsza droga wymaga większej siły (130 N zamiast 28 N), dlatego posuw ma przekładnię 5:1.
+4. **Czujniki.** Siedem jednakowych mikroprzełączników i dwie PINDY. ESP32 ma za mało wejść, dołożony ekspander MCP23017.
+5. **Blachy.** Płyty 10 mm z v5 zastąpione parami płyt 5 mm.
+6. **Przemieszczenia policzone od nowa.** W obliczeniach v5 były trzy błędy:
+   - mnożnik pełzania 2,5 był użyty też dla krótkotrwałego ładunku, więc część „od ładunku” wyszła za duża,
+   - pominięta była podatność mechanizmu, który trzyma kąt tacy, więc ugięcie chwytaka wyszło za małe,
+   - zakładka „Ugięcie” przesuwała zespoły schodkowo, bez obrotu, dlatego obraz wyglądał źle.
+
+   Teraz liczą to dwie niezależne metody, a zakładka pokazuje też obroty.
+7. **Kolizje w stanie ugiętym.** Pierwszy przebieg pokazał, że tylna krawędź płyty szura po stole MK4, H2D i po półce. Dodane uniesienie całej płyty o 14 mm (H2D 21 mm) po oderwaniu. Po nauczeniu wysokości i z poprawką Z kolizji nie ma, bez nich są: [analiza](analiza.md#kolizje).
+8. **Stateczność stołu.** Drukarki bliżej krawędzi gorzej dociskają stół. Przykręcenie stołu jest teraz konieczne.
+
 ## Otwarte
 
-- Pomiary 1–16 z [planu](plan.md).
+- Pomiary 1–18 z [planu](plan.md).
 - Oprogramowanie.

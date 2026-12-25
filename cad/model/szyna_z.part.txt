@@ -1,14 +1,14 @@
-partdown 2
+partdown 3
 part "Szyna HGR15 osi Z" {
   material "1055 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 560 MPa)
   color "#b9bfc6"
   bought
-  designation "HGR15R, L = {dlugosc} mm"
-  param dlugosc: length = 1000 in 500..1200 "Długość szyny"
-  let n = floor(dlugosc / 60)
+  designation "HGR15R, L = {dlugosc:mm} mm"
+  param dlugosc: length = 1000 mm in 500..1200 mm "Długość szyny"
+  let n = floor(dlugosc / 60 mm)
   // Podstawa na x = 0, bieżnia w stronę +x, środek długości na z = 0
-  sketch profil on xy(-dlugosc / 2) { o = polygon([[0, -7.5], [6, -7.5], [8, -6], [10.5, -7.5], [15, -7.5], [15, 7.5], [10.5, 7.5], [8, 6], [6, 7.5], [0, 7.5]]) }
+  sketch profil on xy(-dlugosc / 2) { o = polygon([[0, -7.5 mm], [6 mm, -7.5 mm], [8 mm, -6 mm], [10.5 mm, -7.5 mm], [15 mm, -7.5 mm], [15 mm, 7.5 mm], [10.5 mm, 7.5 mm], [8 mm, 6 mm], [6 mm, 7.5 mm], [0, 7.5 mm]]) }
   szyna = extrude(profil, dlugosc)
-  otwory = hole(szyna.right, at: row(from: [0, -30 * (n - 1)], to: [0, 30 * (n - 1)], count: n), d: 4.5, counterbore_d: 7.5, counterbore_depth: 5.3)
+  otwory = hole(szyna.right, at: row(from: [0, -30 mm * (n - 1)], to: [0, 30 mm * (n - 1)], count: n), d: 4.5 mm, counterbore_d: 7.5 mm, counterbore_depth: 5.3 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

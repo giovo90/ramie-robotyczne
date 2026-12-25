@@ -1,0 +1,25 @@
+partdown 3
+part "Uchwyt krańcówki" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: lico mocowania (x = 0), górna powierzchnia półki (z = 0); x od elementu na zewnątrz
+  // why: jeden uchwyt do wszystkich krańcówek; fasolki M4 przesuwają go po obwodzie, fasolki M2 dosuwają rolkę
+  param wysieg: length = 35 mm in 18..40 mm "Długość półki"
+  param noga_h: length = 48 mm in 30..60 mm "Długość nogi"
+  param s1: length = 20 mm in 10..30 mm "Pierwsza śruba od półki"
+  param s2: length = 40 mm in 24..50 mm "Druga śruba od półki"
+  sketch noga_obrys on yz { o = rect(26 mm, noga_h, center: [0, 0 - noga_h / 2], corner: 2 mm) }
+  noga = extrude(noga_obrys, 4 mm)
+  sketch polka_obrys on xy { o = rect(wysieg, 26 mm, center: [wysieg / 2, 0], corner: 2 mm) }
+  polka = extrude(polka_obrys, 4 mm, down: true)
+  sketch zebro_obrys on xz(-13 mm) { o = polygon([[3 mm, -3 mm], [wysieg - 2 mm, -3 mm], [wysieg - 2 mm, -5 mm], [3 mm, -3 mm - wysieg * 0.8]]) }
+  zebro_l = extrude(zebro_obrys, 2 mm)
+  zebro_p = mirror(zebro_l, across: xz)
+  sketch fasolki_nogi on noga.end { o = slot(from: [-4 mm, 0 - s1], to: [4 mm, 0 - s1], width: 4.4 mm) + slot(from: [-4 mm, 0 - s2], to: [4 mm, 0 - s2], width: 4.4 mm) }
+  mocowanie = cut(fasolki_nogi)
+  sketch fasolki_polki on polka.start { o = slot(from: [8 mm, -4.75 mm], to: [wysieg - 4 mm, -4.75 mm], width: 2.4 mm) + slot(from: [8 mm, 4.75 mm], to: [wysieg - 4 mm, 4.75 mm], width: 2.4 mm) }
+  przelacznik = cut(fasolki_polki)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

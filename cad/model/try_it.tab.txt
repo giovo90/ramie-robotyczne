@@ -1,10 +1,14 @@
 {
  "title": "Try it",
  "show": "world",
- "format": "3.154",
+ "format": "4.158",
+ "migratedFrom": "brpxra=13n4mi",
  "physics": 8,
  "result": "simulated",
  "place": "garage",
+ "floor": {
+  "z": 0
+ },
  "scaleProp": false,
  "design": {
   "fixed": true,
@@ -15,21 +19,21 @@
  },
  "camera": {
   "from": [
-   20,
-   24
+   "20 deg",
+   "24 deg"
   ],
   "at": [
    "plyta_z",
-   60,
-   120,
-   20
+   "-250 mm",
+   "150 mm",
+   0
   ],
-  "span": 1500
+  "span": "2000 mm"
  },
  "scenes": [
   {
    "title": "Zdjęcie płyty z MK4",
-   "seconds": 18,
+   "duration": "16 s",
    "expect": [],
    "inputs": [
     "main.l1 = 320 mm",
@@ -38,22 +42,22 @@
    ],
    "joints": {
     "os_x": {
-     "start": -1580.0
+     "start": "-1240 mm"
     },
     "os_z": {
-     "start": 151.0
+     "start": "151 mm"
     },
     "j1": {
-     "start": -32.15
+     "start": "223.78 deg"
     },
     "j2": {
-     "start": 144.35
+     "start": "-58.88 deg"
     },
     "j3": {
-     "start": -22.21
+     "start": "-74.89 deg"
     },
     "posuw": {
-     "start": 40
+     "start": "40 mm"
     },
     "pochylenie": {
      "start": 0.0
@@ -62,7 +66,7 @@
      "start": 0.0
     },
     "szczeki": {
-     "start": 14.5
+     "start": "14.5 deg"
     },
     "d_x1": {
      "start": 0.0
@@ -74,58 +78,58 @@
    "props": {
     "z_drukarki": {
      "at": [
-      -1430,
-      345,
-      978.0
+      "-1780 mm",
+      "80 mm",
+      "978 mm"
      ],
      "shapes": [
       {
        "box": [
-        254,
-        241,
-        0.6
+        "254 mm",
+        "241 mm",
+        "0.6 mm"
        ],
        "at": [
         0,
-        120.5,
-        0.3
+        "120.5 mm",
+        "0.3 mm"
        ],
        "ghost": true
       },
       {
        "box": [
-        160,
-        33,
-        1
+        "160 mm",
+        "33 mm",
+        "1 mm"
        ],
        "at": [
         0,
-        -5.5,
-        1
+        "-5.5 mm",
+        "1 mm"
        ],
        "ghost": true
       },
       {
        "cylinder": [
-        75,
-        16
+        "75 mm",
+        "16 mm"
        ],
        "at": [
         0,
-        125,
-        8.6
+        "125 mm",
+        "8.6 mm"
        ],
        "ghost": true
       },
       {
        "cylinder": [
-        40,
-        55
+        "40 mm",
+        "55 mm"
        ],
        "at": [
         0,
-        125,
-        28
+        "125 mm",
+        "28 mm"
        ],
        "ghost": true
       }
@@ -138,468 +142,388 @@
    "steps": [
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_x",
-     "to": -1580.0,
-     "most": "400 N",
-     "hold": 999,
+     "to": "-1240 mm",
+     "most": "1500 N",
+     "hold": "999 s",
      "button": "Start"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_z",
-     "to": 151.0,
+     "to": "151 mm",
      "most": "800 N",
-     "hold": 0.1
+     "hold": "0.1 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j1",
-     "to": -32.15,
+     "to": "223.78 deg",
      "most": "60 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 5.6,
+     "for": "5.6 s",
      "drive": "j1",
-     "to": -30.42,
+     "to": "223.49 deg",
      "most": "60 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j2",
-     "to": 144.35,
+     "to": "-58.88 deg",
      "most": "40 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 5.6,
+     "for": "5.6 s",
      "drive": "j2",
-     "to": 143.6,
+     "to": "-59.34 deg",
      "most": "40 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j3",
-     "to": -22.21,
+     "to": "-74.89 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 5.6,
+     "for": "5.6 s",
      "drive": "j3",
-     "to": -23.18,
+     "to": "-74.15 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "posuw",
-     "to": 40,
-     "most": "120 N",
-     "hold": 2.75
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "2.75 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 2.75
+     "hold": "2.75 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "plyta",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 0.1
+     "hold": "0.1 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "szczeki",
-     "to": 14.5,
+     "to": "14.5 deg",
      "most": "20 N·m",
-     "hold": 6.75
+     "hold": "6.75 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_x1",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_h2d",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "arkusz_r",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "zaczep_r",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "wydruk_r",
      "opacity": 0
     },
     {
-     "t": 0.3,
-     "for": 2.5,
+     "t": "0.3 s",
+     "for": "2.5 s",
      "drive": "os_z",
-     "to": 190.64,
+     "to": "190.64 mm",
      "most": "800 N",
-     "hold": 3.75
+     "hold": "3.75 s"
     },
     {
-     "t": 0.3,
-     "for": 2.5,
+     "t": "0.3 s",
+     "for": "2.5 s",
      "drive": "plyta",
-     "to": 15.0,
+     "to": "15 deg",
      "most": "20 N·m",
-     "hold": 4.65
+     "hold": "4.65 s"
     },
     {
-     "t": 2.95,
-     "for": 2.5,
+     "t": "2.95 s",
+     "for": "2.5 s",
      "drive": "posuw",
-     "to": 292,
-     "most": "120 N",
-     "hold": 4.1
+     "to": "292 mm",
+     "most": "180 N",
+     "hold": "4.6 s"
     },
     {
-     "t": 2.95,
-     "for": 2.5,
+     "t": "2.95 s",
+     "for": "2.5 s",
      "drive": "pochylenie",
-     "to": 15.0,
+     "to": "15 deg",
      "most": "60 N·m",
-     "hold": 6.1
+     "hold": "7 s"
     },
     {
-     "t": 5.6,
-     "for": 0.8,
+     "t": "5.6 s",
+     "for": "0.8 s",
      "drive": "j1",
-     "to": -18.99,
+     "to": "220.5 deg",
      "most": "60 N·m",
      "hold": 0.0
     },
     {
-     "t": 5.6,
-     "for": 0.8,
+     "t": "5.6 s",
+     "for": "0.8 s",
      "drive": "j2",
-     "to": 137.47,
+     "to": "-62.52 deg",
      "most": "40 N·m",
      "hold": 0.0
     },
     {
-     "t": 5.6,
-     "for": 0.8,
+     "t": "5.6 s",
+     "for": "0.8 s",
      "drive": "j3",
-     "to": -28.48,
+     "to": "-67.98 deg",
      "most": "20 N·m",
      "hold": 0.0
     },
     {
-     "t": 6.4,
-     "for": 1.75,
+     "t": "6.4 s",
+     "for": "3.15 s",
      "drive": "j1",
-     "to": -18.75,
+     "to": "219.8 deg",
      "most": "60 N·m",
+     "hold": "0.5 s"
+    },
+    {
+     "t": "6.4 s",
+     "for": "3.15 s",
+     "drive": "j2",
+     "to": "-62.99 deg",
+     "most": "40 N·m",
+     "hold": 0.0
+    },
+    {
+     "t": "6.4 s",
+     "for": "1.75 s",
+     "drive": "j3",
+     "to": "-67.85 deg",
+     "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 6.4,
-     "for": 3.65,
-     "drive": "j2",
-     "to": 136.13,
-     "most": "40 N·m",
-     "hold": 1.5
-    },
-    {
-     "t": 6.4,
-     "for": 3.65,
-     "drive": "j3",
-     "to": -29.21,
-     "most": "20 N·m",
-     "hold": 1.5
-    },
-    {
-     "t": 6.55,
-     "for": 0.4,
+     "t": "6.55 s",
+     "for": "0.4 s",
      "drive": "os_z",
-     "to": 193.64,
+     "to": "193.64 mm",
      "most": "800 N",
-     "hold": 0.5
+     "hold": "0.5 s"
     },
     {
-     "t": 6.95,
-     "for": 0.5,
+     "t": "6.95 s",
+     "for": "0.5 s",
      "drive": "szczeki",
-     "to": 9.2,
+     "to": "9.2 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 7.45,
-     "for": 2.1,
+     "t": "7.45 s",
+     "for": "2.1 s",
      "drive": "os_z",
-     "to": 261.3,
+     "to": "261.3 mm",
      "most": "800 N",
      "hold": 0.0
     },
     {
-     "t": 7.45,
-     "for": 2.1,
+     "t": "7.45 s",
+     "for": "2.1 s",
      "drive": "plyta",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 7.45,
-     "for": 1.75,
+     "t": "7.45 s",
+     "for": "1.75 s",
      "drive": "szczeki",
-     "to": 1.96,
+     "to": "1.96 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 7.45,
-     "for": 0.05,
+     "t": "7.45 s",
+     "for": "0.05 s",
      "change": "arkusz_r",
      "opacity": 1
     },
     {
-     "t": 7.45,
-     "for": 0.05,
+     "t": "7.45 s",
+     "for": "0.05 s",
      "change": "zaczep_r",
      "opacity": 1
     },
     {
-     "t": 7.45,
-     "for": 0.05,
+     "t": "7.45 s",
+     "for": "0.05 s",
      "change": "wydruk_r",
      "opacity": 1
     },
     {
-     "t": 7.45,
-     "for": 0.05,
+     "t": "7.45 s",
+     "for": "0.05 s",
      "change": "z_drukarki",
      "opacity": 0
     },
     {
-     "t": 8.15,
-     "for": 1.9,
-     "drive": "j1",
-     "to": -16.92,
-     "most": "60 N·m",
-     "hold": 1.5
+     "t": "8.15 s",
+     "for": "1.4 s",
+     "drive": "j3",
+     "to": "-66.81 deg",
+     "most": "20 N·m",
+     "hold": "0.5 s"
     },
     {
-     "t": 9.2,
-     "for": 0.35,
+     "t": "9.2 s",
+     "for": "0.35 s",
      "drive": "szczeki",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 9.55,
-     "for": 1.0,
+     "t": "9.55 s",
+     "for": "0.5 s",
      "drive": "os_z",
-     "to": 252.22,
+     "to": "275.3 mm",
      "most": "800 N",
      "hold": 0
     },
     {
-     "t": 9.55,
-     "for": 2.0,
-     "drive": "posuw",
-     "to": 160.0,
-     "most": "120 N",
-     "hold": 0
-    },
-    {
-     "t": 10.55,
-     "for": 1.0,
-     "drive": "os_z",
-     "to": 235.14,
-     "most": "800 N",
-     "hold": 0
-    },
-    {
-     "t": 11.55,
-     "for": 0.35,
-     "drive": "os_z",
-     "to": 232.25,
-     "most": "800 N",
-     "hold": 0
-    },
-    {
-     "t": 11.55,
-     "for": 1.4,
-     "drive": "j1",
-     "to": -27.96,
-     "most": "60 N·m",
-     "hold": 1.4
-    },
-    {
-     "t": 11.55,
-     "for": 1.4,
+     "t": "9.55 s",
+     "for": "1.1 s",
      "drive": "j2",
-     "to": 142.45,
+     "to": "-62.19 deg",
      "most": "40 N·m",
-     "hold": 1.4
+     "hold": 0
     },
     {
-     "t": 11.55,
-     "for": 1.4,
+     "t": "10.05 s",
+     "for": "2.4 s",
+     "drive": "os_z",
+     "to": "214.17 mm",
+     "most": "800 N",
+     "hold": 0
+    },
+    {
+     "t": "10.05 s",
+     "for": "2.4 s",
+     "drive": "j1",
+     "to": "223.78 deg",
+     "most": "60 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "10.05 s",
+     "for": "2.4 s",
      "drive": "j3",
-     "to": -24.49,
+     "to": "-74.89 deg",
      "most": "20 N·m",
-     "hold": 1.4
+     "hold": "999 s"
     },
     {
-     "t": 11.55,
-     "for": 2.8,
+     "t": "10.05 s",
+     "for": "2.4 s",
      "drive": "posuw",
-     "to": 40.0,
-     "most": "120 N",
-     "hold": 999
-    },
-    {
-     "t": 11.55,
-     "for": 0.35,
-     "drive": "pochylenie",
-     "to": 14.29,
-     "most": "60 N·m",
+     "to": "55.8 mm",
+     "most": "180 N",
      "hold": 0
     },
     {
-     "t": 11.9,
-     "for": 0.35,
+     "t": "10.65 s",
+     "for": "1.8 s",
+     "drive": "j2",
+     "to": "-58.88 deg",
+     "most": "40 N·m",
+     "hold": "999 s"
+    },
+    {
+     "t": "12.45 s",
+     "for": "0.7 s",
      "drive": "os_z",
-     "to": 221.03,
-     "most": "800 N",
-     "hold": 0
-    },
-    {
-     "t": 11.9,
-     "for": 0.35,
-     "drive": "pochylenie",
-     "to": 12.43,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 12.25,
-     "for": 1.05,
-     "drive": "os_z",
-     "to": 173.03,
+     "to": "180.17 mm",
      "most": "800 N",
      "hold": 0.0
     },
     {
-     "t": 12.25,
-     "for": 1.05,
-     "drive": "pochylenie",
-     "to": 4.07,
-     "most": "60 N·m",
-     "hold": 0.0
+     "t": "12.45 s",
+     "for": "1.4 s",
+     "drive": "posuw",
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "999 s"
     },
     {
-     "t": 13.3,
-     "for": 0.7,
-     "drive": "os_z",
-     "to": 152.73,
-     "most": "800 N",
-     "hold": 0
-    },
-    {
-     "t": 13.3,
-     "for": 0.35,
-     "drive": "pochylenie",
-     "to": 1.71,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 13.65,
-     "for": 0.35,
-     "drive": "pochylenie",
-     "to": 0.27,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 14.0,
-     "for": 0.35,
-     "drive": "os_z",
-     "to": 151.0,
-     "most": "800 N",
-     "hold": 999
-    },
-    {
-     "t": 14.0,
-     "for": 3.45,
+     "t": "12.45 s",
+     "for": "1.4 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 14.35,
-     "for": 2.0,
-     "drive": "j1",
-     "to": -32.15,
-     "most": "60 N·m",
-     "hold": 999
-    },
-    {
-     "t": 14.35,
-     "for": 2.0,
-     "drive": "j2",
-     "to": 144.35,
-     "most": "40 N·m",
-     "hold": 999
-    },
-    {
-     "t": 14.35,
-     "for": 2.0,
-     "drive": "j3",
-     "to": -22.21,
-     "most": "20 N·m",
-     "hold": 999
+     "t": "13.15 s",
+     "for": "0.7 s",
+     "drive": "os_z",
+     "to": "151 mm",
+     "most": "800 N",
+     "hold": "999 s"
     }
    ]
   },
   {
    "title": "Odłożenie na półkę",
-   "seconds": 20,
+   "duration": "17 s",
    "expect": [],
    "inputs": [
     "main.l1 = 320 mm",
@@ -608,22 +532,22 @@
    ],
    "joints": {
     "os_x": {
-     "start": -1580.0
+     "start": "-1240 mm"
     },
     "os_z": {
-     "start": 151.0
+     "start": "151 mm"
     },
     "j1": {
-     "start": -32.15
+     "start": "223.78 deg"
     },
     "j2": {
-     "start": 144.35
+     "start": "-58.88 deg"
     },
     "j3": {
-     "start": -22.21
+     "start": "-74.89 deg"
     },
     "posuw": {
-     "start": 40.0
+     "start": "40 mm"
     },
     "pochylenie": {
      "start": 0.0
@@ -644,58 +568,58 @@
    "props": {
     "na_polce": {
      "at": [
-      905,
-      345,
-      978.0
+      "555 mm",
+      "80 mm",
+      "978 mm"
      ],
      "shapes": [
       {
        "box": [
-        254,
-        241,
-        0.6
+        "254 mm",
+        "241 mm",
+        "0.6 mm"
        ],
        "at": [
         0,
-        120.5,
-        0.3
+        "120.5 mm",
+        "0.3 mm"
        ],
        "ghost": true
       },
       {
        "box": [
-        160,
-        33,
-        1
+        "160 mm",
+        "33 mm",
+        "1 mm"
        ],
        "at": [
         0,
-        -5.5,
-        1
+        "-5.5 mm",
+        "1 mm"
        ],
        "ghost": true
       },
       {
        "cylinder": [
-        75,
-        16
+        "75 mm",
+        "16 mm"
        ],
        "at": [
         0,
-        125,
-        8.6
+        "125 mm",
+        "8.6 mm"
        ],
        "ghost": true
       },
       {
        "cylinder": [
-        40,
-        55
+        "40 mm",
+        "55 mm"
        ],
        "at": [
         0,
-        125,
-        28
+        "125 mm",
+        "28 mm"
        ],
        "ghost": true
       }
@@ -709,468 +633,364 @@
    "steps": [
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_x",
-     "to": -1580.0,
-     "most": "400 N",
-     "hold": 1.05,
+     "to": "-1240 mm",
+     "most": "1500 N",
+     "hold": "0.1 s",
      "button": "Start"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_z",
-     "to": 151.0,
+     "to": "151 mm",
      "most": "800 N",
-     "hold": 7.8
+     "hold": "5.2 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j1",
-     "to": -32.15,
+     "to": "223.78 deg",
      "most": "60 N·m",
-     "hold": 6.15
+     "hold": "6.6 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j2",
-     "to": 144.35,
+     "to": "-58.88 deg",
      "most": "40 N·m",
-     "hold": 6.15
+     "hold": "6.6 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j3",
-     "to": -22.21,
+     "to": "-74.89 deg",
      "most": "20 N·m",
-     "hold": 6.15
+     "hold": "6.6 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "posuw",
-     "to": 40.0,
-     "most": "120 N",
-     "hold": 7.8
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "5.2 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 0
+     "hold": "5.2 s"
     },
     {
      "t": 0,
-     "for": 8.35,
-     "drive": "pochylenie",
-     "to": 0.27,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "plyta",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 12.6
+     "hold": "9.5 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "szczeki",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 12.6
+     "hold": "9.5 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_x1",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_h2d",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "arkusz_r",
      "opacity": 1
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "zaczep_r",
      "opacity": 1
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "wydruk_r",
      "opacity": 1
     },
     {
-     "t": 1.25,
-     "for": 4.0,
+     "t": "0.3 s",
+     "for": "4 s",
      "drive": "os_x",
-     "to": 755.0,
-     "most": "400 N",
-     "hold": 999
+     "to": "1095 mm",
+     "most": "1500 N",
+     "hold": "999 s"
     },
     {
-     "t": 6.35,
-     "for": 1.5,
-     "drive": "j1",
-     "to": -27.96,
-     "most": "60 N·m",
-     "hold": 1.55
-    },
-    {
-     "t": 6.35,
-     "for": 1.5,
-     "drive": "j2",
-     "to": 142.45,
-     "most": "40 N·m",
-     "hold": 1.55
-    },
-    {
-     "t": 6.35,
-     "for": 1.5,
-     "drive": "j3",
-     "to": -24.49,
-     "most": "20 N·m",
-     "hold": 1.55
-    },
-    {
-     "t": 8.0,
-     "for": 0.35,
+     "t": "5.4 s",
+     "for": "0.7 s",
      "drive": "os_z",
-     "to": 152.73,
+     "to": "180.17 mm",
      "most": "800 N",
      "hold": 0
     },
     {
-     "t": 8.0,
-     "for": 2.8,
+     "t": "5.4 s",
+     "for": "1.4 s",
      "drive": "posuw",
-     "to": 160.0,
-     "most": "120 N",
-     "hold": 0.0
+     "to": "55.8 mm",
+     "most": "180 N",
+     "hold": 0
     },
     {
-     "t": 8.35,
-     "for": 0.7,
+     "t": "5.4 s",
+     "for": "1.4 s",
+     "drive": "pochylenie",
+     "to": "15 deg",
+     "most": "60 N·m",
+     "hold": "6.85 s"
+    },
+    {
+     "t": "6.1 s",
+     "for": "0.7 s",
      "drive": "os_z",
-     "to": 173.03,
+     "to": "214.17 mm",
      "most": "800 N",
      "hold": 0.0
     },
     {
-     "t": 8.35,
-     "for": 0.35,
-     "drive": "pochylenie",
-     "to": 1.71,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 8.7,
-     "for": 0.35,
-     "drive": "pochylenie",
-     "to": 4.07,
-     "most": "60 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 9.05,
-     "for": 1.05,
+     "t": "6.8 s",
+     "for": "2.4 s",
      "drive": "os_z",
-     "to": 221.03,
+     "to": "275.3 mm",
      "most": "800 N",
      "hold": 0
     },
     {
-     "t": 9.05,
-     "for": 1.05,
-     "drive": "pochylenie",
-     "to": 12.43,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 9.4,
-     "for": 1.4,
+     "t": "6.8 s",
+     "for": "2.4 s",
      "drive": "j1",
-     "to": -16.92,
+     "to": "219.8 deg",
      "most": "60 N·m",
-     "hold": 2.0
+     "hold": 0
     },
     {
-     "t": 9.4,
-     "for": 1.4,
+     "t": "6.8 s",
+     "for": "2.4 s",
      "drive": "j2",
-     "to": 136.13,
+     "to": "-62.99 deg",
      "most": "40 N·m",
-     "hold": 2.0
+     "hold": 0
     },
     {
-     "t": 9.4,
-     "for": 1.4,
+     "t": "6.8 s",
+     "for": "2.4 s",
      "drive": "j3",
-     "to": -29.21,
-     "most": "20 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 10.1,
-     "for": 0.35,
-     "drive": "os_z",
-     "to": 232.25,
-     "most": "800 N",
-     "hold": 0
-    },
-    {
-     "t": 10.1,
-     "for": 0.35,
-     "drive": "pochylenie",
-     "to": 14.29,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 10.45,
-     "for": 0.35,
-     "drive": "os_z",
-     "to": 235.14,
-     "most": "800 N",
-     "hold": 0.0
-    },
-    {
-     "t": 10.45,
-     "for": 0.35,
-     "drive": "pochylenie",
-     "to": 15.0,
-     "most": "60 N·m",
-     "hold": 5.95
-    },
-    {
-     "t": 10.8,
-     "for": 1.0,
-     "drive": "os_z",
-     "to": 252.22,
-     "most": "800 N",
-     "hold": 0
-    },
-    {
-     "t": 10.8,
-     "for": 5.0,
-     "drive": "j3",
-     "to": -28.48,
+     "to": "-66.81 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 10.8,
-     "for": 2.0,
+     "t": "6.8 s",
+     "for": "2.4 s",
      "drive": "posuw",
-     "to": 292,
-     "most": "120 N",
-     "hold": 3.95
+     "to": "292 mm",
+     "most": "180 N",
+     "hold": "4.45 s"
     },
     {
-     "t": 11.8,
-     "for": 1.0,
+     "t": "9.2 s",
+     "for": "0.5 s",
      "drive": "os_z",
-     "to": 261.3,
+     "to": "261.3 mm",
      "most": "800 N",
      "hold": 0
     },
     {
-     "t": 12.8,
-     "for": 2.1,
-     "drive": "os_z",
-     "to": 193.64,
-     "most": "800 N",
-     "hold": 0.5
-    },
-    {
-     "t": 12.8,
-     "for": 1.4,
+     "t": "9.2 s",
+     "for": "3.5 s",
      "drive": "j1",
-     "to": -18.75,
+     "to": "220.5 deg",
      "most": "60 N·m",
      "hold": 0
     },
     {
-     "t": 12.8,
-     "for": 1.4,
+     "t": "9.2 s",
+     "for": "3.5 s",
      "drive": "j2",
-     "to": 137.32,
+     "to": "-62.52 deg",
      "most": "40 N·m",
      "hold": 0
     },
     {
-     "t": 12.8,
-     "for": 2.1,
+     "t": "9.2 s",
+     "for": "3.5 s",
+     "drive": "j3",
+     "to": "-67.98 deg",
+     "most": "20 N·m",
+     "hold": 0
+    },
+    {
+     "t": "9.7 s",
+     "for": "2.1 s",
+     "drive": "os_z",
+     "to": "193.64 mm",
+     "most": "800 N",
+     "hold": "0.5 s"
+    },
+    {
+     "t": "9.7 s",
+     "for": "2.1 s",
      "drive": "plyta",
-     "to": 15.0,
+     "to": "15 deg",
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 12.8,
-     "for": 0.35,
+     "t": "9.7 s",
+     "for": "0.35 s",
      "drive": "szczeki",
-     "to": 1.96,
+     "to": "1.96 deg",
+     "most": "20 N·m",
+     "hold": 0.0
+    },
+    {
+     "t": "10.05 s",
+     "for": "1.75 s",
+     "drive": "szczeki",
+     "to": "9.2 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 13.15,
-     "for": 1.75,
+     "t": "11.8 s",
+     "for": "0.5 s",
      "drive": "szczeki",
-     "to": 9.2,
+     "to": "14.5 deg",
      "most": "20 N·m",
-     "hold": 0
+     "hold": "999 s"
     },
     {
-     "t": 14.2,
-     "for": 1.6,
-     "drive": "j1",
-     "to": -18.99,
-     "most": "60 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 14.2,
-     "for": 1.6,
-     "drive": "j2",
-     "to": 137.47,
-     "most": "40 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 14.9,
-     "for": 0.5,
-     "drive": "szczeki",
-     "to": 14.5,
-     "most": "20 N·m",
-     "hold": 999
-    },
-    {
-     "t": 14.9,
-     "for": 0.05,
+     "t": "11.8 s",
+     "for": "0.05 s",
      "change": "arkusz_r",
      "opacity": 0
     },
     {
-     "t": 14.9,
-     "for": 0.05,
+     "t": "11.8 s",
+     "for": "0.05 s",
      "change": "zaczep_r",
      "opacity": 0
     },
     {
-     "t": 14.9,
-     "for": 0.05,
+     "t": "11.8 s",
+     "for": "0.05 s",
      "change": "wydruk_r",
      "opacity": 0
     },
     {
-     "t": 14.9,
-     "for": 0.05,
+     "t": "11.8 s",
+     "for": "0.05 s",
      "change": "na_polce",
      "opacity": 1
     },
     {
-     "t": 15.4,
-     "for": 0.4,
+     "t": "12.3 s",
+     "for": "0.4 s",
      "drive": "os_z",
-     "to": 190.64,
+     "to": "190.64 mm",
      "most": "800 N",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 15.8,
-     "for": 0.8,
+     "t": "12.7 s",
+     "for": "0.8 s",
      "drive": "j1",
-     "to": -30.42,
+     "to": "223.49 deg",
      "most": "60 N·m",
      "hold": 0.0
     },
     {
-     "t": 15.8,
-     "for": 0.8,
+     "t": "12.7 s",
+     "for": "0.8 s",
      "drive": "j2",
-     "to": 143.6,
+     "to": "-59.34 deg",
      "most": "40 N·m",
      "hold": 0.0
     },
     {
-     "t": 15.8,
-     "for": 0.8,
+     "t": "12.7 s",
+     "for": "0.8 s",
      "drive": "j3",
-     "to": -23.18,
+     "to": "-74.15 deg",
      "most": "20 N·m",
      "hold": 0.0
     },
     {
-     "t": 16.6,
-     "for": 2.3,
+     "t": "13.5 s",
+     "for": "2.3 s",
      "drive": "j1",
-     "to": -31.02,
+     "to": "223.78 deg",
      "most": "60 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 16.6,
-     "for": 2.3,
+     "t": "13.5 s",
+     "for": "2.3 s",
      "drive": "j2",
-     "to": 143.86,
+     "to": "-58.88 deg",
      "most": "40 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 16.6,
-     "for": 2.3,
+     "t": "13.5 s",
+     "for": "2.3 s",
      "drive": "j3",
-     "to": -22.85,
+     "to": "-74.89 deg",
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 16.75,
-     "for": 2.0,
+     "t": "13.65 s",
+     "for": "2 s",
      "drive": "posuw",
-     "to": 40,
-     "most": "120 N",
-     "hold": 999
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "999 s"
     },
     {
-     "t": 16.75,
-     "for": 2.0,
+     "t": "13.65 s",
+     "for": "2 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 999
+     "hold": "999 s"
     }
    ]
   },
   {
    "title": "Czysta płyta z regału do MK4",
-   "seconds": 30,
+   "duration": "30 s",
    "expect": [],
    "inputs": [
     "main.l1 = 320 mm",
@@ -1179,31 +999,31 @@
    ],
    "joints": {
     "os_x": {
-     "start": 755.0
+     "start": "1095 mm"
     },
     "os_z": {
-     "start": 190.64
+     "start": "190.64 mm"
     },
     "j1": {
-     "start": -31.02
+     "start": "223.78 deg"
     },
     "j2": {
-     "start": 143.86
+     "start": "-58.88 deg"
     },
     "j3": {
-     "start": -22.85
+     "start": "-74.89 deg"
     },
     "posuw": {
-     "start": 40
+     "start": "40 mm"
     },
     "pochylenie": {
      "start": 0.0
     },
     "plyta": {
-     "start": 15.0
+     "start": "15 deg"
     },
     "szczeki": {
-     "start": 14.5
+     "start": "14.5 deg"
     },
     "d_x1": {
      "start": 0.0
@@ -1215,58 +1035,58 @@
    "props": {
     "na_polce": {
      "at": [
-      905,
-      345,
-      978.0
+      "555 mm",
+      "80 mm",
+      "978 mm"
      ],
      "shapes": [
       {
        "box": [
-        254,
-        241,
-        0.6
+        "254 mm",
+        "241 mm",
+        "0.6 mm"
        ],
        "at": [
         0,
-        120.5,
-        0.3
+        "120.5 mm",
+        "0.3 mm"
        ],
        "ghost": true
       },
       {
        "box": [
-        160,
-        33,
-        1
+        "160 mm",
+        "33 mm",
+        "1 mm"
        ],
        "at": [
         0,
-        -5.5,
-        1
+        "-5.5 mm",
+        "1 mm"
        ],
        "ghost": true
       },
       {
        "cylinder": [
-        75,
-        16
+        "75 mm",
+        "16 mm"
        ],
        "at": [
         0,
-        125,
-        8.6
+        "125 mm",
+        "8.6 mm"
        ],
        "ghost": true
       },
       {
        "cylinder": [
-        40,
-        55
+        "40 mm",
+        "55 mm"
        ],
        "at": [
         0,
-        125,
-        28
+        "125 mm",
+        "28 mm"
        ],
        "ghost": true
       }
@@ -1277,34 +1097,34 @@
     },
     "nowy": {
      "at": [
-      -1430,
-      345,
-      978.0
+      "-1780 mm",
+      "80 mm",
+      "978 mm"
      ],
      "shapes": [
       {
        "box": [
-        254,
-        241,
-        0.6
+        "254 mm",
+        "241 mm",
+        "0.6 mm"
        ],
        "at": [
         0,
-        120.5,
-        0.3
+        "120.5 mm",
+        "0.3 mm"
        ],
        "ghost": true
       },
       {
        "box": [
-        160,
-        33,
-        1
+        "160 mm",
+        "33 mm",
+        "1 mm"
        ],
        "at": [
         0,
-        -5.5,
-        1
+        "-5.5 mm",
+        "1 mm"
        ],
        "ghost": true
       }
@@ -1318,726 +1138,574 @@
    "steps": [
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_x",
-     "to": 755.0,
-     "most": "400 N",
-     "hold": 0.1,
+     "to": "1095 mm",
+     "most": "1500 N",
+     "hold": "0.1 s",
      "button": "Start"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_z",
-     "to": 190.64,
+     "to": "190.64 mm",
      "most": "800 N",
-     "hold": 0.1
+     "hold": "0.1 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j1",
-     "to": -31.02,
+     "to": "223.78 deg",
      "most": "60 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 2.5,
+     "for": "5.26 s",
      "drive": "j1",
-     "to": -33.48,
+     "to": "223.44 deg",
      "most": "60 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j2",
-     "to": 143.86,
+     "to": "-58.88 deg",
      "most": "40 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 2.5,
+     "for": "5.26 s",
      "drive": "j2",
-     "to": 140.17,
+     "to": "-59.41 deg",
      "most": "40 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j3",
-     "to": -22.85,
+     "to": "-74.89 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 2.5,
+     "for": "5.26 s",
      "drive": "j3",
-     "to": -16.69,
+     "to": "-74.04 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "posuw",
-     "to": 40,
-     "most": "120 N",
-     "hold": 2.45
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "2.58 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 2.45
+     "hold": "2.58 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "plyta",
-     "to": 15.0,
+     "to": "15 deg",
      "most": "20 N·m",
-     "hold": 0.1
+     "hold": "0.1 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "szczeki",
-     "to": 14.5,
+     "to": "14.5 deg",
      "most": "20 N·m",
-     "hold": 6.01
+     "hold": "6.32 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_x1",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_h2d",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "arkusz_r",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "zaczep_r",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "wydruk_r",
      "opacity": 0
     },
     {
-     "t": 0.3,
-     "for": 2.2,
+     "t": "0.3 s",
+     "for": "2.33 s",
      "drive": "os_x",
-     "to": -25.0,
-     "most": "400 N",
-     "hold": 9.97
+     "to": "340 mm",
+     "most": "1500 N",
+     "hold": "11.77 s"
     },
     {
-     "t": 0.3,
-     "for": 2.2,
+     "t": "0.3 s",
+     "for": "2.33 s",
      "drive": "os_z",
-     "to": 208.92,
+     "to": "208.92 mm",
      "most": "800 N",
-     "hold": 0
+     "hold": "3.52 s"
     },
     {
-     "t": 0.3,
-     "for": 2.2,
+     "t": "0.3 s",
+     "for": "2.33 s",
      "drive": "plyta",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 21.05
+     "hold": "20.55 s"
     },
     {
-     "t": 2.5,
-     "for": 5.91,
-     "drive": "os_z",
-     "to": 211.92,
-     "most": "800 N",
-     "hold": 0
-    },
-    {
-     "t": 2.5,
-     "for": 2.5,
-     "drive": "j1",
-     "to": -32.69,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 2.5,
-     "for": 2.5,
-     "drive": "j2",
-     "to": 139.83,
-     "most": "40 N·m",
-     "hold": 0
-    },
-    {
-     "t": 2.5,
-     "for": 2.5,
-     "drive": "j3",
-     "to": -17.14,
-     "most": "20 N·m",
-     "hold": 0
-    },
-    {
-     "t": 2.65,
-     "for": 2.2,
+     "t": "2.78 s",
+     "for": "2.33 s",
      "drive": "posuw",
-     "to": 292,
-     "most": "120 N",
-     "hold": 1.8
+     "to": "292 mm",
+     "most": "180 N",
+     "hold": "1.88 s"
     },
     {
-     "t": 2.65,
-     "for": 2.2,
+     "t": "2.78 s",
+     "for": "2.33 s",
      "drive": "pochylenie",
-     "to": 15.0,
+     "to": "15 deg",
      "most": "60 N·m",
-     "hold": 5.15
+     "hold": "5.79 s"
     },
     {
-     "t": 5.0,
-     "for": 0.7,
+     "t": "5.26 s",
+     "for": "0.75 s",
      "drive": "j1",
-     "to": -21.56,
+     "to": "220.44 deg",
      "most": "60 N·m",
-     "hold": 2.71
+     "hold": "2.84 s"
     },
     {
-     "t": 5.0,
-     "for": 0.7,
+     "t": "5.26 s",
+     "for": "0.75 s",
      "drive": "j2",
-     "to": 134.09,
+     "to": "-62.56 deg",
      "most": "40 N·m",
-     "hold": 2.71
+     "hold": "2.84 s"
     },
     {
-     "t": 5.0,
-     "for": 0.7,
+     "t": "5.26 s",
+     "for": "0.75 s",
      "drive": "j3",
-     "to": -22.53,
+     "to": "-67.87 deg",
      "most": "20 N·m",
-     "hold": 2.71
+     "hold": "2.84 s"
     },
     {
-     "t": 6.21,
-     "for": 0.44,
+     "t": "6.15 s",
+     "for": "0.37 s",
+     "drive": "os_z",
+     "to": "211.92 mm",
+     "most": "800 N",
+     "hold": "2.33 s"
+    },
+    {
+     "t": "6.52 s",
+     "for": "0.47 s",
      "drive": "szczeki",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 16.9
+     "hold": "16.19 s"
     },
     {
-     "t": 6.65,
-     "for": 1.76,
+     "t": "6.99 s",
+     "for": "1.86 s",
      "drive": "posuw",
-     "to": 160.0,
-     "most": "120 N",
-     "hold": 1.59
+     "to": "55.8 mm",
+     "most": "180 N",
+     "hold": "2.05 s"
     },
     {
-     "t": 6.65,
-     "for": 0.05,
+     "t": "6.99 s",
+     "for": "0.05 s",
      "change": "arkusz_r",
      "opacity": 1
     },
     {
-     "t": 6.65,
-     "for": 0.05,
+     "t": "6.99 s",
+     "for": "0.05 s",
      "change": "zaczep_r",
      "opacity": 1
     },
     {
-     "t": 6.65,
-     "for": 0.05,
+     "t": "6.99 s",
+     "for": "0.05 s",
      "change": "arkusz_r1",
      "opacity": 0
     },
     {
-     "t": 6.65,
-     "for": 0.05,
+     "t": "6.99 s",
+     "for": "0.05 s",
      "change": "zaczep_r1",
      "opacity": 0
     },
     {
-     "t": 8.41,
-     "for": 1.59,
+     "t": "8.85 s",
+     "for": "1.68 s",
      "drive": "os_z",
-     "to": 243.24,
+     "to": "216.27 mm",
      "most": "800 N",
-     "hold": 3.32
+     "hold": "3.87 s"
     },
     {
-     "t": 8.41,
-     "for": 1.06,
+     "t": "8.85 s",
+     "for": "1.68 s",
      "drive": "j1",
-     "to": -41.88,
+     "to": "221.62 deg",
      "most": "60 N·m",
-     "hold": 0.0
+     "hold": 0
     },
     {
-     "t": 8.41,
-     "for": 1.06,
+     "t": "8.85 s",
+     "for": "1.68 s",
      "drive": "j2",
-     "to": 143.28,
+     "to": "-61.58 deg",
      "most": "40 N·m",
-     "hold": 0.0
+     "hold": 0
     },
     {
-     "t": 8.41,
-     "for": 0.53,
+     "t": "8.85 s",
+     "for": "1.68 s",
      "drive": "j3",
-     "to": -18.02,
+     "to": "-70.03 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 8.94,
-     "for": 0.53,
-     "drive": "j3",
-     "to": -11.4,
-     "most": "20 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 9.47,
-     "for": 0.53,
+     "t": "10.53 s",
+     "for": "0.37 s",
      "drive": "j1",
-     "to": -53.92,
+     "to": "223.78 deg",
      "most": "60 N·m",
-     "hold": 2.47
+     "hold": "9.58 s"
     },
     {
-     "t": 9.47,
-     "for": 0.53,
+     "t": "10.53 s",
+     "for": "0.37 s",
      "drive": "j2",
-     "to": 146.33,
+     "to": "-58.88 deg",
      "most": "40 N·m",
-     "hold": 2.47
+     "hold": "9.58 s"
     },
     {
-     "t": 9.47,
-     "for": 0.53,
+     "t": "10.53 s",
+     "for": "0.37 s",
      "drive": "j3",
-     "to": -2.41,
+     "to": "-74.89 deg",
      "most": "20 N·m",
-     "hold": 2.47
+     "hold": "9.58 s"
     },
     {
-     "t": 10.0,
-     "for": 2.47,
+     "t": "10.9 s",
+     "for": "2.61 s",
      "drive": "posuw",
-     "to": 40.0,
-     "most": "120 N",
-     "hold": 6.85
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "5.67 s"
     },
     {
-     "t": 10.0,
-     "for": 0.62,
-     "drive": "pochylenie",
-     "to": 12.43,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 10.62,
-     "for": 1.23,
-     "drive": "pochylenie",
-     "to": 1.71,
-     "most": "60 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 11.85,
-     "for": 0.62,
+     "t": "10.9 s",
+     "for": "2.61 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 0.0
+     "hold": "5.67 s"
     },
     {
-     "t": 12.47,
-     "for": 0.7,
+     "t": "14.4 s",
+     "for": "3.73 s",
      "drive": "os_x",
-     "to": 0.0,
-     "most": "400 N",
-     "hold": 0.15
+     "to": "-1240 mm",
+     "most": "1500 N",
+     "hold": "999 s"
     },
     {
-     "t": 12.47,
-     "for": 0.7,
-     "drive": "j1",
-     "to": -32.15,
-     "most": "60 N·m",
-     "hold": 4.68
-    },
-    {
-     "t": 12.47,
-     "for": 0.7,
-     "drive": "j2",
-     "to": 144.35,
-     "most": "40 N·m",
-     "hold": 4.68
-    },
-    {
-     "t": 12.47,
-     "for": 0.7,
-     "drive": "j3",
-     "to": -22.21,
-     "most": "20 N·m",
-     "hold": 4.68
-    },
-    {
-     "t": 12.47,
-     "for": 7.16,
-     "drive": "pochylenie",
-     "to": 0.27,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 13.32,
-     "for": 3.52,
-     "drive": "os_x",
-     "to": -1580.0,
-     "most": "400 N",
-     "hold": 999
-    },
-    {
-     "t": 13.32,
-     "for": 3.52,
+     "t": "14.4 s",
+     "for": "3.73 s",
      "drive": "os_z",
-     "to": 151.0,
+     "to": "151 mm",
      "most": "800 N",
-     "hold": 2.48
+     "hold": "1.05 s"
     },
     {
-     "t": 17.85,
-     "for": 1.32,
-     "drive": "j1",
-     "to": -27.96,
-     "most": "60 N·m",
-     "hold": 1.39
-    },
-    {
-     "t": 17.85,
-     "for": 1.32,
-     "drive": "j2",
-     "to": 142.45,
-     "most": "40 N·m",
-     "hold": 1.39
-    },
-    {
-     "t": 17.85,
-     "for": 1.32,
-     "drive": "j3",
-     "to": -24.49,
-     "most": "20 N·m",
-     "hold": 1.39
-    },
-    {
-     "t": 19.32,
-     "for": 0.31,
+     "t": "19.18 s",
+     "for": "0.65 s",
      "drive": "os_z",
-     "to": 152.73,
+     "to": "180.17 mm",
      "most": "800 N",
      "hold": 0
     },
     {
-     "t": 19.32,
-     "for": 2.47,
+     "t": "19.18 s",
+     "for": "1.3 s",
      "drive": "posuw",
-     "to": 160.0,
-     "most": "120 N",
-     "hold": 0
+     "to": "55.8 mm",
+     "most": "180 N",
+     "hold": 0.0
     },
     {
-     "t": 19.63,
-     "for": 0.62,
+     "t": "19.18 s",
+     "for": "1.3 s",
+     "drive": "pochylenie",
+     "to": "15 deg",
+     "most": "60 N·m",
+     "hold": "6.39 s"
+    },
+    {
+     "t": "19.83 s",
+     "for": "0.65 s",
      "drive": "os_z",
-     "to": 173.03,
+     "to": "214.17 mm",
      "most": "800 N",
      "hold": 0.0
     },
     {
-     "t": 19.63,
-     "for": 0.62,
-     "drive": "pochylenie",
-     "to": 4.07,
-     "most": "60 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 20.25,
-     "for": 0.93,
+     "t": "20.48 s",
+     "for": "2.24 s",
      "drive": "os_z",
-     "to": 221.03,
+     "to": "275.3 mm",
      "most": "800 N",
      "hold": 0
     },
     {
-     "t": 20.25,
-     "for": 0.93,
-     "drive": "pochylenie",
-     "to": 12.43,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 20.56,
-     "for": 1.23,
+     "t": "20.48 s",
+     "for": "2.24 s",
      "drive": "j1",
-     "to": -16.92,
+     "to": "219.8 deg",
      "most": "60 N·m",
-     "hold": 1.76
-    },
-    {
-     "t": 20.56,
-     "for": 1.23,
-     "drive": "j2",
-     "to": 136.13,
-     "most": "40 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 20.56,
-     "for": 1.23,
-     "drive": "j3",
-     "to": -29.21,
-     "most": "20 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 21.17,
-     "for": 0.31,
-     "drive": "os_z",
-     "to": 232.25,
-     "most": "800 N",
      "hold": 0
     },
     {
-     "t": 21.17,
-     "for": 0.62,
-     "drive": "pochylenie",
-     "to": 15.0,
-     "most": "60 N·m",
-     "hold": 5.26
-    },
-    {
-     "t": 21.48,
-     "for": 0.31,
-     "drive": "os_z",
-     "to": 235.14,
-     "most": "800 N",
+     "t": "20.48 s",
+     "for": "2.24 s",
+     "drive": "j2",
+     "to": "-62.99 deg",
+     "most": "40 N·m",
      "hold": 0
     },
     {
-     "t": 21.79,
-     "for": 0.88,
-     "drive": "os_z",
-     "to": 252.22,
-     "most": "800 N",
-     "hold": 0.0
-    },
-    {
-     "t": 21.79,
-     "for": 4.4,
-     "drive": "j2",
-     "to": 137.47,
-     "most": "40 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 21.79,
-     "for": 4.4,
+     "t": "20.48 s",
+     "for": "2.24 s",
      "drive": "j3",
-     "to": -28.48,
+     "to": "-66.81 deg",
      "most": "20 N·m",
-     "hold": 0.0
+     "hold": 0
     },
     {
-     "t": 21.79,
-     "for": 1.76,
+     "t": "20.48 s",
+     "for": "2.24 s",
      "drive": "posuw",
-     "to": 292,
-     "most": "120 N",
-     "hold": 3.5
+     "to": "292 mm",
+     "most": "180 N",
+     "hold": "4.15 s"
     },
     {
-     "t": 22.67,
-     "for": 0.88,
+     "t": "22.71 s",
+     "for": "0.47 s",
      "drive": "os_z",
-     "to": 261.3,
+     "to": "261.3 mm",
      "most": "800 N",
      "hold": 0
     },
     {
-     "t": 23.55,
-     "for": 1.85,
-     "drive": "os_z",
-     "to": 193.64,
-     "most": "800 N",
-     "hold": 0
-    },
-    {
-     "t": 23.55,
-     "for": 1.23,
+     "t": "22.71 s",
+     "for": "3.26 s",
      "drive": "j1",
-     "to": -18.75,
+     "to": "220.5 deg",
      "most": "60 N·m",
-     "hold": 0.0
+     "hold": 0
     },
     {
-     "t": 23.55,
-     "for": 1.85,
+     "t": "22.71 s",
+     "for": "3.26 s",
+     "drive": "j2",
+     "to": "-62.52 deg",
+     "most": "40 N·m",
+     "hold": 0
+    },
+    {
+     "t": "22.71 s",
+     "for": "3.26 s",
+     "drive": "j3",
+     "to": "-67.98 deg",
+     "most": "20 N·m",
+     "hold": 0
+    },
+    {
+     "t": "23.18 s",
+     "for": "1.96 s",
+     "drive": "os_z",
+     "to": "193.64 mm",
+     "most": "800 N",
+     "hold": "0.46 s"
+    },
+    {
+     "t": "23.18 s",
+     "for": "1.96 s",
      "drive": "plyta",
-     "to": 15.0,
+     "to": "15 deg",
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 23.55,
-     "for": 1.85,
+     "t": "23.18 s",
+     "for": "0.33 s",
      "drive": "szczeki",
-     "to": 9.2,
+     "to": "1.96 deg",
+     "most": "20 N·m",
+     "hold": 0.0
+    },
+    {
+     "t": "23.51 s",
+     "for": "1.63 s",
+     "drive": "szczeki",
+     "to": "9.2 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 24.78,
-     "for": 1.41,
-     "drive": "j1",
-     "to": -18.99,
-     "most": "60 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 25.4,
-     "for": 0.79,
-     "drive": "os_z",
-     "to": 190.64,
-     "most": "800 N",
-     "hold": 999
-    },
-    {
-     "t": 25.4,
-     "for": 0.44,
+     "t": "25.14 s",
+     "for": "0.47 s",
      "drive": "szczeki",
-     "to": 14.5,
+     "to": "14.5 deg",
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 25.4,
-     "for": 0.05,
+     "t": "25.14 s",
+     "for": "0.05 s",
      "change": "arkusz_r",
      "opacity": 0
     },
     {
-     "t": 25.4,
-     "for": 0.05,
+     "t": "25.14 s",
+     "for": "0.05 s",
      "change": "zaczep_r",
      "opacity": 0
     },
     {
-     "t": 25.4,
-     "for": 0.05,
+     "t": "25.14 s",
+     "for": "0.05 s",
      "change": "nowy",
      "opacity": 1
     },
     {
-     "t": 26.19,
-     "for": 0.7,
+     "t": "25.6 s",
+     "for": "0.37 s",
+     "drive": "os_z",
+     "to": "190.64 mm",
+     "most": "800 N",
+     "hold": "999 s"
+    },
+    {
+     "t": "25.97 s",
+     "for": "0.75 s",
      "drive": "j1",
-     "to": -30.42,
+     "to": "223.49 deg",
      "most": "60 N·m",
-     "hold": 0.01
+     "hold": 0
     },
     {
-     "t": 26.19,
-     "for": 0.7,
+     "t": "25.97 s",
+     "for": "0.75 s",
      "drive": "j2",
-     "to": 143.6,
+     "to": "-59.34 deg",
      "most": "40 N·m",
-     "hold": 0.01
+     "hold": 0
     },
     {
-     "t": 26.19,
-     "for": 0.7,
+     "t": "25.97 s",
+     "for": "0.75 s",
      "drive": "j3",
-     "to": -23.18,
+     "to": "-74.15 deg",
      "most": "20 N·m",
-     "hold": 0.01
+     "hold": 0
     },
     {
-     "t": 26.9,
-     "for": 2.06,
+     "t": "26.72 s",
+     "for": "2.16 s",
      "drive": "j1",
-     "to": -31.02,
+     "to": "223.78 deg",
      "most": "60 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 26.9,
-     "for": 2.06,
+     "t": "26.72 s",
+     "for": "2.16 s",
      "drive": "j2",
-     "to": 143.86,
+     "to": "-58.88 deg",
      "most": "40 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 26.9,
-     "for": 2.06,
+     "t": "26.72 s",
+     "for": "2.16 s",
      "drive": "j3",
-     "to": -22.85,
+     "to": "-74.89 deg",
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
-     "t": 27.05,
-     "for": 1.76,
+     "t": "26.87 s",
+     "for": "1.86 s",
      "drive": "posuw",
-     "to": 40,
-     "most": "120 N",
-     "hold": 999
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "999 s"
     },
     {
-     "t": 27.05,
-     "for": 1.76,
+     "t": "26.87 s",
+     "for": "1.86 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 999
+     "hold": "999 s"
     }
    ]
   },
   {
    "title": "Otwarcie drzwi X1",
-   "seconds": 22,
+   "duration": "12 s",
    "expect": [],
    "inputs": [
     "main.l1 = 320 mm",
@@ -2046,22 +1714,22 @@
    ],
    "joints": {
     "os_x": {
-     "start": -1030.0
+     "start": "-690 mm"
     },
     "os_z": {
-     "start": 299.0
+     "start": "299 mm"
     },
     "j1": {
-     "start": -35.64
+     "start": "224.63 deg"
     },
     "j2": {
-     "start": 145.76
+     "start": "-57.24 deg"
     },
     "j3": {
-     "start": -20.11
+     "start": "-77.4 deg"
     },
     "posuw": {
-     "start": 40
+     "start": "40 mm"
     },
     "pochylenie": {
      "start": 0.0
@@ -2083,684 +1751,516 @@
    "steps": [
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_x",
-     "to": -1030.0,
-     "most": "400 N",
-     "hold": 0.1,
+     "to": "-690 mm",
+     "most": "1500 N",
+     "hold": "0.1 s",
      "button": "Start"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_z",
-     "to": 299.0,
+     "to": "299 mm",
      "most": "800 N",
-     "hold": 6.4
+     "hold": "1.75 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j1",
-     "to": -35.64,
+     "to": "224.63 deg",
      "most": "60 N·m",
-     "hold": 0.1
-    },
-    {
-     "t": 0,
-     "for": 0.2,
-     "drive": "j2",
-     "to": 145.76,
-     "most": "40 N·m",
      "hold": 0
     },
     {
      "t": 0,
-     "for": 1.85,
-     "drive": "j2",
-     "to": 143.5,
-     "most": "40 N·m",
-     "hold": 0
+     "for": "1.8 s",
+     "drive": "j1",
+     "to": "222.66 deg",
+     "most": "60 N·m",
+     "hold": "0.75 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
+     "drive": "j2",
+     "to": "-57.24 deg",
+     "most": "40 N·m",
+     "hold": "0.1 s"
+    },
+    {
+     "t": 0,
+     "for": "0.2 s",
      "drive": "j3",
-     "to": -20.11,
+     "to": "-77.4 deg",
      "most": "20 N·m",
-     "hold": 0.1
+     "hold": "0.1 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "posuw",
-     "to": 40,
-     "most": "120 N",
-     "hold": 999
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "plyta",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "szczeki",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_x1",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 7.0
+     "hold": "2.35 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_h2d",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "arkusz_r",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "zaczep_r",
      "opacity": 0
     },
     {
      "t": 0,
-     "for": 0.05,
+     "for": "0.05 s",
      "change": "wydruk_r",
      "opacity": 0
     },
     {
-     "t": 0.3,
-     "for": 1.4,
+     "t": "0.3 s",
+     "for": "1.5 s",
      "drive": "os_x",
-     "to": -901.0,
-     "most": "400 N",
-     "hold": 0.15
+     "to": "-586 mm",
+     "most": "1500 N",
+     "hold": "0.75 s"
     },
     {
-     "t": 0.3,
-     "for": 1.4,
-     "drive": "j1",
-     "to": -42.0,
-     "most": "60 N·m",
-     "hold": 0.15
-    },
-    {
-     "t": 0.3,
-     "for": 1.4,
-     "drive": "j3",
-     "to": -29.0,
-     "most": "20 N·m",
-     "hold": 0.15
-    },
-    {
-     "t": 1.85,
-     "for": 1.4,
-     "drive": "os_x",
-     "to": -990.7,
-     "most": "400 N",
-     "hold": 0.15
-    },
-    {
-     "t": 1.85,
-     "for": 1.4,
-     "drive": "j1",
-     "to": 3.2,
-     "most": "60 N·m",
-     "hold": 0.15
-    },
-    {
-     "t": 1.85,
-     "for": 1.4,
+     "t": "0.3 s",
+     "for": "1.5 s",
      "drive": "j2",
-     "to": 18.5,
+     "to": "-60.46 deg",
      "most": "40 N·m",
-     "hold": 0.15
+     "hold": "0.75 s"
     },
     {
-     "t": 1.85,
-     "for": 1.4,
+     "t": "0.3 s",
+     "for": "1.5 s",
      "drive": "j3",
-     "to": 25.2,
+     "to": "-72.2 deg",
      "most": "20 N·m",
-     "hold": 0.15
+     "hold": "0.75 s"
     },
     {
-     "t": 3.4,
-     "for": 1.4,
-     "drive": "os_x",
-     "to": -1176.0,
-     "most": "400 N",
-     "hold": 0.15
-    },
-    {
-     "t": 3.4,
-     "for": 1.4,
-     "drive": "j1",
-     "to": 69.7,
-     "most": "60 N·m",
-     "hold": 0.15
-    },
-    {
-     "t": 3.4,
-     "for": 1.4,
-     "drive": "j2",
-     "to": -92.2,
-     "most": "40 N·m",
-     "hold": 0
-    },
-    {
-     "t": 3.4,
-     "for": 1.4,
-     "drive": "j3",
-     "to": 78.5,
-     "most": "20 N·m",
-     "hold": 0.15
-    },
-    {
-     "t": 4.8,
-     "for": 2.4,
-     "drive": "j2",
-     "to": -92.7,
-     "most": "40 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 4.95,
-     "for": 1.4,
-     "drive": "os_x",
-     "to": -1136.0,
-     "most": "400 N",
-     "hold": 0.85
-    },
-    {
-     "t": 4.95,
-     "for": 1.4,
-     "drive": "j1",
-     "to": 81.8,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 4.95,
-     "for": 1.4,
-     "drive": "j3",
-     "to": 100.9,
-     "most": "20 N·m",
-     "hold": 0
-    },
-    {
-     "t": 6.35,
-     "for": 0.85,
-     "drive": "j1",
-     "to": 81.77,
-     "most": "60 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 6.35,
-     "for": 0.85,
-     "drive": "j3",
-     "to": 100.94,
-     "most": "20 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 6.6,
-     "for": 0.6,
+     "t": "1.95 s",
+     "for": "0.6 s",
      "drive": "os_z",
-     "to": 274.0,
+     "to": "274 mm",
      "most": "800 N",
-     "hold": 3.5
+     "hold": "4.8 s"
     },
     {
-     "t": 7.2,
-     "for": 0.35,
+     "t": "2.55 s",
+     "for": "0.3 s",
      "drive": "os_x",
-     "to": -1142.56,
-     "most": "400 N",
-     "hold": 0
+     "to": "-555.77 mm",
+     "most": "1500 N",
+     "hold": 0.0
     },
     {
-     "t": 7.2,
-     "for": 0.35,
+     "t": "2.55 s",
+     "for": "0.3 s",
      "drive": "j1",
-     "to": 79.27,
+     "to": "225.08 deg",
      "most": "60 N·m",
-     "hold": 0
+     "hold": 0.0
     },
     {
-     "t": 7.2,
-     "for": 0.35,
+     "t": "2.55 s",
+     "for": "0.3 s",
      "drive": "j2",
-     "to": -99.42,
+     "to": "-56.15 deg",
      "most": "40 N·m",
-     "hold": 0
+     "hold": 0.0
     },
     {
-     "t": 7.2,
-     "for": 1.05,
+     "t": "2.55 s",
+     "for": "0.9 s",
      "drive": "j3",
-     "to": 127.75,
+     "to": "-74.34 deg",
      "most": "20 N·m",
-     "hold": 0
+     "hold": 0.0
     },
     {
-     "t": 7.2,
-     "for": 3.5,
+     "t": "2.55 s",
+     "for": "4.8 s",
      "drive": "d_x1",
-     "to": 80.0,
+     "to": "95 deg",
      "most": "20 N·m",
-     "hold": 4.45
+     "hold": "999 s"
     },
     {
-     "t": 7.55,
-     "for": 0.35,
+     "t": "2.85 s",
+     "for": "0.3 s",
      "drive": "os_x",
-     "to": -1156.28,
-     "most": "400 N",
-     "hold": 0.0
-    },
-    {
-     "t": 7.55,
-     "for": 0.35,
-     "drive": "j1",
-     "to": 75.42,
-     "most": "60 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 7.55,
-     "for": 0.35,
-     "drive": "j2",
-     "to": -104.58,
-     "most": "40 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 7.9,
-     "for": 0.35,
-     "drive": "os_x",
-     "to": -1176.88,
-     "most": "400 N",
+     "to": "-528.9 mm",
+     "most": "1500 N",
      "hold": 0
     },
     {
-     "t": 7.9,
-     "for": 0.35,
+     "t": "2.85 s",
+     "for": "0.9 s",
      "drive": "j1",
-     "to": 70.47,
+     "to": "227.79 deg",
      "most": "60 N·m",
      "hold": 0
     },
     {
-     "t": 7.9,
-     "for": 0.35,
+     "t": "2.85 s",
+     "for": "0.6 s",
      "drive": "j2",
-     "to": -108.22,
+     "to": "-44.35 deg",
      "most": "40 N·m",
-     "hold": 0
-    },
-    {
-     "t": 8.25,
-     "for": 0.35,
-     "drive": "os_x",
-     "to": -1203.96,
-     "most": "400 N",
-     "hold": 0
-    },
-    {
-     "t": 8.25,
-     "for": 1.05,
-     "drive": "j1",
-     "to": 53.35,
-     "most": "60 N·m",
      "hold": 0.0
     },
     {
-     "t": 8.25,
-     "for": 0.35,
-     "drive": "j2",
-     "to": -110.43,
-     "most": "40 N·m",
+     "t": "3.15 s",
+     "for": "0.3 s",
+     "drive": "os_x",
+     "to": "-505.7 mm",
+     "most": "1500 N",
+     "hold": 0.0
+    },
+    {
+     "t": "3.45 s",
+     "for": "0.3 s",
+     "drive": "os_x",
+     "to": "-493.82 mm",
+     "most": "1500 N",
      "hold": 0
     },
     {
-     "t": 8.25,
-     "for": 0.7,
+     "t": "3.45 s",
+     "for": "0.3 s",
+     "drive": "j2",
+     "to": "-40.73 deg",
+     "most": "40 N·m",
+     "hold": "3 s"
+    },
+    {
+     "t": "3.45 s",
+     "for": "0.3 s",
      "drive": "j3",
-     "to": 142.45,
+     "to": "-73.31 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 8.6,
-     "for": 0.35,
+     "t": "3.75 s",
+     "for": "0.3 s",
      "drive": "os_x",
-     "to": -1237.0,
-     "most": "400 N",
+     "to": "-493.36 mm",
+     "most": "1500 N",
      "hold": 0
     },
     {
-     "t": 8.6,
-     "for": 0.35,
-     "drive": "j2",
-     "to": -111.42,
-     "most": "40 N·m",
-     "hold": 0
-    },
-    {
-     "t": 8.95,
-     "for": 0.35,
-     "drive": "os_x",
-     "to": -1275.35,
-     "most": "400 N",
-     "hold": 0.0
-    },
-    {
-     "t": 8.95,
-     "for": 0.35,
-     "drive": "j2",
-     "to": -111.47,
-     "most": "40 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 8.95,
-     "for": 0.35,
-     "drive": "j3",
-     "to": 148.12,
-     "most": "20 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 9.3,
-     "for": 0.35,
-     "drive": "os_x",
-     "to": -1318.27,
-     "most": "400 N",
-     "hold": 0
-    },
-    {
-     "t": 9.3,
-     "for": 0.7,
+     "t": "3.75 s",
+     "for": "0.6 s",
      "drive": "j1",
-     "to": 44.32,
+     "to": "233.04 deg",
      "most": "60 N·m",
      "hold": 0
     },
     {
-     "t": 9.3,
-     "for": 1.4,
+     "t": "3.75 s",
+     "for": "0.3 s",
+     "drive": "j3",
+     "to": "-70.28 deg",
+     "most": "20 N·m",
+     "hold": 0
+    },
+    {
+     "t": "4.05 s",
+     "for": "0.6 s",
+     "drive": "os_x",
+     "to": "-498.75 mm",
+     "most": "1500 N",
+     "hold": 0.0
+    },
+    {
+     "t": "4.05 s",
+     "for": "0.6 s",
+     "drive": "j3",
+     "to": "-62.47 deg",
+     "most": "20 N·m",
+     "hold": 0.0
+    },
+    {
+     "t": "4.35 s",
+     "for": "0.3 s",
+     "drive": "j1",
+     "to": "234.76 deg",
+     "most": "60 N·m",
+     "hold": 0.0
+    },
+    {
+     "t": "4.65 s",
+     "for": "1.2 s",
+     "drive": "os_x",
+     "to": "-516.27 mm",
+     "most": "1500 N",
+     "hold": 0
+    },
+    {
+     "t": "4.65 s",
+     "for": "0.6 s",
+     "drive": "j1",
+     "to": "236.12 deg",
+     "most": "60 N·m",
+     "hold": 0
+    },
+    {
+     "t": "4.65 s",
+     "for": "0.3 s",
+     "drive": "j3",
+     "to": "-57.57 deg",
+     "most": "20 N·m",
+     "hold": 0
+    },
+    {
+     "t": "4.95 s",
+     "for": "0.3 s",
+     "drive": "j3",
+     "to": "-51.95 deg",
+     "most": "20 N·m",
+     "hold": 0
+    },
+    {
+     "t": "5.25 s",
+     "for": "0.6 s",
+     "drive": "j1",
+     "to": "234.58 deg",
+     "most": "60 N·m",
+     "hold": 0
+    },
+    {
+     "t": "5.25 s",
+     "for": "0.6 s",
+     "drive": "j3",
+     "to": "-38.54 deg",
+     "most": "20 N·m",
+     "hold": 0
+    },
+    {
+     "t": "5.85 s",
+     "for": "0.6 s",
+     "drive": "os_x",
+     "to": "-527.96 mm",
+     "most": "1500 N",
+     "hold": 0.0
+    },
+    {
+     "t": "5.85 s",
+     "for": "0.3 s",
+     "drive": "j1",
+     "to": "232.77 deg",
+     "most": "60 N·m",
+     "hold": 0.0
+    },
+    {
+     "t": "5.85 s",
+     "for": "0.3 s",
+     "drive": "j3",
+     "to": "-30.79 deg",
+     "most": "20 N·m",
+     "hold": 0.0
+    },
+    {
+     "t": "6.15 s",
+     "for": "0.6 s",
+     "drive": "j1",
+     "to": "227.37 deg",
+     "most": "60 N·m",
+     "hold": 0
+    },
+    {
+     "t": "6.15 s",
+     "for": "0.6 s",
+     "drive": "j3",
+     "to": "-13.52 deg",
+     "most": "20 N·m",
+     "hold": 0
+    },
+    {
+     "t": "6.45 s",
+     "for": "0.3 s",
+     "drive": "os_x",
+     "to": "-536.63 mm",
+     "most": "1500 N",
+     "hold": 0
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.3 s",
+     "drive": "os_x",
+     "to": "-558.39 mm",
+     "most": "1500 N",
+     "hold": 0
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.3 s",
+     "drive": "j1",
+     "to": "226.55 deg",
+     "most": "60 N·m",
+     "hold": 0
+    },
+    {
+     "t": "6.75 s",
+     "for": "0.3 s",
      "drive": "j2",
-     "to": -108.85,
+     "to": "-45.23 deg",
      "most": "40 N·m",
-     "hold": 0.6
+     "hold": 0
     },
     {
-     "t": 9.3,
-     "for": 0.35,
+     "t": "6.75 s",
+     "for": "0.3 s",
      "drive": "j3",
-     "to": 152.56,
+     "to": "-2.25 deg",
      "most": "20 N·m",
      "hold": 0
     },
     {
-     "t": 9.65,
-     "for": 0.35,
+     "t": "7.05 s",
+     "for": "0.3 s",
      "drive": "os_x",
-     "to": -1364.92,
-     "most": "400 N",
-     "hold": 0
+     "to": "-588.92 mm",
+     "most": "1500 N",
+     "hold": "0.6 s"
     },
     {
-     "t": 9.65,
-     "for": 0.35,
-     "drive": "j3",
-     "to": 155.82,
-     "most": "20 N·m",
-     "hold": 0
-    },
-    {
-     "t": 10.0,
-     "for": 0.7,
-     "drive": "os_x",
-     "to": -1465.74,
-     "most": "400 N",
-     "hold": 0.6
-    },
-    {
-     "t": 10.0,
-     "for": 0.35,
+     "t": "7.05 s",
+     "for": "3.15 s",
      "drive": "j1",
-     "to": 41.38,
+     "to": "226.24 deg",
      "most": "60 N·m",
      "hold": 0
     },
     {
-     "t": 10.0,
-     "for": 0.7,
+     "t": "7.05 s",
+     "for": "0.3 s",
+     "drive": "j2",
+     "to": "-51.49 deg",
+     "most": "40 N·m",
+     "hold": "2.85 s"
+    },
+    {
+     "t": "7.05 s",
+     "for": "0.3 s",
      "drive": "j3",
-     "to": 159.2,
+     "to": "10.25 deg",
      "most": "20 N·m",
-     "hold": 0.6
+     "hold": "1.2 s"
     },
     {
-     "t": 10.35,
-     "for": 0.35,
-     "drive": "j1",
-     "to": 39.65,
-     "most": "60 N·m",
-     "hold": 0.6
-    },
-    {
-     "t": 10.7,
-     "for": 0.6,
+     "t": "7.35 s",
+     "for": "0.6 s",
      "drive": "os_z",
-     "to": 299.0,
+     "to": "299 mm",
      "most": "800 N",
-     "hold": 3.25
+     "hold": "999 s"
     },
     {
-     "t": 11.3,
-     "for": 3.0,
+     "t": "7.95 s",
+     "for": "0.6 s",
      "drive": "os_x",
-     "to": -748.1,
-     "most": "400 N",
-     "hold": 0
+     "to": "-518.92 mm",
+     "most": "1500 N",
+     "hold": "1.65 s"
     },
     {
-     "t": 11.3,
-     "for": 3.0,
-     "drive": "j1",
-     "to": -90.4,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 11.3,
-     "for": 3.0,
-     "drive": "j2",
-     "to": -131.6,
-     "most": "40 N·m",
-     "hold": 0
-    },
-    {
-     "t": 11.3,
-     "for": 3.0,
+     "t": "8.55 s",
+     "for": "1.5 s",
      "drive": "j3",
-     "to": -28.0,
+     "to": "-84.75 deg",
      "most": "20 N·m",
-     "hold": 0
+     "hold": "0.15 s"
     },
     {
-     "t": 14.3,
-     "for": 0.85,
+     "t": "10.2 s",
+     "for": "1 s",
      "drive": "os_x",
-     "to": -748.13,
-     "most": "400 N",
-     "hold": 0
+     "to": "-690 mm",
+     "most": "1500 N",
+     "hold": "999 s"
     },
     {
-     "t": 14.3,
-     "for": 1.9,
+     "t": "10.2 s",
+     "for": "1.15 s",
      "drive": "j1",
-     "to": -89.97,
+     "to": "224.63 deg",
      "most": "60 N·m",
-     "hold": 0
+     "hold": "999 s"
     },
     {
-     "t": 14.3,
-     "for": 2.95,
+     "t": "10.2 s",
+     "for": "1 s",
      "drive": "j2",
-     "to": -131.7,
+     "to": "-57.24 deg",
      "most": "40 N·m",
-     "hold": 0.6
+     "hold": "999 s"
     },
     {
-     "t": 14.3,
-     "for": 1.9,
+     "t": "10.2 s",
+     "for": "1 s",
      "drive": "j3",
-     "to": -28.64,
+     "to": "-77.4 deg",
      "most": "20 N·m",
-     "hold": 0
-    },
-    {
-     "t": 14.55,
-     "for": 0.6,
-     "drive": "os_z",
-     "to": 274.0,
-     "most": "800 N",
-     "hold": 2.1
-    },
-    {
-     "t": 15.15,
-     "for": 2.1,
-     "drive": "os_x",
-     "to": -845.91,
-     "most": "400 N",
-     "hold": 0.6
-    },
-    {
-     "t": 15.15,
-     "for": 2.1,
-     "drive": "d_x1",
-     "to": 95.0,
-     "most": "20 N·m",
-     "hold": 999
-    },
-    {
-     "t": 16.2,
-     "for": 1.65,
-     "drive": "j1",
-     "to": -90.57,
-     "most": "60 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 16.2,
-     "for": 1.65,
-     "drive": "j3",
-     "to": -27.73,
-     "most": "20 N·m",
-     "hold": 0.0
-    },
-    {
-     "t": 17.25,
-     "for": 0.6,
-     "drive": "os_z",
-     "to": 299.0,
-     "most": "800 N",
-     "hold": 999
-    },
-    {
-     "t": 17.85,
-     "for": 3.0,
-     "drive": "os_x",
-     "to": -1030.0,
-     "most": "400 N",
-     "hold": 999
-    },
-    {
-     "t": 17.85,
-     "for": 3.0,
-     "drive": "j1",
-     "to": -35.6,
-     "most": "60 N·m",
-     "hold": 0
-    },
-    {
-     "t": 17.85,
-     "for": 3.0,
-     "drive": "j2",
-     "to": 145.8,
-     "most": "40 N·m",
-     "hold": 0
-    },
-    {
-     "t": 17.85,
-     "for": 3.0,
-     "drive": "j3",
-     "to": -20.1,
-     "most": "20 N·m",
-     "hold": 0
-    },
-    {
-     "t": 20.85,
-     "for": 0.25,
-     "drive": "j1",
-     "to": -35.64,
-     "most": "60 N·m",
-     "hold": 999
-    },
-    {
-     "t": 20.85,
-     "for": 0.25,
-     "drive": "j2",
-     "to": 145.76,
-     "most": "40 N·m",
-     "hold": 999
-    },
-    {
-     "t": 20.85,
-     "for": 0.25,
-     "drive": "j3",
-     "to": -20.11,
-     "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     }
    ]
   },
   {
    "title": "Przejazd 400 mm",
-   "seconds": 23,
+   "duration": "24 s",
    "expect": [],
    "inputs": [
     "main.l1 = 320 mm",
@@ -2769,34 +2269,34 @@
    ],
    "camera": {
     "from": [
-     -25,
-     12
+     "-25 deg",
+     "12 deg"
     ],
     "at": [
-     300,
+     "300 mm",
      0,
-     900
+     "900 mm"
     ],
-    "span": 1900
+    "span": "1900 mm"
    },
    "joints": {
     "os_x": {
-     "start": 100
+     "start": "100 mm"
     },
     "os_z": {
-     "start": 151.0
+     "start": "151 mm"
     },
     "j1": {
-     "start": -56.19
+     "start": "226.49 deg"
     },
     "j2": {
-     "start": 147.63
+     "start": "-49.01 deg"
     },
     "j3": {
-     "start": -1.44
+     "start": "-87.48 deg"
     },
     "posuw": {
-     "start": 40
+     "start": "40 mm"
     },
     "pochylenie": {
      "start": 0.0
@@ -2817,140 +2317,172 @@
    "steps": [
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_x",
-     "to": 100,
-     "most": "400 N",
-     "hold": 999,
+     "to": "100 mm",
+     "most": "1500 N",
+     "hold": "999 s",
      "button": "Start"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "os_z",
-     "to": 151.0,
+     "to": "151 mm",
      "most": "800 N",
-     "hold": 0.1
+     "hold": "0.1 s"
     },
     {
-     "t": 0.3,
-     "for": 4.0,
+     "t": "0.3 s",
+     "for": "4 s",
      "drive": "os_z",
-     "to": 400.0,
+     "to": "400 mm",
      "most": "800 N",
-     "hold": 3.3
+     "hold": "4.65 s"
     },
     {
-     "t": 7.6,
-     "for": 7.0,
+     "t": "8.95 s",
+     "for": "7 s",
      "drive": "os_z",
-     "to": -400.0,
+     "to": "-400 mm",
      "most": "800 N",
-     "hold": 0.15
+     "hold": "0.15 s"
     },
     {
-     "t": 14.75,
-     "for": 7.0,
+     "t": "16.1 s",
+     "for": "7 s",
      "drive": "os_z",
-     "to": 400.0,
+     "to": "400 mm",
      "most": "800 N",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j1",
-     "to": -56.19,
+     "to": "226.49 deg",
      "most": "60 N·m",
-     "hold": 4.25
+     "hold": 0
     },
     {
-     "t": 4.45,
-     "for": 3.0,
+     "t": 0,
+     "for": "7.6 s",
      "drive": "j1",
-     "to": -24.22,
+     "to": "226.5 deg",
      "most": "60 N·m",
-     "hold": 999
+     "hold": 0
+    },
+    {
+     "t": "7.6 s",
+     "for": "1.2 s",
+     "drive": "j1",
+     "to": "206.27 deg",
+     "most": "60 N·m",
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j2",
-     "to": 147.63,
+     "to": "-49.01 deg",
      "most": "40 N·m",
-     "hold": 4.25
+     "hold": "4.25 s"
     },
     {
-     "t": 4.45,
-     "for": 3.0,
+     "t": "4.45 s",
+     "for": "0.6 s",
      "drive": "j2",
-     "to": 39.85,
+     "to": "-44.2 deg",
      "most": "40 N·m",
-     "hold": 999
+     "hold": "2.55 s"
+    },
+    {
+     "t": "7.6 s",
+     "for": "1.2 s",
+     "drive": "j2",
+     "to": "-41.98 deg",
+     "most": "40 N·m",
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "j3",
-     "to": -1.44,
+     "to": "-87.48 deg",
      "most": "20 N·m",
-     "hold": 4.25
+     "hold": "4.25 s"
     },
     {
-     "t": 4.45,
-     "for": 3.0,
+     "t": "4.45 s",
+     "for": "0.6 s",
      "drive": "j3",
-     "to": -15.64,
+     "to": "-92.3 deg",
      "most": "20 N·m",
-     "hold": 999
+     "hold": 0
+    },
+    {
+     "t": "5.05 s",
+     "for": "2.4 s",
+     "drive": "j3",
+     "to": "-2.3 deg",
+     "most": "20 N·m",
+     "hold": "0.15 s"
+    },
+    {
+     "t": "7.6 s",
+     "for": "1.2 s",
+     "drive": "j3",
+     "to": "15.71 deg",
+     "most": "20 N·m",
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "posuw",
-     "to": 40,
-     "most": "120 N",
-     "hold": 999
+     "to": "40 mm",
+     "most": "180 N",
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "pochylenie",
      "to": 0.0,
      "most": "60 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "plyta",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "szczeki",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_x1",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     },
     {
      "t": 0,
-     "for": 0.2,
+     "for": "0.2 s",
      "drive": "d_h2d",
      "to": 0.0,
      "most": "20 N·m",
-     "hold": 999
+     "hold": "999 s"
     }
    ]
   }

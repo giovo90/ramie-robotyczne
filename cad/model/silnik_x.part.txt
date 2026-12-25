@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Silnik osi X NEMA23 z enkoderem" {
   material "Motor" (density: 0.005 g/mm3)
   color "#2d3136"
@@ -6,11 +6,12 @@ part "Silnik osi X NEMA23 z enkoderem" {
   designation "NEMA23 closed loop, min. 1.2 Nm, wał 8 mm"
   mass 1100 g
   // rough: długość z enkoderem 80 mm, sprawdzić przy zakupie
-  sketch korpus_obrys on xy(-80) { o = rect(57, 57, corner: 5) }
-  korpus = extrude(korpus_obrys, 80)
-  sketch kolnierz on korpus.top { o = circle(d: 38) }
-  centrowanie = extrude(kolnierz, 1.6)
-  sketch wal_obrys on korpus.top { o = circle(d: 8) }
-  wal = extrude(wal_obrys, 24)
+  sketch korpus_obrys on xy(-80 mm) { o = rect(57 mm, 57 mm, corner: 5 mm) }
+  korpus = extrude(korpus_obrys, 80 mm)
+  sketch kolnierz on korpus.top { o = circle(d: 38 mm) }
+  centrowanie = extrude(kolnierz, 1.6 mm)
+  sketch wal_obrys on korpus.top { o = circle(d: 8 mm) }
+  wal = extrude(wal_obrys, 24 mm)
+  otwory = hole(korpus.top, at: grid(center: [0, 0], count: [2, 2], step: [47.14 mm, 47.14 mm]), d: 5.2 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

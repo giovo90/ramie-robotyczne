@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: zasilanie 24 V, USB/serwis, STOP: prowadnik X do szafki" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Wiązka Ø9: zasilanie 24 V, USB/serwis, STOP: prowadnik X do szafki"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[60 mm, 100 mm, -85 mm], [4 mm, 100 mm, -85 mm], [4 mm, 100 mm, -113 mm], [4 mm, 42 mm, -113 mm], [4 mm, 42 mm, -205 mm], [185 mm, 42 mm, -205 mm], [185 mm, -54.5 mm, -205 mm]], d: 9 mm, bend: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

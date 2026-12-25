@@ -1,0 +1,20 @@
+partdown 3
+part "Uchwyt ruchomy prowadnika posuwu" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek jak w szczęce dolnej; siedzi na uchu serwa pod tymi samymi śrubami M3
+  sketch plytka_obrys on xz(53.5 mm) { o = rect(12.4 mm, 21 mm, center: [38.8 mm, -32 mm], corner: 1.5 mm) }
+  plytka = extrude(plytka_obrys, 4 mm)
+  sketch zebro_obrys on yz(41 mm) { o = polygon([[-53.5 mm, -21.5 mm], [-53.5 mm, -59 mm], [-78 mm, -59 mm], [-78 mm, -44 mm], [-57.5 mm, -21.5 mm]]) }
+  zebro = extrude(zebro_obrys, 4 mm)
+  sketch lapka_obrys on xz(74 mm) { o = rect(41 mm, 15 mm, center: [24.5 mm, -51.5 mm], corner: 1.5 mm) }
+  lapka = extrude(lapka_obrys, 4 mm)
+  // Przelot przewodu z prowadnika
+  frame z_boku = place(origin: [45 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  przewod = hole(z_boku, at: [-67 mm, -52 mm], d: 9 mm, depth: 5 mm)
+  serwo = hole(plytka.front, at: [[36.5 mm, -27 mm], [36.5 mm, -37 mm]], d: 3.4 mm)
+  prowadnik = hole(lapka.front, at: [[9 mm, -52 mm], [19 mm, -52 mm]], d: 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [45 mm, -65 mm, -40 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

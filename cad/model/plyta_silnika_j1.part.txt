@@ -1,0 +1,19 @@
+partdown 3
+part "Płyta silnika J1" {
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
+  color "#c4c9cf"
+  made by laser
+  // Początek jak w korpusie J1, spód na z = 0 części; pas napina się przesuwając płytę na fasolkach
+  param grubosc: length = 5 mm in 4..6 mm "Grubość blachy"
+  // rough: rozstaw otworów przekładni EG17-G5 niepotwierdzony; zmierzyć i wpisać (okrąg 28 = 19.8)
+  param rozstaw_srub: length = 31 mm in 19.8..31 mm "Rozstaw śrub przekładni"
+  sketch obrys on xy {
+    plyta = rect(100 mm, 70 mm, center: [17 mm, -75 mm], corner: 5 mm)
+    srodek = circle(d: 23 mm, center: [0, -80 mm])
+    silnik = repeat(circle(d: 3.4 mm), at: grid(center: [0, -80 mm], count: [2, 2], step: [rozstaw_srub, rozstaw_srub]))
+    napinanie = repeat(slot(from: [0, -4 mm], to: [0, 4 mm], width: 5.4 mm), at: [[34 mm, -70 mm], [34 mm, -47 mm], [57 mm, -70 mm], [57 mm, -47 mm]])
+    o = plyta - srodek - silnik - napinanie
+  }
+  plyta = extrude(obrys, grubosc)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

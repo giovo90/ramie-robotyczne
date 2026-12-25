@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: szczęka dolna do nośnika, od spodu" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M3×10 ISO 10642"
+  // 2 szt., szczęka dolna do nośnika, od spodu; do każdej: wkładka mosiężna M3×5
+  sketch trzpien_1_o on xy(-20.2 mm) { o = repeat(circle(d: 2.4 mm), at: [[29 mm, -57 mm], [29 mm, 57 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 8.2 mm)
+  sketch leb_1_o on xy(-21.05 mm) { o = repeat(circle(d: 4.2 mm), at: [[29 mm, -57 mm], [29 mm, 57 mm]]) }
+  leb_1 = extrude(leb_1_o, 1.05 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

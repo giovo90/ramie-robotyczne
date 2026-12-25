@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: uchwyty krańcówek, fasolki ±4" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M4×10 ISO 4762"
+  // 2 szt., uchwyty krańcówek, fasolki ±4; do każdej: podkładka, wkładka M4×8 (osie Z: nakrętka rowkowa M4)
+  sketch trzpien_1_o on yz(-6 mm) { o = repeat(circle(d: 3.2 mm), at: [[0, -20 mm], [0, -40 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 10.2 mm)
+  sketch leb_1_o on yz(4 mm) { o = repeat(circle(d: 6 mm), at: [[0, -20 mm], [0, -40 mm]]) }
+  leb_1 = extrude(leb_1_o, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

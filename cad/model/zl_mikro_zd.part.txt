@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: mikroprzełączniki, fasolki ±8" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M2×14 ISO 4762"
+  // 2 szt., mikroprzełączniki, fasolki ±8; do każdej: nakrętka, podkładka
+  sketch trzpien_1_o on xy(-7.6 mm) { o = repeat(circle(d: 1.5 mm), at: [[14.2 mm, -4.75 mm], [14.2 mm, 4.75 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 14.2 mm)
+  sketch leb_1_o on xy(6.4 mm) { o = repeat(circle(d: 3 mm), at: [[14.2 mm, -4.75 mm], [14.2 mm, 4.75 mm]]) }
+  leb_1 = extrude(leb_1_o, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

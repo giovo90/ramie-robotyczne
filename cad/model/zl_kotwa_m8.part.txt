@@ -1,0 +1,15 @@
+partdown 3
+part "Śruby: kotwy pasa, na wylot przez blat" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M8×90 ISO 4762"
+  // 1 szt., kotwy pasa, na wylot przez blat; do każdej: nakrętka, 2 podkładki Ø24
+  sketch trzpien_1_o on xy(-44 mm) { o = repeat(circle(d: 6.6 mm), at: [[36 mm, 27 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 90.2 mm)
+  sketch leb_1_o on xy(46 mm) { o = repeat(circle(d: 12 mm), at: [[36 mm, 27 mm]]) }
+  leb_1 = extrude(leb_1_o, 8 mm)
+  sketch nakretka_1_o on xy(-38.4 mm) { o = repeat(polygon([[6.500 mm, 3.753 mm], [0.000, 7.506 mm], [-6.500 mm, 3.753 mm], [-6.500 mm, -3.753 mm], [-0.000, -7.506 mm], [6.500 mm, -3.753 mm]]), at: [[36 mm, 27 mm]]) }
+  nakretka_1 = extrude(nakretka_1_o, 6.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

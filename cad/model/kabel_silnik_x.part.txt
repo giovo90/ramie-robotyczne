@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: silnik X i enkoder" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Przewód Ø6: silnik X i enkoder"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[238 mm, -54 mm, -150 mm], [238 mm, -80 mm, -150 mm], [238 mm, -80 mm, -210 mm], [215.5 mm, -80 mm, -210 mm]], d: 6 mm, bend: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

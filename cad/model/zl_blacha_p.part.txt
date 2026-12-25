@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: przednia blacha kolumny" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M5×10 ISO 7380"
+  // 22 szt., przednia blacha kolumny; do każdej: nakrętka rowkowa M5
+  sketch trzpien_1_o on yz(-0.2 mm) { o = repeat(circle(d: 4.1 mm), at: [[-30 mm, -505 mm], [-30 mm, -415 mm], [-30 mm, -335 mm], [-30 mm, -255 mm], [-30 mm, -170 mm], [-30 mm, 10 mm], [-30 mm, 190 mm], [-30 mm, 270 mm], [-30 mm, 350 mm], [-30 mm, 430 mm], [-30 mm, 505 mm], [30 mm, -505 mm], [30 mm, -415 mm], [30 mm, -335 mm], [30 mm, -255 mm], [30 mm, -170 mm], [30 mm, 10 mm], [30 mm, 190 mm], [30 mm, 270 mm], [30 mm, 350 mm], [30 mm, 430 mm], [30 mm, 505 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 10.2 mm)
+  sketch leb_1_o on yz(-2.75 mm) { o = repeat(circle(d: 8.75 mm), at: [[-30 mm, -505 mm], [-30 mm, -415 mm], [-30 mm, -335 mm], [-30 mm, -255 mm], [-30 mm, -170 mm], [-30 mm, 10 mm], [-30 mm, 190 mm], [-30 mm, 270 mm], [-30 mm, 350 mm], [-30 mm, 430 mm], [-30 mm, 505 mm], [30 mm, -505 mm], [30 mm, -415 mm], [30 mm, -335 mm], [30 mm, -255 mm], [30 mm, -170 mm], [30 mm, 10 mm], [30 mm, 190 mm], [30 mm, 270 mm], [30 mm, 350 mm], [30 mm, 430 mm], [30 mm, 505 mm]]) }
+  leb_1 = extrude(leb_1_o, 2.75 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

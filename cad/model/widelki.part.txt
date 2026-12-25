@@ -1,25 +1,30 @@
-partdown 2
+partdown 3
 part "Widły pochylenia" {
   material "PETG"
   color "#e07b39"
   made by print(walls: 6, infill: 20)
   // Początek jak w korpusie: oś J3, z = 0 to spód płyty przy poziomym chwytaku; góra (z = 45) przylega do kołnierza J3
-  sketch plyta_obrys on xy(33) { o = rect(80, 100, center: [-8, 0], corner: 4) }
-  plyta = extrude(plyta_obrys, 12)
+  sketch plyta_obrys on xy(33 mm) { o = rect(130 mm, 100 mm, center: [-33 mm, 0], corner: 6 mm) }
+  plyta = extrude(plyta_obrys, 12 mm)
   // Boki trzymają oś pochylenia razem z blachami policzków
-  sketch boki_obrys on xy(7) { o = rect(26, 9.5, center: [-35, 45.25], corner: 2) + rect(26, 9.5, center: [-35, -45.25], corner: 2) }
-  boki = extrude(boki_obrys, 27)
-  zaokraglenie = fillet(edges(boki.sides, plyta.bottom, concave), 3)
+  sketch boki_obrys on xy(7 mm) { o = rect(26 mm, 9.5 mm, center: [-35 mm, 45.25 mm], corner: 2 mm) + rect(26 mm, 9.5 mm, center: [-35 mm, -45.25 mm], corner: 2 mm) }
+  boki = extrude(boki_obrys, 27 mm)
+  zaokraglenie = fillet(edges(boki.sides, plyta.bottom, concave), 3 mm)
   // Wkładki mosiężne M6 pod śruby kołnierza
-  sruby = hole(plyta.top, at: ring(center: [0, 0], d: 50, count: 4, start: 45 deg), d: 8, depth: 11)
+  sruby = hole(plyta.top, at: ring(center: [0, 0], d: 50 mm, count: 4, start: 45 deg), d: 8 mm, depth: 11 mm)
+  przewody = hole(plyta.top, at: [0, 0], d: 14 mm)
+  // why: śruby oporowe 15 stopni, M6 z nakrętką kontrującą, wkręcane we wkładki; ustawiają kąt chwytania
+  opor = hole(plyta.top, at: [[-86.4 mm, -30 mm], [-86.4 mm, 30 mm]], d: 8 mm)
   // Wkładki M5 pod śruby policzków, w obu bokach płyty
-  frame lewy = place(origin: [0, 50, 0], z: [0, 1, 0], x: [1, 0, 0])
-  frame prawy = place(origin: [0, -50, 0], z: [0, -1, 0], x: [1, 0, 0])
-  policzek_l = hole(lewy, at: [[-42, -39], [-5, -39], [26, -39]], d: 6.4, depth: 14)
-  policzek_p = hole(prawy, at: [[-42, 39], [-5, 39], [26, 39]], d: 6.4, depth: 14)
-  os_l = hole(lewy, at: [-35, -17], d: 10.3, depth: 10)
-  os_p = hole(prawy, at: [-35, 17], d: 10.3, depth: 10)
+  frame lewy = place(origin: [0, 50 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame prawy = place(origin: [0, -50 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  policzek_l = hole(lewy, at: [[-60 mm, -39 mm], [-15 mm, -39 mm], [26 mm, -39 mm]], d: 6.4 mm, depth: 14 mm)
+  policzek_p = hole(prawy, at: [[-60 mm, 39 mm], [-15 mm, 39 mm], [26 mm, 39 mm]], d: 6.4 mm, depth: 14 mm)
+  os_l = hole(lewy, at: [-35 mm, -17 mm], d: 10.3 mm, depth: 10 mm)
+  os_p = hole(prawy, at: [-35 mm, 17 mm], d: 10.3 mm, depth: 10 mm)
+  // Wkładki M4 uchwytów krańcówek (0 stopni z przodu, 15 stopni z tyłu)
+  krancowki = hole(plyta.bottom, at: [[9 mm, 34 mm], [9 mm, 20 mm], [-76 mm, 0], [-56 mm, 0]], d: 5.6 mm, depth: 8 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame os_pochylenia = place(origin: [-35, 0, 17], z: [0, 1, 0], x: [1, 0, 0])
-  frame print_bed = place(origin: [-8, 0, 45], z: [0, 0, -1])
+  frame os_pochylenia = place(origin: [-35 mm, 0, 17 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [-33 mm, 0, 45 mm], z: [0, 0, -1])
 }

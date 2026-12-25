@@ -1,18 +1,20 @@
-partdown 2
+partdown 3
 part "Oprawa nakrętki Tr12" {
   material "PETG"
   color "#e07b39"
   made by print(walls: 6, infill: 20)
-  // Początek: oś J1; śruba Tr12 na x = -85, y = -46
-  sketch obrys on xy(-42) { o = rect(23, 60, center: [-88.5, -24], corner: 2) + rect(47, 40, center: [-91.6, -46], corner: 4) }
-  bryla = extrude(obrys, 54)
-  otwor_nakretki = hole(bryla.top, at: [-85, -46], d: 22.2)
+  // Początek: oś J1; śruba Tr12 na x = 85, y = -46
+  sketch obrys on xy(-54 mm) { o = rect(23 mm, 60 mm, center: [88.6 mm, -24 mm], corner: 2 mm) + rect(38 mm, 40 mm, center: [96.1 mm, -46 mm], corner: 2 mm) }
+  bryla = extrude(obrys, 66 mm)
+  otwor_nakretki = hole(bryla.top, at: [85 mm, -46 mm], d: 22.2 mm)
   // why: kołnierz nakrętki jest pod oprawą i podpiera ją od dołu, śruby tylko go trzymają
-  kolnierz = hole(bryla.bottom, at: grid(center: [-85, 46], count: [2, 1], step: [30, 0]), d: 4.2, depth: 14)
+  kolnierz = hole(bryla.bottom, at: [[85 mm, 30.5 mm], [85 mm, 61.5 mm]], d: 5.6 mm, depth: 14 mm)
   // Śruby M5 x 30 w płytę osi Z
-  frame z_lewej = place(origin: [-100, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
-  mocowanie = hole(z_lewej, at: [[2, -32], [2, 2]], d: 5.4)
+  frame z_prawej = place(origin: [100 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  mocowanie = hole(z_prawej, at: [[-2 mm, -32 mm], [-2 mm, 2 mm], [-26 mm, -15 mm]], d: 5.6 mm, counterbore_d: 10 mm, counterbore_depth: 6 mm)
+  // Wkładki M4 ramienia prowadnika kablowego
+  prowadnik = hole(bryla.front, at: [[78 mm, 5 mm], [106 mm, 5 mm], [78 mm, -35 mm], [106 mm, -35 mm]], d: 5.6 mm, depth: 11 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   // why: druk na boku, siła śruby działa wzdłuż warstw
-  frame print_bed = place(origin: [-85, -66, -15], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [85 mm, -66 mm, -15 mm], z: [0, 1, 0], x: [1, 0, 0])
 }

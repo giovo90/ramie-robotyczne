@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: klocek zderzaka do policzka" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M5×12 ISO 4762"
+  // 2 szt., klocek zderzaka do policzka; do każdej: wkładka mosiężna M5×8
+  sketch trzpien_1_o on xz(-0.2 mm) { o = repeat(circle(d: 4.1 mm), at: [[-35 mm, -38 mm], [-35 mm, -58 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 12.2 mm)
+  sketch leb_1_o on xz(-5 mm) { o = repeat(circle(d: 7.5 mm), at: [[-35 mm, -38 mm], [-35 mm, -58 mm]]) }
+  leb_1 = extrude(leb_1_o, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

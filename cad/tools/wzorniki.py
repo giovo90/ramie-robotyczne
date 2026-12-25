@@ -9,7 +9,7 @@ from reportlab.lib.units import mm
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from blachy_dxf import kontury,okrag
+from blachy_dxf import kontury,okrag,CZ
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans'
 pdfmetrics.registerFont(TTFont('D',F+'.ttf')); pdfmetrics.registerFont(TTFont('B',F+'-Bold.ttf'))
 def walce(fn,os_,tol=1e-4):
@@ -23,9 +23,9 @@ def walce(fn,os_,tol=1e-4):
     return out,s.BoundingBox()
 def gniazdo(asm,j):
     """Przesunięcie części względem rodzica z main.asm.txt"""
-    t=open(asm).read(); m=re.search(rf'(?:joint j_{j} = .*?origin: |frame m_{j} = place\(origin: )\[([^\]]*)\]',t); return m.group(1).split(', ')
+    t=open(asm).read(); m=re.search(rf'(?:joint j_{j} = .*?origin: |frame m_{j} = place\(origin: )\[([^\]]*)\]',t); return [v.replace(' mm','') for v in m.group(1).split(', ')]
 class Str:
-    def __init__(s,fn): s.c=canvas.Canvas(fn,pagesize=A4); s.c.setTitle('Wzorniki wiercenia 1:1, ramię robotyczne'); s.n=0; s.punkty=[]
+    def __init__(s,fn): s.c=canvas.Canvas(fn,pagesize=A4); s.c.setTitle('Wzorniki wiercenia 1:1, ramię robotyczne'); s.n=0; s.punkty=[]; s.plyty=[]
     def strona(s,tyt,ile,op,poziomo=False):
         if s.n: s.c.showPage()
         s.n+=1; s.W,s.H=(297,210) if poziomo else (210,297); s.c.setPageSize((s.W*mm,s.H*mm))
@@ -84,26 +84,26 @@ def main(step,asm,out):
         p.tekst(x0+w/2,y0+h/2+3,'NAROŻNIK '+('LEWY' if lewy else 'PRAWY')+' STOŁU, SPÓD',9,'B',0,True)
         for d,x,y in ot:
             n='M8 na wylot' if d>8 else 'wkładka M5'; p.otwor(X(x),y0+y,d,'',r=8); p.tekst(X(x),y0+y-11,f'{n}: {x:g} od czoła, {y:g} od krawędzi',6.5,'D',0,True) if d>8 else p.tekst(X(x),y0+y-9,f'{n}: {x:g} / {y:g}',6.5,'D',0,True)
-    # 3. wał J3
-    ot,_=walce(f'{step}/kolo_j3.step','y'); hz=[z for d,x,z in ot if d==4.3]; assert len(set(hz))==1; w0=[float(v) for v in gniazdo(asm,'wal_j3')]; k0=[float(v) for v in gniazdo(asm,'kolo_j3')]
-    _,bw=walce(f'{step}/wal_j3.step','z'); od=round(w0[2]+bw.zmax-(k0[2]+hz[0]),2); D=round(bw.xlen,2); ob=math.pi*D
-    p.strona('Wał J3 Ø20: dwa gwinty M4 pod koło pasowe','Wydrukuj 1 raz (dwa paski, jeden na zapas)',
-      ['Wytnij, owiń wokół górnego końca wału, linie „STYK” mają się zejść. Górna krawędź paska równo z końcem wału.','Napunktuj oba środki, wierć Ø3,3 tylko przez ściankę, gwint M4.'])
-    for i,x0 in enumerate((25,110)):
-        y0=180; p.prost(x0,y0,ob,40,.35); p.prost(x0+ob,y0,8,40,.2); p.tekst(x0+ob+5,y0+20,'zakładka do sklejenia',6,'D',90,True); p.tekst(x0+3,y0+3,'STYK',6,'D',90); p.tekst(x0+ob/2,y0+42,'GÓRNY KONIEC WAŁU',8,'B',0,True)
-        for a in(.25,.75): p.otwor(x0+a*ob,y0+40-od,3.3); p.tekst(x0+a*ob,y0+40-od-9,f'{od:g} mm od końca'.replace('.',','),6.5,'D',0,True)
-        p.tekst(x0+ob/2,y0+8,f'obwód {ob:.2f} mm'.replace('.',','),6.5,'D',0,True)
-    # 4. płyty 10 mm, gdy firma nie wytnie małych otworów
-    for b,os_,n,szt in(('plyta_g','z','Płyta wózków X, 276×94×10',2),('plyta_z','x','Płyta osi Z, 100×162×10',1)):
-        K,gr=kontury(f'{step}/{b}.step',os_); lin=[q for s in K[0] for q in((s[1],s[2]) if s[0]=='L' else (s[3],s[5]))]; ax=min(q[0] for q in lin); ay=min(q[1] for q in lin); w=max(q[0] for q in lin)-ax; h=max(q[1] for q in lin)-ay
-        poz=w>190; p.strona(n+': otwory',f'Wydrukuj {szt} raz'+('y' if szt>1 else '')+', tylko jeśli firma laserowa nie wytnie małych otworów',['Wytnij po obrysie, przyklej do blachy równo z krawędziami, napunktuj środki. Obok otworu: średnica wiertła i gwint.'],poz)
+    # 3. blachy, gdy firma nie wytnie otworów mniejszych niż grubość
+    for plik,b,os_,mat,szt,obr,_u in CZ:
+        if plik in('blacha_kolumny','zaczep_plyty'): continue      # tu wzornikiem jest szyna Z; zaczep nie ma małych otworów
+        K,gr,pog=kontury(f'{step}/{b}.step',os_); D0=[round(2*c[1],2) for c in map(okrag,K[1:]) if c]
+        if min(D0)>=gr: continue
+        lin=[q for s in K[0] for q in((s[1],s[2]) if s[0]=='L' else (s[3],s[5]))]; ax=min(q[0] for q in lin); ay=min(q[1] for q in lin); w=max(q[0] for q in lin)-ax; h=max(q[1] for q in lin)-ay
+        poz=w>170 and h<150; obrot=w>200 and not poz or w>280
+        if obrot: continue                                          # ząb tacy 348 mm: dwa otwory, wymiary w opisie DXF
+        p.strona(f'{plik.replace("_"," ")}, {w:.0f}×{h:.0f}×{gr:g}: otwory',f'Potrzebne sztuk: {szt}. Drukuj tylko, jeśli firma laserowa nie wytnie małych otworów',['Wytnij po obrysie, przyklej do blachy równo z krawędziami, napunktuj środki. Obok otworu: średnica wiertła i gwint.']+(['Pogłębić stożkowo 90°: '+', '.join(f'{pog.count(x)} × Ø{x[0]:g} do Ø{x[1]:g}' for x in sorted(set(pog))).replace('.',',')] if pog else []),poz)
         x0=(p.W-w)/2 if poz else 40; y0=45
         p.c.setLineWidth(.2*mm)
-        for s in K[0]:
-            if s[0]=='L': p.linia(x0+s[1][0]-ax,y0+s[1][1]-ay,x0+s[2][0]-ax,y0+s[2][1]-ay,.3)
-            else:
-                cx,cy=s[1][0]-ax,s[1][1]-ay; A,M,B=[math.degrees(math.atan2(q[1]-ay-cy,q[0]-ax-cx)) for q in s[3:]]; e=(B-A+180)%360-180; p.c.arc((x0+cx-s[2])*mm,(y0+cy-s[2])*mm,(x0+cx+s[2])*mm,(y0+cy+s[2])*mm,A,e)
-        for seg in K[1:]:
-            c=okrag(seg); D=round(2*c[1],2); p.otwor(x0+c[0][0]-ax,y0+c[0][1]-ay,D,{4.2:'Ø4,2 M5',3.3:'Ø3,3 M4'}.get(D,f'Ø{D:g}'.replace('.',',')),2.5,3.3)
+        for n,seg in enumerate(K):
+            c=okrag(seg) if n else None
+            if c: D=round(2*c[1],2); p.otwor(x0+c[0][0]-ax,y0+c[0][1]-ay,D,(f'Ø{D:g}'.replace('.',',')+(' '+obr[D].split()[1] if D in obr else '')) if D<30 else '',2.5,3.3); continue
+            for s in seg:
+                if s[0]=='L': p.linia(x0+s[1][0]-ax,y0+s[1][1]-ay,x0+s[2][0]-ax,y0+s[2][1]-ay,.3)
+                else:
+                    cx,cy=s[1][0]-ax,s[1][1]-ay; A,M,B=[math.degrees(math.atan2(q[1]-ay-cy,q[0]-ax-cx)) for q in s[3:]]; e=(B-A+180)%360-180
+                    if abs(abs(e)-180)<1e-6 and (M-A)%360>180: e=-180
+                    p.c.arc((x0+cx-s[2])*mm,(y0+cy-s[2])*mm,(x0+cx+s[2])*mm,(y0+cy+s[2])*mm,A,e)
+        p.plyty.append((p.n,b,os_))
     p.c.save(); return p
-if __name__=='__main__': main(*sys.argv[1:4])
+if __name__=='__main__': print(*[f'strona {n}: {b}' for n,b,_ in main(*sys.argv[1:4]).plyty],sep='\n')

@@ -1,12 +1,12 @@
-partdown 2
+partdown 3
 part "Śruba Tr12x3" {
   material "1045 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 450 MPa)
   color "#8a8f96"
   bought
-  designation "Tr12x3, L = {dlugosc} mm, końce bez obróbki"
+  designation "Tr12x3, L = {dlugosc:mm} mm, końce bez obróbki"
   // why: gwint samohamowny, ramię nie opada po zaniku zasilania
-  param dlugosc: length = 1100 in 700..1300 "Długość śruby"
-  sketch rdzen on xy(-dlugosc / 2) { o = circle(d: 12) }
+  param dlugosc: length = 1100 mm in 700..1300 mm "Długość śruby"
+  sketch rdzen on xy(-dlugosc / 2) { o = circle(d: 12 mm) }
   walek = extrude(rdzen, dlugosc)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

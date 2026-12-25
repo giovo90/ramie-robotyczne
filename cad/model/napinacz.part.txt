@@ -1,15 +1,16 @@
-partdown 2
+partdown 3
 part "Napinacz pasa posuwu" {
   material "PETG"
   color "#1c9c8c"
   made by print(walls: 6, infill: 20)
-  // Płytka na czole belki 20x40, dwie śruby M6 w rdzenie profilu, oś rolki M3 wystaje w bok
-  sketch lico_obrys on yz { o = rect(56, 20, center: [8, 0], corner: 2) }
-  lico = extrude(lico_obrys, 5)
-  sketch ucho_obrys on xz(-36) { o = rect(20, 18, center: [-5, 2], corner: 3) }
-  ucho = extrude(ucho_obrys, 2.5)
-  do_belki = hole(lico.right, at: [[-10, 0], [10, 0]], d: 6.4)
-  os = hole(ucho.back, at: [8, 4], d: 3.2, depth: 10)
+  // Płytka na czole belki 20x40, dwie śruby M6 w rdzenie profilu, oś rolki M5 w fasolce, dociąga ją śruba M4 z przodu
+  sketch lico_obrys on yz { o = rect(63.5 mm, 20 mm, center: [11.75 mm, 0], corner: 2 mm) }
+  lico = extrude(lico_obrys, 5 mm)
+  sketch ucho_obrys on xz(-43.5 mm) { o = rect(24 mm, 20 mm, center: [-7 mm, 0], corner: 3 mm) }
+  ucho = extrude(ucho_obrys, 5 mm)
+  do_belki = hole(lico.right, at: [[-10 mm, 0], [10 mm, 0]], d: 6.4 mm)
+  sketch os_obrys on ucho.back { o = slot(from: [5 mm, 2.7 mm], to: [11 mm, 2.7 mm], width: 5.2 mm) }
+  os = cut(os_obrys)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [5, 0, 0], z: [1, 0, 0])
+  frame print_bed = place(origin: [5 mm, 0, 0], z: [1, 0, 0])
 }

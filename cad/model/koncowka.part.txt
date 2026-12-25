@@ -1,22 +1,32 @@
-partdown 2
-part "Końcówka ramienia z łożyskami" {
+partdown 3
+part "Końcówka ramienia, połówka" {
   material "PETG"
   color "#e07b39"
   made by print(walls: 6, infill: 20)
-  // Początek: oś następnego przegubu, ramię przychodzi z -x
-  // why: rury idą po obu stronach łożysk i przejmują zginanie, wydruk pracuje tylko na docisk
-  param odstep: length = 52 in 48..60 "Odstęp między rurami"
-  param wys: length = 40 in 30..50 "Wysokość rury"
-  param loz: length = 42 in 22..44 "Średnica zewnętrzna łożyska"
-  sketch rdzen_obrys on xy { o = rect(100, odstep - 0.2, center: [-13, 0], corner: 2) }
-  rdzen = extrude(rdzen_obrys, wys)
-  loz_gora = hole(rdzen.top, at: [0, 0], d: loz + 0.05, depth: 7)
-  loz_dol = hole(rdzen.bottom, at: [0, 0], d: loz + 0.05, depth: 7)
-  przelot = hole(rdzen.top, at: [0, 0], d: loz - 5)
-  sruby = hole(rdzen.front, at: [[29, 10], [29, wys - 10], [-29, 10], [-29, wys - 10], [-54, 10], [-54, wys - 10]], d: 5.3)
-  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Początek: oś następnego przegubu, ramię przychodzi z -x; połówka od strony +y, druga jest jej lustrem
+  // why: podział wzdłuż ramienia; te same śruby M5, które trzymają profile, ściskają połówki na łożyskach
+  param odstep: length = 52 mm in 48..60 mm "Odstęp między rurami"
+  param wys: length = 40 mm in 30..50 mm "Wysokość rury"
+  param zejscie: length = 8 mm in 0..12 mm "Wydłużenie w dół"
+  param loz: length = 42 mm in 28..44 mm "Średnica zewnętrzna łożyska"
+  param luz: length = 0.1 mm in 0..0.3 mm "Pół szczeliny między połówkami"
+  let w = odstep / 2 - 0.1 mm
+  sketch rdzen_obrys on xy(-zejscie) { o = rect(100 mm, w - luz, center: [-13 mm, (w + luz) / 2]) }
+  rdzen = extrude(rdzen_obrys, wys + zejscie)
+  sketch przelot_obrys on xy(wys) { o = circle(d: loz - 5 mm) }
+  przelot = cut(przelot_obrys, depth: wys + zejscie)
+  sketch gniazdo_g on xy(wys - 3 mm) { o = circle(d: loz + 0.05 mm) }
+  loz_gora = cut(gniazdo_g, depth: 7 mm)
+  sketch gniazdo_d on xy(10 mm - zejscie) { o = circle(d: loz + 0.05 mm) }
+  loz_dol = cut(gniazdo_d, depth: 7 mm)
+  frame bok = place(origin: [0, w, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sruby = hole(bok, at: [[29 mm, -10 mm], [29 mm, 10 mm - wys], [-29 mm, -10 mm], [-29 mm, 10 mm - wys], [-54 mm, -10 mm], [-54 mm, 10 mm - wys]], d: 5.3 mm)
   // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc w tym miejscu ścianka jest pełna. Kanały zostają puste
-  zbrojenie = hole(rdzen.front, at: [[25.5, 35], [25.5, 5], [25.5, 20], [33.5, 20], [33.5, 35], [33.5, 5], [-25.5, 35], [-25.5, 5], [-25.5, 20], [-33.5, 20], [-33.5, 35], [-33.5, 5]], d: 3)
-  // why: druk na boku, żeby docisk łożyska działał wzdłuż warstw
-  frame print_bed = place(origin: [-13, -26, 20], z: [0, 1, 0], x: [1, 0, 0])
+  zbrojenie = hole(bok, at: [[25.5 mm, -35 mm], [25.5 mm, -4 mm], [25.5 mm, -20 mm], [33.5 mm, -20 mm], [33.5 mm, -36 mm], [33.5 mm, -4 mm], [-25.5 mm, -35 mm], [-25.5 mm, -4 mm], [-25.5 mm, -20 mm], [-33.5 mm, -20 mm], [-33.5 mm, -36 mm], [-33.5 mm, -4 mm]], d: 3 mm)
+  // Wkładki M4 uchwytu krańcówki
+  frame czolo = place(origin: [37 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  krancowka = hole(czolo, at: [[13 mm, wys - 19.6 mm], [13 mm, wys - 39.6 mm]], d: 5.6 mm, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // why: druk powierzchnią podziału do góry, gniazda bez podpór
+  frame print_bed = place(origin: [-13 mm, w, 20 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

@@ -1,0 +1,28 @@
+partdown 3
+part "Prowadnik kablowy" {
+  material "PA6" (density: 1130 kg/m3)
+  color "#2b2f34"
+  bought
+  // rough: ogniwa uproszczone do rynny z oknami; położenie pętli jest dla położenia z modelu, w filmie porusza się
+  designation "Prowadnik kablowy, wnętrze {wys_w:mm} × {szer_w:mm} mm, R{r:mm}, L ok. {dl:mm} mm"
+  param staly: length = 600 mm in 1..3000 mm "Odcinek po stronie stałej"
+  param ruchomy: length = 1700 mm in 1..5000 mm "Odcinek po stronie ruchomej"
+  param r: length = 38 mm in 10..80 mm "Promień gięcia"
+  param szer: length = 40 mm in 10..60 mm "Szerokość zewnętrzna"
+  param wys: length = 20 mm in 8..40 mm "Wysokość zewnętrzna"
+  param szer_w: length = 30 mm in 6..50 mm "Szerokość wewnętrzna"
+  param wys_w: length = 15 mm in 5..32 mm "Wysokość wewnętrzna"
+  param podzialka: length = 30 mm in 10..50 mm "Podziałka ogniw"
+  // Początek: środek stałego końca; odcinek stały biegnie w +x, pętla wraca nad nim w +z
+  sketch przekroj on yz { o = rect(szer, wys) - rect(szer_w, wys_w) }
+  tasma = sweep(przekroj, along: [[0, 0, 0], [staly + r, 0, 0], [staly + r, 0, 2 * r], [staly - ruchomy, 0, 2 * r]], bend: r)
+  let dl = ceil((staly + ruchomy + 3.1416 * r) / 10 mm) * 10 mm
+  let g = (wys - wys_w) / 2
+  let n1 = max(2, floor(staly / podzialka))
+  let n2 = max(2, floor(ruchomy / podzialka))
+  sketch okna_dol on xy(0 - wys / 2 + g + 0.1 mm) { o = repeat(rect(podzialka * 0.4, szer - 2 * g - 1 mm), at: row(from: [podzialka / 2, 0], to: [podzialka * (n1 - 0.5), 0], count: n1)) }
+  okna_1 = cut(okna_dol, depth: g + 1 mm)
+  sketch okna_gora on xy(2 * r + wys / 2 + 1 mm) { o = repeat(rect(podzialka * 0.4, szer - 2 * g - 1 mm), at: row(from: [staly - podzialka / 2, 0], to: [staly - podzialka * (n2 - 0.5), 0], count: n2)) }
+  okna_2 = cut(okna_gora, depth: g + 1.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

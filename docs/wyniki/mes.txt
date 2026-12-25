@@ -1,0 +1,58 @@
+Podatność części, 1. moment wokół y (cy) i x (cx) [rad/Nmm], gmsh + scikit-fem, mes.py
+kolnierz    tet= 28024 dof=141045 umax=0.032 mm  cy=9.39e-08 cx=9.60e-08 rad/Nmm  vM(99.5%)=2.5 max=5.3 MPa zb=0 bb=[-31.5, -31.5, -0.0, 31.5, 31.5, 32.0]
+koncowka_1  tet= 37333 dof=181812 umax=0.046 mm  cy=4.90e-08 cx=1.89e-07 rad/Nmm  vM(99.5%)=6.5 max=2.3 MPa zb=0 bb=[-63.0, -25.7, -8.0, 37.0, 25.9, 40.0]
+koncowka_2  tet= 40688 dof=195045 umax=0.024 mm  cy=8.20e-08 cx=1.70e-07 rad/Nmm  vM(99.5%)=2.0 max=1.7 MPa zb=0 bb=[-63.0, -25.7, -8.0, 37.0, 25.9, 40.0]
+korpus      tet= 18235 dof= 98067 umax=0.121 mm  cy=2.15e-07 cx=1.80e-07 rad/Nmm  vM(99.5%)=2.0 max=5.1 MPa zb=0 bb=[-94.0, -102.0, -64.0, 12.0, 102.0, 28.0]
+korpus_j1   tet= 44026 dof=208518 umax=0.131 mm  cy=3.03e-08 cx=5.15e-08 rad/Nmm  vM(99.5%)=3.3 max=2.9 MPa zb=0 bb=[-44.8, -78.0, -91.0, 67.0, 40.0, 23.0]
+nasada_1    tet= 45358 dof=221388 umax=0.185 mm  cy=3.53e-08 cx=6.81e-08 rad/Nmm  vM(99.5%)=5.1 max=10.4 MPa zb=0 bb=[-37.0, -25.9, -0.0, 63.0, 25.9, 40.0]
+plyta_g     tet= 20521 dof=117270 umax=0.088 mm  cy=3.64e-08 cx=2.01e-07 rad/Nmm  vM(99.5%)=16.0 max=38.5 MPa zb=0 bb=[-4.0, -30.0, -0.0, 272.0, 64.0, 5.0]
+siodlo_d    tet= 84763 dof=414084 umax=0.081 mm  cy=2.20e-08 cx=1.32e-08 rad/Nmm  vM(99.5%)=0.8 max=2.0 MPa zb=0 bb=[85.0, -165.0, -0.0, 196.0, 56.0, 90.0]
+siodlo_g    tet= 72440 dof=353469 umax=0.081 mm  cy=2.21e-08 cx=1.33e-08 rad/Nmm  vM(99.5%)=0.9 max=2.0 MPa zb=0 bb=[85.0, -165.0, -0.0, 196.0, 56.0, 90.0]
+widelki     tet= 16376 dof= 86691 umax=0.428 mm  cy=3.69e-07 cx=2.41e-07 rad/Nmm  vM(99.5%)=3.8 max=6.3 MPa zb=0 bb=[-98.0, -53.4, 7.0, 32.0, 55.7, 45.0]
+
+{
+ "nasada_1": {
+  "cy": 3.53e-08,
+  "cx": 6.81e-08
+ },
+ "korpus_j1": {
+  "cy": 3.03e-08,
+  "cx": 5.15e-08
+ },
+ "siodlo_g": {
+  "cy": 2.21e-08,
+  "cx": 1.33e-08
+ },
+ "plyta_g": {
+  "cy": 3.64e-08,
+  "cx": 2.01e-07
+ },
+ "koncowka_1": {
+  "cy": 4.9e-08,
+  "cx": 1.89e-07
+ },
+ "koncowka_2": {
+  "cy": 8.2e-08,
+  "cx": 1.7e-07
+ },
+ "korpus": {
+  "cy": 2.15e-07,
+  "cx": 1.8e-07
+ },
+ "kolnierz": {
+  "cy": 9.39e-08,
+  "cx": 9.6e-08
+ },
+ "plyta_z": {
+  "cy": 3.23e-08,
+  "cx": 5.07e-10
+ },
+ "widelki": {
+  "cy": 3.69e-07,
+  "cx": 2.41e-07
+ },
+ "siodlo_d": {
+  "cy": 2.2e-08,
+  "cx": 1.32e-08
+ }
+}

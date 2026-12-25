@@ -1,0 +1,11 @@
+partdown 3
+part "Śruby: poziomowanie regałów" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M6×12 ISO 4026"
+  // 2 szt., poziomowanie regałów; do każdej: wkładka mosiężna M6×6
+  sketch trzpien_1_o on xy(0) { o = repeat(circle(d: 4.9 mm), at: [[70 mm, -30 mm], [130 mm, -30 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

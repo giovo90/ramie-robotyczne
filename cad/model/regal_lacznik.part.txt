@@ -1,10 +1,17 @@
-partdown 2
+partdown 3
 part "Łącznik regału" {
-  material "Plywood" (density: 0.00068 g/mm3, modulus: 8000 MPa, yield: 30 MPa)
-  color "#c9a26b"
-  made by cnc_router
-  param dlugosc: length = 240 in 200..400 "Długość"
-  sketch obrys on yz { o = rect(dlugosc, 60, center: [0, 30]) }
-  listwa = extrude(obrys, 15)
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 20)
+  // why: 333 dla regału H2D drukować po przekątnej stołu H2D
+  param dlugosc: length = 240 mm in 200..400 mm "Długość"
+  sketch obrys on yz { o = rect(dlugosc, 60 mm, center: [0, 30 mm], corner: 2 mm) }
+  listwa = extrude(obrys, 14 mm)
+  // Wkładki M5 w obu czołach
+  frame lewo = place(origin: [0, 0 - dlugosc / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+  czolo_l = hole(lewo, at: [[7 mm, 15 mm], [7 mm, 45 mm]], d: 6.4 mm, depth: 12 mm)
+  frame prawo = place(origin: [0, dlugosc / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+  czolo_p = hole(prawo, at: [[7 mm, -15 mm], [7 mm, -45 mm]], d: 6.4 mm, depth: 12 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 30 mm], z: [1, 0, 0], x: [0, 1, 0])
 }

@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Przekładnia planetarna 5:1" {
   material "Gearbox" (density: 0.004 g/mm3)
   color "#c2c7cc"
@@ -6,13 +6,13 @@ part "Przekładnia planetarna 5:1" {
   designation "StepperOnline EG17-G5"
   mass 292 g
   // Dane producenta: korpus 42 x 42 x 55, wał 8 x 21.5, moment do 9 Nm, luz do 15 minut kątowych
-  sketch korpus_obrys on xy(-55) { o = rect(42, 42, corner: 4) }
-  korpus = extrude(korpus_obrys, 55)
-  sketch wal_obrys on korpus.top { o = circle(d: 8) }
-  wal = extrude(wal_obrys, 21.5)
-  sruby = hole(korpus.top, at: grid(center: [0, 0], count: [2, 2], step: [31, 31]), thread: "M3", depth: 6)
+  sketch korpus_obrys on xy(-55 mm) { o = rect(42 mm, 42 mm, corner: 4 mm) }
+  korpus = extrude(korpus_obrys, 55 mm)
+  sketch wal_obrys on korpus.top { o = circle(d: 8 mm) }
+  wal = extrude(wal_obrys, 21.5 mm)
+  sruby = hole(korpus.top, at: grid(center: [0, 0], count: [2, 2], step: [31 mm, 31 mm]), thread: "M3", depth: 6 mm)
   // Wejście: silnik wchodzi kołnierzem i wałem od spodu
-  wejscie = hole(korpus.bottom, at: [0, 0], d: 22.4, depth: 2.6)
-  sprzeglo = hole(korpus.bottom, at: [0, 0], d: 5.4, depth: 25)
+  wejscie = hole(korpus.bottom, at: [0, 0], d: 22.4 mm, depth: 2.6 mm)
+  sprzeglo = hole(korpus.bottom, at: [0, 0], d: 5.4 mm, depth: 25 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,15 +1,16 @@
-partdown 2
+partdown 3
 part "Nośnik szczęk" {
-  material "6061-T6"
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
   color "#c4c9cf"
-  made by laser
-  // why: rolka krzywki podpiera chwytak 40 mm od osi szyny, sam wydruk by się pod tym stale wyginał
-  param grubosc: length = 5 in 4..6 "Grubość blachy"
+  made by laser then thread
+  // why: popychacz przenosi siłę prostowania 40 od osi szyny, sam wydruk by się pod tym stale wyginał
+  param grubosc: length = 5 mm in 4..6 mm "Grubość blachy"
   // Początek jak w szczęce dolnej; leży na wózku MGN12, spód z = -21. Wycięcia przepuszczają zacisk pasa i wieszak serwa
-  sketch obrys on xy(-21) { o = rect(51, 124, center: [12.5, 0], corner: 4) - rect(19.5, 13, center: [-3.75, 30.25]) - rect(8, 13.5, center: [-10.5, -45]) - rect(8, 13.5, center: [35.5, -45]) }
+  sketch obrys on xy(-21 mm) { o = rect(51 mm, 124 mm, center: [12.5 mm, 0], corner: 4 mm) - rect(19.5 mm, 15 mm, center: [-3.75 mm, 31.25 mm]) - rect(8 mm, 13.5 mm, center: [-10.5 mm, -45 mm]) - rect(8 mm, 13.5 mm, center: [35.5 mm, -45 mm]) }
   plyta = extrude(obrys, grubosc)
-  sruby_wozka = hole(plyta.top, at: grid(center: [0, 10], count: [2, 2], step: [20, 20]), d: 3.4)
-  sruby_szczeki = hole(plyta.top, at: [[-4, -57], [29, -57], [-4, 57], [29, 57]], d: 3.4)
-  sruby_rolki = hole(plyta.top, at: [[7, 43.5], [23, 43.5]], d: 4.5)
+  sruby_wozka = hole(plyta.top, at: grid(center: [0, 10 mm], count: [2, 2], step: [20 mm, 20 mm]), d: 3.4 mm)
+  sruby_szczeki = hole(plyta.top, at: [[-4 mm, -57 mm], [-4 mm, 57 mm]], thread: "M3")
+  sruby_stop = hole(plyta.bottom, at: [[29 mm, -57 mm], [29 mm, 57 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  sruby_popychacza = hole(plyta.top, at: [[4 mm, 54.6 mm], [19 mm, 54.6 mm]], d: 4.5 mm, countersink_d: 8.6 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

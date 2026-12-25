@@ -2,17 +2,31 @@
 """Film z cyklu: animacja.py built.json main.asm.txt KATALOG_ROBOCZY
 Zapisuje siatki.json i klatki.json; obraz renderuje film.js (three.js w Chromium), składa ffmpeg.
 Trajektorie są te same, które sprawdza kolizje.py."""
-import sys,json,base64
+import sys,json,base64,re
 import numpy as np
 from robot import Robot,OSIE,DRZWI_O
 from cykl import *
 FPS=25; ZAP=0.12
+OSP={'prow_x':('os_x',(1,0,0)),'prow_z':('os_z',(0,0,1)),'prow_u':('posuw',None)}      # która oś ciągnie prowadnik
+def prowadniki(r,asm):
+    """Prowadniki kablowe: ogniwa ustawia film.js, tu wymiary i kierunek ciągnięcia w osi x prowadnika"""
+    t=open(asm).read(); out=[]
+    for n,(o,k) in OSP.items():
+        a=dict(r=38.,szer=40.,wys=20.,podzialka=30.); a.update({x:float(v) for x,v in re.findall(r'(\w+): ([-\d.]+) mm',re.search(rf'use {n} = part\((.*)\)',t)[1])})
+        x=r.M0[n][:3,0]; w=np.array(k,float) if k else (r.M0['belka'][:3,0]*np.sign(r.M0['belka'][:3,0]@(r.M0['korpus'][:3,0])))
+        out.append(dict(n=n,g=r.grupa[n],o=o,zn=float(np.sign(x@w)),q0=r.q0[o],c=r.col[n],m=[round(float(v),4) for v in r.M0[n].T.ravel()],**{k_:a[k_] for k_ in('staly','ruchomy','r','szer','wys','podzialka')}))
+    return out
 def main(built,asm,out):
     r=Robot(built,asm); siatki={}; ciala=[]
     ref=lambda n:r.M0[n][:3,3]
     def dodaj(nazwa,n,grupa,D=np.zeros(3)):
         M=r.M0[n].copy(); M[:3,3]+=D; ciala.append(dict(n=nazwa,s=r.body[n],c=r.col[n],g=grupa,m=[round(float(v),4) for v in M.T.ravel()]))
+    b=lambda P:base64.b64encode(np.array(P,'<f4').tobytes()).decode()
+    # istniejący stół, tylko tło filmu
+    V=[[x,y,z_] for x in(-2600,2600) for y in(0,900) for z_ in(858,890)]; siatki['blat']=dict(p=b(V),i=base64.b64encode(np.array([0,1,3,0,3,2,4,6,7,4,7,5,0,4,5,0,5,1,2,3,7,2,7,6,0,2,6,0,6,4,1,5,7,1,7,3],'<u4').tobytes()).decode())
+    ciala.append(dict(n='blat',s='blat',c='#c9a878',g='stale',m=np.eye(4).ravel().tolist()))
     for n,k in r.body.items():
+        if n in OSP: continue
         if k not in siatki:
             P,I=r.shape[k]; siatki[k]=dict(p=base64.b64encode(P.astype('<f4').tobytes()).decode(),i=base64.b64encode(I.astype('<u4').tobytes()).decode())
         dodaj(n,n,r.grupa[n])
@@ -51,6 +65,6 @@ def main(built,asm,out):
     film(wymiana(DR,PO,'regal',2),'Bambu X1: otwarcie drzwi, brudna płyta na półkę 1, czysta z regału, zamknięcie drzwi',stan)
     n1=len(kl)
     film(przejazd400(100),'Zakres pionowy ±400 mm',lambda co:{'plyta_n','wydruk_d','wydruk_p','arkusz_p','zaczep_p'})
-    json.dump(dict(siatki=siatki,ciala=ciala),open(out+'/siatki.json','w')); json.dump(dict(fps=FPS,ciecie=n1,klatki=kl),open(out+'/klatki.json','w'),ensure_ascii=False)
+    json.dump(dict(siatki=siatki,ciala=ciala,prowadniki=prowadniki(r,asm)),open(out+'/siatki.json','w')); json.dump(dict(fps=FPS,ciecie=n1,klatki=kl),open(out+'/klatki.json','w'),ensure_ascii=False)
     print(len(kl),'klatek,',round(len(kl)/FPS,1),'s; cykl',round(n1/FPS,1),'s')
 main(*sys.argv[1:4])

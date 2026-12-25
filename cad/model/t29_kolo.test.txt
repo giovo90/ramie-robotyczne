@@ -1,0 +1,78 @@
+{
+ "title": "Koło zębate J1 przy pełnym momencie silnika, 11 Nm",
+ "format": "5.158",
+ "target": 2,
+ "body": "kolo_j1",
+ "inputs": [
+  "kolo_j1.zeby"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dftznum2166136261;axis=z;parts=0972g,3,0 0cgmo,1,0 0ei3d,1,0 0yvlh,2,0 16qle,1,0 19euw,1,0 1b4jz,1,0 1c82t,7,1 1cz4e,1,0 1efg4,1,0 1tufh,3,0 2eui5,2,0 2khi6,1,0 2lfwi,2,0 2tt6q,1,0 2u7fn,10,0 2vzel,1,0 31eg2,1,0 36ph2,1,0 36ve9,1,0 3wxhs,5,0 400nm,1,0 41325,2,0 49ig3,2,0 4t4pm,3,1 4whfn,1,0 4wunx,1,0 4xhqn,1,0 584jf,1,1 5cz3x,11,0 5d0gz,1,0 5faz5,1,0 5ml7a,4,0 5og5w,1,0 61aj7,1,0 63vv0,1,1 68p0w,11,0 6abak,1,0 6ahr3,1,0 6h3qv,2,0 6m6kj,2,0 6szcd,1,0 70mt5,2,0 73q1i,2,0 7q2q1,10,0 7q7gh,2,1 7y8x4,1,0 7zrrg,6,0 80dyi,2,0 80wdb,1,0 864xb,1,0 89pwk,1,0 8aggd,1,0 8snpc,1,0 9eco7,1,0 9mklp,1,0 9stok,2,0 9vpd1,1,0 9vqkd,1,0 9zsga,1,0 a4avl,1,0 a9jxt,1,0 aefe6,1,0 alxs4,1,0 ash7p,1,0 aubno,1,0 bi98u,2,0 c02f8,1,0 ckue8,1,0 clnpy,1,0 cq3uc,1,0 d1p2n,2,0 d66bg,1,0 d7d4s,1,0 djv2o,11,0 e12rc,2,0 e64xs,1,0 edqps,2,0 envbe,2,0 evy5w,2,0 ewets,1,0 f4tdg,6,0 f8gps,1,0 fb30s,1,0 fdjhg,1,0 fgvcb,1,0 fo0iu,1,0 fo5ov,1,0 garhp,1,0 gy98h,4,2 h9qct,2,0 hxu53,1,0 i51ko,1,0 i9uef,3,1 iah83,4,0 id8po,6,0 iortk,1,0 isdva,1,1 jat7z,1,0 jexfi,2,1 jgjkz,1,0 jsdjx,1,0 jugfu,1,0 k4get,1,0 kpao3,4,0 kspqi,1,0 l3ube,1,0 la8lq,1,0 lr0gy,3,1 lu052,1,0 lvdza,2,1 lxe8k,1,0 m6rk6,1,0 m7d5m,2,0 mvmj5,6,1 mx32g,1,0 ndck8,1,0 ndyp8,1,0 nka3c,1,0 o01s2,1,0 o2q39,1,0 o33k2,1,0 o4vin,1,0 oabcf,1,0 oepbq,1,0 og20f,1,0 om399,1,0 or6v6,14,0 oto5w,1,0 oymru,1,0 p2e1f,1,0 p2w47,1,0 pc7ll,1,0 peg6u,1,0 plfel,2,2 q0m3y,1,0 qaxyi,1,0 qebvh,1,0 qruhz,8,0 qsg36,1,0 r22xs,3,1 rac23,1,0 rbllg,2,0 rfm1i,1,0 rngdq,4,0 sfo42,2,0 sfwor,4,0 skk2j,1,0 srndf,1,0 szlp6,1,0 t54nu,1,0 tm3f4,1,0 tzxei,2,0 u2mwi,1,0 u58u5,1,0 ubupa,2,0 ugom3,1,0 ui17e,4,0 us10k,1,0 ut8gl,1,1 uuznd,2,0 v6pq9,1,0 vec3i,3,0 vl7k6,1,0 vovrr,2,0 vt4ws,1,0 vta0v,2,0 w01yt,1,0 w6wg5,2,1 w8x6l,1,0 wt2na,1,0 wwp1q,4,0 wyk1v,14,0 wz88i,1,0 xjg3a,7,0 y2d3x,1,0 ygo79,10,0 ygowm,4,0 yy047,1,0 yz01h,2,0 yzgcy,1,0 z0j2o,4,0 zb6l5,1,0 zjm2x,4,0 ztcuq,1,0 zw6la,1,0 zzzvy,1,0;1c82t:contact=-47.4,47.4,27.9,47.4 -48.5,44.5,-48.5,-26.2 0,22,0,4.8;4t4pm:contact=-47.4,47.4,-17.5,17.5 -48.5,44.5,-17.5,17.5 0,22,0,0;584jf:contact=-47.4,47.4,6.2,47.4 -48.5,44.5,-48.5,-1.7 0,22,0,2.8;63vv0:contact=-47.4,47.4,39.5,47.4 -48.5,44.5,-48.5,-37.5 0,22,0,6.8;7q7gh:contact=-47.4,47.4,-47.4,-25.9 -48.5,44.5,-48.5,-24.6 0,22,0,22;gy98h:contact=-47.4,47.4,-37,-37,47.4,47.4 -48.5,44.5,-46,26,-26,44.5 0,22,22,22,22,22;i9uef:contact=-47.4,47.4,25.7,47.4 -48.5,44.5,28.1,44.5 0,22,0,11.5;isdva:contact=-47.4,47.4,-47.4,47.4 -48.5,44.5,-6.4,44.5 0,22,0,7.5;jexfi:contact=-47.4,47.4,-37,47.4 -48.5,44.5,-25.9,25.9 0,22,22,22;lr0gy:contact=-47.4,47.4,-47.4,47.4 -48.5,44.5,-48.5,44.5 0,22,4,19;lvdza:contact=-47.4,47.4,-47.4,-35.1 -48.5,44.5,-48.5,-31 0,22,0,22;mvmj5:contact=-47.4,47.4,39,47.4 -48.5,44.5,41.4,44.5 0,22,3.2,20.2;plfel:contact=-47.4,47.4,-47.4,-47.4,-26.4,-22.8 -48.5,44.5,-10,-6.5,44.5,44.5 0,22,0,0,22,22;r22xs:contact=-47.4,47.4,-15.9,16 -48.5,44.5,-16,16 0,22,0,22;ut8gl:contact=-47.4,47.4,-4.5,47.4 -48.5,44.5,-4.5,40.5 0,22,0,22;w6wg5:contact=-47.4,47.4,-22.8,22.8 -48.5,44.5,-22.8,22.8 0,22,1,22;lr0gy:material=Neoprene belt;w6wg5:material=Steel 8.8;ut8gl:material=PVC cable;kolo_j1.zeby @ kolo_j1.zeby:1:90 @ kolo_j1.zeby=90;lr0gy:layout=37300,196,246.6,-67.2,75.6,94.9,92.9,22;jexfi:layout=10400,160.2,169.9,-5.6,74,94.9,92.9,22;gy98h:layout=63000,146.5,281.3,-68.5,74,94.9,92.9,22;isdva:layout=29300,0,-31.6,104.4,-66,94.9,92.9,22;ut8gl:layout=61300,0,160,18,-12.8,94.9,92.9,22;w6wg5:layout=4160,163.2,160,0,47.5,94.9,92.9,22;#=3mmugk",
+  "touches": "0=1;0:lr0gy=0.88;0:w6wg5=1;1=1;1:lr0gy=0.88;1:w6wg5=1;2=1;2:lr0gy=0.88;2:w6wg5=1;3=1;3:lr0gy=0.88;3:ut8gl=1;3:w6wg5=1;4=0.97;4:jexfi=0.69;4:gy98h=0.33;4:ut8gl=0.32;4:w6wg5=0.33;5=1;5:lr0gy=1;5:isdva=1;6=1;6:lr0gy=1",
+  "strength": "formed=",
+  "answer": "source=dftznum2166136261;axis=z;solid=1769999963;strength=4223714831;up=[0,0,1];asked=4252678890;seconds=61",
+  "edges": "1jlmkwb=x 0~0 -0.46~0.46 middle min:-0.46 max:0.46,y 42.59~42.59 42.59~42.59 near min:42.59 min:42.59,z 8.5~8.5 3.6~22 middle min:3.6 max:22;19ftlfr=x 0~0 -0.46~0.46 middle min:-0.46 max:0.46,y 42.59~42.59 42.59~42.59 near min:42.59 min:42.59,z 18~18 3.6~22 near max:22 min:3.6"
+ },
+ "partBox": [
+  [-47.44,-48.5,0],
+  [47.44,44.5,22]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "clamps": [
+  {
+   "name": "Śruba 1",
+   "faces": [
+    "sruby hole [0,0,-1] from [-22,-22,5] to [-17.6,-17.6,22] 0t7z-f0ke-313-omvf-hlmw-@l5t9"
+   ]
+  },
+  {
+   "name": "Śruba 2",
+   "faces": [
+    "sruby hole [0,0,-1] from [-22,17.6,5] to [-17.6,22,22] 0t7z-uky2-313-hlmw-omvf-@jdco"
+   ]
+  },
+  {
+   "name": "Śruba 3",
+   "faces": [
+    "sruby hole [0,0,-1] from [17.6,-22,5] to [22,-17.6,22] 0t7z-s3sa-313-x5ia-bthn-@mvxy"
+   ]
+  },
+  {
+   "name": "Śruba 4",
+   "faces": [
+    "sruby hole [0,0,-1] from [17.6,17.6,5] to [22,22,22] 0t7z-vgla-313-bthn-x5ia-@xojz"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Moment z pasa",
+   "faces": [
+    "wieniec flat [0,0,1] from [-42.58,-42.59,22] to [42.58,42.59,22] 0t7z-lpm3-65-@ban2"
+   ],
+   "torque": [0,0,"11000 N·mm"],
+   "supports": false
+  },
+  {
+   "name": "Najmocniej obciążony ząb, 1/6 siły, 1",
+   "faces": [
+    "wieniec convex [0,0,1] from [-0.46,42.59,3.6] to [0.46,42.59,22] 0t7z-u87l-100-z95a-f7sl-@qaoc"
+   ],
+   "spot": [0,"42.59 mm","8.5 mm"],
+   "force": ["21.5 N",0,0],
+   "supports": false
+  },
+  {
+   "name": "Najmocniej obciążony ząb, 1/6 siły, 2",
+   "faces": [
+    "wieniec convex [0,0,1] from [-0.46,42.59,3.6] to [0.46,42.59,22] 0t7z-u87l-100-z95a-f7sl-@qaoc"
+   ],
+   "spot": [0,"42.59 mm","18 mm"],
+   "force": ["21.5 N",0,0],
+   "supports": false
+  }
+ ]
+}

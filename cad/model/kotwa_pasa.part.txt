@@ -1,30 +1,30 @@
-partdown 2
+partdown 3
 part "Kotwa i zderzak osi X" {
   material "PETG"
   color "#e07b39"
   made by print(walls: 6, infill: 20)
   // Stopa przykręcana od spodu do blatu (z = 0 to spód blatu, +z w dół); y = 0 to przednia krawędź blatu
-  sketch stopa_obrys on xy { o = rect(60, 106, center: [30, 39], corner: 5) }
-  stopa = extrude(stopa_obrys, 10)
+  sketch stopa_obrys on xy { o = rect(60 mm, 106 mm, center: [30 mm, 39 mm], corner: 5 mm) }
+  stopa = extrude(stopa_obrys, 10 mm)
   // Słup zderzaka stoi na osi szyny (y = 30), za jej końcem
-  sketch slup_obrys on xy { o = rect(46, 32, center: [35, 28], corner: 4) }
-  slup = extrude(slup_obrys, 46)
-  stopka_slupa = fillet(edges(slup.sides, stopa.top, concave), 5)
+  sketch slup_obrys on xy { o = rect(46 mm, 32 mm, center: [35 mm, 28 mm], corner: 4 mm) }
+  slup = extrude(slup_obrys, 46 mm)
+  stopka_slupa = fillet(edges(slup.sides, stopa.top, concave), 5 mm)
   // Zacisk końca pasa, pas stoi na boku
-  sketch zacisk_obrys on xy { o = rect(56, 28, center: [32, 0], corner: 3) }
-  zacisk = extrude(zacisk_obrys, 27)
-  sketch szczelina on yz(65) { o = rect(8, 15.8, center: [8, 12]) }
-  gniazdo = cut(szczelina, depth: 70)
+  sketch zacisk_obrys on xy { o = rect(56 mm, 28 mm, center: [32 mm, 0], corner: 3 mm) }
+  zacisk = extrude(zacisk_obrys, 27 mm)
+  sketch szczelina on yz(65 mm) { o = rect(8 mm, 15.8 mm, center: [8 mm, 12 mm]) }
+  gniazdo = cut(szczelina, depth: 70 mm)
   // why: koniec pasa zazębia się z odcinkiem 50 mm tego samego pasa, płaskownik 15x2 dociskają od przodu trzy śruby M5 we wkładkach
-  frame przod = place(origin: [0, -14, 0], z: [0, -1, 0], x: [1, 0, 0])
-  docisk = hole(przod, at: [[14, 12], [30, 12], [46, 12]], d: 6.4, depth: 18)
-  wkrety = hole(stopa.top, at: [[51, 84], [9, 84]], d: 5.5)
+  frame przod = place(origin: [0, -14 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  docisk = hole(przod, at: [[14 mm, 12 mm], [30 mm, 12 mm], [46 mm, 12 mm]], d: 6.4 mm, depth: 18 mm)
+  wkrety = hole(stopa.top, at: [[51 mm, 84 mm], [9 mm, 84 mm]], d: 5.5 mm)
   // Śruba M8 przez cały słup: trzyma go dociśniętego przy uderzeniu
-  sciag = hole(slup.top, at: [36, 27], d: 8.5)
+  sciag = hole(slup.top, at: [36 mm, 27 mm], d: 8.5 mm)
   // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc w tym miejscu ścianka jest pełna. Kanały zostają puste
-  zbrojenie = hole(slup.back, at: [[-27, 41], [-45, 41]], d: 3)
-  gumka = hole(slup.left, at: [-27, 38], d: 6.2, depth: 14)
+  zbrojenie = hole(slup.back, at: [[-27 mm, 41 mm], [-45 mm, 41 mm]], d: 3 mm)
+  gumka = hole(slup.left, at: [-27 mm, 38 mm], d: 6.2 mm, depth: 14 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   // why: druk na boku, uderzenie bazy zgina słup wzdłuż warstw
-  frame print_bed = place(origin: [30, 92, 20], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [30 mm, 92 mm, 20 mm], z: [0, -1, 0], x: [1, 0, 0])
 }

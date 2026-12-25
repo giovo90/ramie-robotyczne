@@ -1,14 +1,13 @@
-partdown 2
-part "Policzek bez krzywki" {
-  material "6061-T6"
+partdown 3
+part "Policzek prosty" {
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
   color "#c4c9cf"
   made by laser
-  // why: półka pod poprzeczką korpusu jest mechanicznym oparciem pochylenia 15 stopni
-  // Obrys liczy tools/pochylenie.py z kąta, położenia osi i zakresu posuwu (46 do 160 mm). Układ jak w korpusie: x w stronę płyty, z = 0 to spód płyty
-  param grubosc: length = 5 in 4..8 "Grubość blachy"
-  sketch obrys on xz { o = polygon([[-72.00, 45.00], [32.00, 45.00], [32.00, 32.00], [-22.00, 32.00], [-22.00, 7.00], [-38.00, 7.00], [-38.00, -26.38], [-36.00, -27.38], [-0.73, -36.70], [6.00, -42.00], [6.00, -56.00], [-56.00, -60.00], [-72.00, -44.00]]) }
+  // why: tylko łożyskuje oś pochylenia; kąt 15 stopni ustawiają śruby w widłach
+  param grubosc: length = 5 mm in 4..6 mm "Grubość blachy"
+  sketch obrys on xz { o = polygon([[-72 mm, 45 mm], [32 mm, 45 mm], [32 mm, 32 mm], [-22 mm, 32 mm], [-22 mm, 7 mm], [-48 mm, 7 mm], [-48 mm, 32 mm], [-72 mm, 32 mm]], corner: 1.5 mm) }
   plyta = extrude(obrys, grubosc)
-  os_pochylenia = hole(plyta.front, at: [-35, 17], d: 10.1)
-  sruby = hole(plyta.front, at: [[-42, 39], [-5, 39], [26, 39]], d: 5.5)
+  os_pochylenia = hole(plyta.front, at: [-35 mm, 17 mm], d: 10.1 mm)
+  sruby = hole(plyta.front, at: [[-60 mm, 39 mm], [-15 mm, 39 mm], [26 mm, 39 mm]], d: 5.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: PINDA chwytaka, pod nośnikiem i nad belką" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#5a6d80"
+  bought
+  designation "Przewód Ø3.2: PINDA chwytaka, pod nośnikiem i nad belką"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[39.9 mm, -37 mm, -41 mm], [39.9 mm, -28.5 mm, -41 mm], [39.9 mm, -28.5 mm, -23.4 mm], [39.9 mm, 64 mm, -23.4 mm], [39.9 mm, 64 mm, -44 mm], [31 mm, 72 mm, -44 mm], [31 mm, 72 mm, -36.2 mm]], d: 3.2 mm, bend: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

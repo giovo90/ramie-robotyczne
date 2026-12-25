@@ -1,0 +1,15 @@
+partdown 3
+part "Śruby: górne siodło do płyt X, obniżony tył" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M6×55 ISO 4762"
+  // 3 szt., górne siodło do płyt X, obniżony tył; do każdej: nakrętka samohamowna, 2 podkładki
+  sketch trzpien_1_o on xy(-21 mm) { o = repeat(circle(d: 4.9 mm), at: [[185 mm, 48 mm], [166 mm, 48 mm], [92 mm, 48 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 55.2 mm)
+  sketch leb_1_o on xy(34 mm) { o = repeat(circle(d: 9 mm), at: [[185 mm, 48 mm], [166 mm, 48 mm], [92 mm, 48 mm]]) }
+  leb_1 = extrude(leb_1_o, 6 mm)
+  sketch nakretka_1_o on xy(-16.3 mm) { o = repeat(polygon([[5.000 mm, 2.887 mm], [0.000, 5.774 mm], [-5.000 mm, 2.887 mm], [-5.000 mm, -2.887 mm], [-0.000, -5.774 mm], [5.000 mm, -2.887 mm]]), at: [[185 mm, 48 mm], [166 mm, 48 mm], [92 mm, 48 mm]]) }
+  nakretka_1 = extrude(nakretka_1_o, 4.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

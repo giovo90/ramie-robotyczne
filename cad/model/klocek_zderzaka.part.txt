@@ -1,0 +1,17 @@
+partdown 3
+part "Klocek śruby prostowania" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Śruba M6 z nakrętką kontrującą ustawia poziom tacy: jeden obrót to 0,9 stopnia
+  sketch obrys on xz(-39 mm) { o = rect(26 mm, 32 mm, center: [-34 mm, -49 mm], corner: 2 mm) }
+  klocek = extrude(obrys, 11 mm, down: true)
+  frame czolo = place(origin: [-21 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sruba = hole(czolo, at: [44.5 mm, -48 mm], d: 6.4 mm)
+  sketch nakretka_obrys on yz(-41.6 mm) { o = rect(12 mm, 10.2 mm, center: [44.5 mm, -48 mm]) }
+  nakretka = cut(nakretka_obrys, depth: 5.4 mm)
+  frame lico = place(origin: [0, 50 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  mocowanie = hole(lico, at: [[-35 mm, 38 mm], [-35 mm, 58 mm]], d: 6.4 mm, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-34 mm, 39 mm, -46 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

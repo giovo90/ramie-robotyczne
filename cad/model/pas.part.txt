@@ -1,19 +1,21 @@
-partdown 2
+partdown 3
 part "Pas zębaty zamknięty" {
   material "Neoprene belt" (density: 0.00125 g/mm3)
   color "#23262a"
   bought
   designation "pas zamknięty, L = {dlugosc} mm"
-  param rozstaw: length = 80 in 30..300 "Odległość osi"
-  param d1: length = 19.1 in 8..40 "Średnica koła małego"
-  param d2: length = 85.94 in 8..120 "Średnica koła dużego"
-  param b: length = 15 in 5..25 "Szerokość pasa"
-  param g: length = 2 in 1..4 "Grubość pasa"
-  let dlugosc = round(2 * rozstaw + pi * (d1 + d2) / 2 + (d2 - d1) * (d2 - d1) / (4 * rozstaw))
+  param rozstaw: length = 80 mm in 30..300 mm "Odległość osi"
+  param d1: length = 19.1 mm in 8..40 mm "Średnica koła małego"
+  param d2: length = 85.94 mm in 8..120 mm "Średnica koła dużego"
+  param b: length = 15 mm in 5..25 mm "Szerokość pasa"
+  // why: grzbiet pasa leży na zębach koła, zęby pasa nie są pokazane
+  param gz: length = 1.7 mm in 0.5..4 mm "Grzbiet ponad średnicą podziałową"
+  param gw: length = 0.7 mm in 0.2..2 mm "Spód pasa pod średnicą podziałową"
+  let dlugosc = round((2 * rozstaw + pi * (d1 + d2) / 2 + (d2 - d1) * (d2 - d1) / (4 * rozstaw)) / 1 mm)
   // Duże koło w początku, małe koło na +x
   sketch profil on xy {
-    zew = slot(from: [0, 0], to: [rozstaw, 0], width: d2 + g, end_width: d1 + g)
-    wew = slot(from: [0, 0], to: [rozstaw, 0], width: d2 - g, end_width: d1 - g)
+    zew = slot(from: [0, 0], to: [rozstaw, 0], width: d2 + gz, end_width: d1 + gz)
+    wew = slot(from: [0, 0], to: [rozstaw, 0], width: d2 - gw, end_width: d1 - gw)
     o = zew - wew
   }
   pas = extrude(profil, b)

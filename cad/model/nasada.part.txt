@@ -1,23 +1,23 @@
-partdown 2
+partdown 3
 part "Nasada ramienia" {
   material "PETG"
   color "#e07b39"
   made by print(walls: 6, infill: 20)
   // Początek: oś obrotu, ramię biegnie w +x; ten sam wydruk dla L1 i L2
   // why: rdzeń siedzi między rurami, a śruby M5 idą przez obie rury na wylot; czopy w rurach pękały w analizie
-  param odstep: length = 52 in 48..60 "Odstęp między rurami"
-  param wys: length = 40 in 30..50 "Wysokość rury"
-  sketch rdzen_obrys on xy { o = rect(100, odstep - 0.2, center: [13, 0], corner: 2) }
+  param odstep: length = 52 mm in 48..60 mm "Odstęp między rurami"
+  param wys: length = 40 mm in 30..50 mm "Wysokość rury"
+  sketch rdzen_obrys on xy { o = rect(100 mm, odstep - 0.2 mm, center: [13 mm, 0], corner: 2 mm) }
   rdzen = extrude(rdzen_obrys, wys)
   // Wał drążony zaciśnięty śrubami przechodzącymi przez rury
-  otwor = hole(rdzen.top, at: [0, 0], d: 30.1)
-  sketch szczelina_obrys on rdzen.top { o = rect(40, 2, center: [-30, 0]) }
+  otwor = hole(rdzen.top, at: [0, 0], d: 30.1 mm)
+  sketch szczelina_obrys on rdzen.top { o = rect(40 mm, 2 mm, center: [-30 mm, 0]) }
   szczelina = cut(szczelina_obrys)
-  sruby = hole(rdzen.front, at: [[-29, 10], [-29, wys - 10], [29, 10], [29, wys - 10], [54, 10], [54, wys - 10]], d: 5.3)
-  // Śruby M4 koła zębatego
-  sruby_kola = hole(rdzen.bottom, at: ring(center: [0, 0], d: 56, count: 4, start: 45 deg), thread: "M4", depth: 14)
+  sruby = hole(rdzen.front, at: [[-29 mm, 10 mm], [-29 mm, wys - 10 mm], [29 mm, 10 mm], [29 mm, wys - 10 mm], [54 mm, 10 mm], [54 mm, wys - 10 mm]], d: 5.3 mm)
+  // Wkładki mosiężne M4 pod śruby koła zębatego; koło jest przykręcane od spodu
+  sruby_kola = hole(rdzen.bottom, at: ring(center: [0, 0], d: 56 mm, count: 4, start: 45 deg), d: 5.6 mm, depth: 10 mm)
   // why: druk 20 %; każdy kanał Ø3 dostaje 6 obrysów wokół siebie, więc w tym miejscu ścianka jest pełna (sztywność +35 %). Kanały zostają puste
-  zbrojenie = hole(rdzen.top, at: [[-12, -20.5], [-12, 20.5], [-4, -20.5], [-4, 20.5], [4, -20.5], [4, 20.5], [12, -20.5], [12, 20.5], [20, -13], [20, -4.5], [20, 4.5], [20, 13], [37, -20.5], [37, 20.5], [45.5, -20.5], [45.5, 20.5]], d: 3)
+  zbrojenie = hole(rdzen.top, at: [[-12 mm, -20.5 mm], [-12 mm, 20.5 mm], [-4 mm, -20.5 mm], [-4 mm, 20.5 mm], [4 mm, -20.5 mm], [4 mm, 20.5 mm], [12 mm, -20.5 mm], [12 mm, 20.5 mm], [20 mm, -13 mm], [20 mm, -4.5 mm], [20 mm, 4.5 mm], [20 mm, 13 mm], [37 mm, -20.5 mm], [37 mm, 20.5 mm], [45.5 mm, -20.5 mm], [45.5 mm, 20.5 mm]], d: 3 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame print_bed = place(origin: [13, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [13 mm, 0, 0], z: [0, 0, 1])
 }

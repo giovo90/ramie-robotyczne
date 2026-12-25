@@ -1,0 +1,15 @@
+partdown 3
+part "Śruby: połówki półki" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M5×16 ISO 4762"
+  // 3 szt., połówki półki; do każdej: nakrętka, 2 podkładki
+  sketch trzpien_1_o on xz(-5.3 mm) { o = repeat(circle(d: 4.1 mm), at: [[40 mm, 45 mm], [90 mm, 45 mm], [207 mm, 45 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 16.2 mm)
+  sketch leb_1_o on xz(-10.1 mm) { o = repeat(circle(d: 7.5 mm), at: [[40 mm, 45 mm], [90 mm, 45 mm], [207 mm, 45 mm]]) }
+  leb_1 = extrude(leb_1_o, 5 mm)
+  sketch nakretka_1_o on xz(5.3 mm) { o = repeat(polygon([[4.000 mm, 2.309 mm], [0.000, 4.619 mm], [-4.000 mm, 2.309 mm], [-4.000 mm, -2.309 mm], [-0.000, -4.619 mm], [4.000 mm, -2.309 mm]]), at: [[40 mm, 45 mm], [90 mm, 45 mm], [207 mm, 45 mm]]) }
+  nakretka_1 = extrude(nakretka_1_o, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

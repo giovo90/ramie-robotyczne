@@ -1,11 +1,11 @@
-partdown 2
+partdown 3
 part "Czujnik PINDA z MK3" {
   material "304 stainless"
   color "#d9822b"
   bought
   designation "Czujnik PINDA z MK3"
   mass 12 g
-  sketch profil on xy(-33) { o = circle(d: 8) }
-  czujnik = extrude(profil, 35)
+  sketch profil on xy(-33 mm) { o = circle(d: 8 mm) }
+  czujnik = extrude(profil, 35 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

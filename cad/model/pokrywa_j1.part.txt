@@ -1,0 +1,24 @@
+partdown 3
+part "Korpus J1, połówka przednia" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 6, infill: 20)
+  param loz: length = 42 mm in 32..47 mm "Średnica zewnętrzna łożyska"
+  param luz: length = 0.1 mm in 0..0.3 mm "Pół szczeliny między połówkami"
+  param grubosc: length = 45 mm in 36..50 mm "Odległość czoła od osi"
+  sketch blok_obrys on xy(-91 mm) { o = polygon([[-luz, -40 mm], [-luz, 40 mm], [2 mm - grubosc, 40 mm], [-grubosc, 38 mm], [-grubosc, -38 mm], [2 mm - grubosc, -40 mm]]) }
+  blok = extrude(blok_obrys, 114 mm)
+  sketch przelot_obrys on xy(23 mm) { o = circle(d: loz - 5 mm) }
+  przelot = cut(przelot_obrys, depth: 114 mm)
+  sketch gniazdo_g on xy(20 mm) { o = circle(d: loz + 0.05 mm) }
+  loz_gora = cut(gniazdo_g, depth: 7 mm)
+  sketch gniazdo_d on xy(-70 mm) { o = circle(d: loz + 0.05 mm) }
+  loz_dol = cut(gniazdo_d, depth: 7 mm)
+  // Śruby M6 × 120 z podkładkami na płaskim czole; pogłębienia pod łby osłabiały wydruk
+  frame przod = place(origin: [-grubosc, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  skrecenie = hole(przod, at: [[31 mm, 14 mm], [-31 mm, 14 mm], [31 mm, -40 mm], [-31 mm, -40 mm], [31 mm, -82 mm], [-31 mm, -82 mm]], d: 6.5 mm)
+  // Wkładki M4 uchwytu krańcówki
+  krancowka = hole(przod, at: [[0, 3.4 mm], [0, -16.6 mm]], d: 5.6 mm, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-grubosc, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

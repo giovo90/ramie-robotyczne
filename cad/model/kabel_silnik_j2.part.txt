@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: silnik J2" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Przewód Ø5: silnik J2"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[134 mm, 36 mm, -15 mm], [134 mm, 36 mm, -36 mm], [134 mm, 0, -36 mm], [168.5 mm, 0, -36 mm]], d: 5 mm, bend: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

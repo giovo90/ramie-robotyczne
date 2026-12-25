@@ -1,0 +1,15 @@
+partdown 3
+part "Śruby: gniazda sprężyn na szczęce górnej, łeb w środku sprężyny" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M3×10 ISO 4762"
+  // 2 szt., gniazda sprężyn na szczęce górnej, łeb w środku sprężyny; do każdej: nakrętka
+  sketch trzpien_1_o on xy(3.3 mm) { o = repeat(circle(d: 2.4 mm), at: [[-5 mm, -30 mm], [-5 mm, 30 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 10.2 mm)
+  sketch leb_1_o on xy(0.5 mm) { o = repeat(circle(d: 4.5 mm), at: [[-5 mm, -30 mm], [-5 mm, 30 mm]]) }
+  leb_1 = extrude(leb_1_o, 3 mm)
+  sketch nakretka_1_o on xy(8.7 mm) { o = repeat(polygon([[2.750 mm, 1.588 mm], [0.000, 3.175 mm], [-2.750 mm, 1.588 mm], [-2.750 mm, -1.588 mm], [-0.000, -3.175 mm], [2.750 mm, -1.588 mm]]), at: [[-5 mm, -30 mm], [-5 mm, 30 mm]]) }
+  nakretka_1 = extrude(nakretka_1_o, 2.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

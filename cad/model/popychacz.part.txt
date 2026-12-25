@@ -1,0 +1,19 @@
+partdown 3
+part "Popychacz prostowania" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek jak w szczęce dolnej; wisi pod nośnikiem, tylne czoło (x = -45) naciska na śrubę zderzaka przy posuwie od 55 do 40
+  // why: przednia część jest odsunięta od osi, bo przy pełnym wysunięciu mija napinacz pasa
+  sketch belka_obrys on xz(-49.2 mm) { o = rect(71.8 mm, 16 mm, center: [-6.9 mm, -44 mm], corner: 2 mm) + rect(43 mm, 31 mm, center: [7.5 mm, -36.5 mm], corner: 2 mm) }
+  belka = extrude(belka_obrys, 14.8 mm, down: true)
+  sketch nos_obrys on xz(-39.6 mm) { o = rect(42.8 mm, 16 mm, center: [-21.4 mm, -44 mm], corner: 2 mm) }
+  nos = extrude(nos_obrys, 11 mm, down: true)
+  sruby = hole(belka.top, at: [[4 mm, 54.6 mm], [19 mm, 54.6 mm]], d: 5.6 mm, depth: 10 mm)
+  // why: podkładka stalowa M8 wklejona w czoło, bo kula śruby wgniatałaby wydruk
+  // Kowadełko: śruba M4 z łbem kulistym we wkładce, żeby śruba prostowania nie wgniatała plastiku
+  frame tyl = place(origin: [-42.8 mm, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  kowadelko = hole(tyl, at: [-44.5 mm, -48 mm], d: 5.6 mm, depth: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-8 mm, 64 mm, -44 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

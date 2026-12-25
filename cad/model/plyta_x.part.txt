@@ -1,19 +1,19 @@
-partdown 2
+partdown 3
 part "Płyta wózków osi X" {
-  material "6061-T6"
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
   color "#c4c9cf"
   made by laser then thread
-  param grubosc: length = 10 in 6..15 "Grubość płyty"
-  // why: y od -30, bo bliżej kolumny jeździ płyta osi Z
-  // why: wycięte naroże robi miejsce na silnik X wiszący pod dolną płytą
-  sketch obrys on xy { o = rect(276, 94, center: [-134, 17], corner: 6) - rect(75, 60, center: [-241.5, -24]) }
+  // why: dwie takie płyty leżą na sobie przy każdej parze wózków; cały komplet blach wycina się z jednego arkusza 5
+  param grubosc: length = 5 mm in 4..10 mm "Grubość blachy"
+  // why: y od -30, bo bliżej kolumny jeździ płyta osi Z; wycięte naroże robi miejsce na silnik X pod dolną płytą
+  sketch obrys on xy { o = rect(276 mm, 94 mm, center: [134 mm, 17 mm], corner: 6 mm) - rect(75 mm, 60 mm, center: [241.5 mm, -24 mm]) }
   plyta = extrude(obrys, grubosc)
-  // Dwa wózki HGH15CA, rozstaw 200 mm
-  sruby_wozkow = hole(plyta.top, at: [[-248, 17], [-222, 17], [-248, 43], [-222, 43], [-48, 17], [-22, 17], [-48, 43], [-22, 43]], d: 4.5)
+  // Dwa wózki HGH15CA, rozstaw 200; otwory 5 dają 0,5 na ustawienie prostopadłości
+  sruby_wozkow = hole(plyta.top, at: [[248 mm, 17 mm], [222 mm, 17 mm], [248 mm, 43 mm], [222 mm, 43 mm], [48 mm, 17 mm], [22 mm, 17 mm], [48 mm, 43 mm], [22 mm, 43 mm]], d: 5 mm)
   // Siodło kolumny, śruby M6
-  sruby_siodla = hole(plyta.top, at: [[-185, -12], [-166, -12], [-185, 48], [-166, 48], [-92, -8], [-92, 48]], d: 6.5)
-  // Uchwyt prowadnika kablowego
-  sruby_kabli = hole(plyta.top, at: [[-120, 56], [-70, 56]], thread: "M4")
+  sruby_siodla = hole(plyta.top, at: [[185 mm, -12 mm], [166 mm, -12 mm], [185 mm, 48 mm], [166 mm, 48 mm], [92 mm, -8 mm], [92 mm, 48 mm]], d: 6.5 mm)
+  // Uchwyt prowadnika kablowego i czujnika PINDA
+  sruby_kabli = hole(plyta.top, at: [[56 mm, 52 mm], [74 mm, 52 mm]], thread: "M4")
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame ox = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

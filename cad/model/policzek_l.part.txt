@@ -1,14 +1,15 @@
-partdown 2
-part "Policzek z krzywką" {
-  material "6061-T6"
+partdown 3
+part "Policzek ze zderzakiem prostowania" {
+  material "6082-T6" (density: 2700 kg/m3, modulus: 70000 MPa, yield: 250 MPa)
   color "#c4c9cf"
   made by laser
-  // why: rolka na wózku posuwu toczy się po górnej krawędzi; przy cofaniu wózka krzywka podnosi chwytak z 15 stopni do poziomu, bez silnika
-  // Obrys liczy tools/pochylenie.py z kąta, położenia osi i zakresu posuwu (46 do 160 mm). Układ jak w korpusie: x w stronę płyty, z = 0 to spód płyty
-  param grubosc: length = 5 in 4..8 "Grubość blachy"
-  sketch obrys on xz { o = polygon([[-72.00, 45.00], [32.00, 45.00], [32.00, 32.00], [-22.00, 32.00], [-22.00, 7.00], [-38.00, 7.00], [-38.00, -26.38], [-36.00, -27.38], [-0.73, -36.70], [49.00, -46.00], [55.00, -46.00], [61.00, -46.00], [64.62, -46.09], [68.10, -46.35], [71.47, -46.80], [74.73, -47.43], [77.90, -48.24], [81.00, -49.24], [84.03, -50.42], [87.02, -51.78], [89.97, -53.32], [92.88, -55.05], [95.77, -56.95], [98.63, -59.01], [101.48, -61.22], [104.31, -63.58], [107.15, -66.06], [109.98, -68.65], [112.84, -71.33], [115.72, -74.07], [118.66, -76.85], [121.66, -79.65], [124.76, -82.44], [127.97, -85.18], [131.34, -87.84], [134.89, -90.38], [138.65, -92.75], [142.67, -94.88], [146.96, -96.73], [151.54, -98.20], [157.33, -99.76], [160.33, -103.76], [155.97, -112.32], [153.97, -112.32], [148.17, -110.76], [142.01, -109.83], [136.58, -107.49], [131.61, -104.84], [127.06, -101.99], [122.90, -99.01], [119.07, -95.98], [115.51, -92.95], [112.19, -89.96], [109.05, -87.04], [106.07, -84.21], [103.22, -81.50], [100.47, -78.92], [97.80, -76.49], [95.21, -74.22], [92.69, -72.12], [90.23, -70.21], [87.82, -68.47], [85.46, -66.92], [83.14, -65.55], [80.86, -64.35], [78.59, -63.31], [76.32, -62.43], [74.02, -61.69], [71.67, -61.09], [69.22, -60.62], [66.65, -60.28], [63.92, -60.07], [61.00, -60.00], [10.00, -66.00], [-56.00, -60.00], [-72.00, -44.00]]) }
+  // why: zastępuje dużą krzywkę; trzyma tylko klocek ze śrubą M6, o którą popychacz wózka opiera się na ostatnich 15 posuwu i prostuje chwytak
+  // Układ jak w korpusie: x w stronę płyty, z = 0 to spód płyty
+  param grubosc: length = 5 mm in 4..6 mm "Grubość blachy"
+  sketch obrys on xz { o = polygon([[-72 mm, 45 mm], [32 mm, 45 mm], [32 mm, 32 mm], [-22 mm, 32 mm], [-22 mm, 7 mm], [-40 mm, 7 mm], [-40 mm, -29 mm], [-18 mm, -35.5 mm], [-18 mm, -66 mm], [-56 mm, -66 mm], [-72 mm, -50 mm]], corner: 1.5 mm) }
   plyta = extrude(obrys, grubosc)
-  os_pochylenia = hole(plyta.front, at: [-35, 17], d: 10.1)
-  sruby = hole(plyta.front, at: [[-42, 39], [-5, 39], [26, 39]], d: 5.5)
+  os_pochylenia = hole(plyta.front, at: [-35 mm, 17 mm], d: 10.1 mm)
+  sruby = hole(plyta.front, at: [[-60 mm, 39 mm], [-15 mm, 39 mm], [26 mm, 39 mm]], d: 5.5 mm)
+  zderzak = hole(plyta.front, at: [[-35 mm, -38 mm], [-35 mm, -58 mm]], d: 5.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

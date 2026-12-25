@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: uchwyt prowadnika X i czujnika, gwint w płycie" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M4×16 ISO 4762"
+  // 2 szt., uchwyt prowadnika X i czujnika, gwint w płycie; do każdej: podkładka
+  sketch trzpien_1_o on xy(-10 mm) { o = repeat(circle(d: 3.2 mm), at: [[56 mm, 52 mm], [74 mm, 52 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 16.2 mm)
+  sketch leb_1_o on xy(6 mm) { o = repeat(circle(d: 6 mm), at: [[56 mm, 52 mm], [74 mm, 52 mm]]) }
+  leb_1 = extrude(leb_1_o, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

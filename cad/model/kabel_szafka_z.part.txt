@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: silniki J1, J2, J3, posuw, serwo, czujniki: szafka do prowadnika Z" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Wiązka Ø9: silniki J1, J2, J3, posuw, serwo, czujniki: szafka do prowadnika Z"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[205 mm, -148 mm, -190 mm], [205 mm, -148 mm, -14 mm], [190 mm, -181 mm, -14 mm], [190 mm, -181 mm, -52 mm]], d: 9 mm, bend: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

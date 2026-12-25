@@ -1,17 +1,17 @@
-partdown 2
+partdown 3
 part "Koło zębate małe" {
   material "6061-T6"
   color "#d3d7db"
   bought
-  designation "Koło zębate, Ø podziałowa {dp} mm, otwór {otwor} mm, pas {pas} mm"
+  designation "Koło zębate, Ø podziałowa {dp:mm} mm, otwór {otwor:mm} mm, pas {pas:mm} mm"
   // rough: zęby pokazane jako walec o średnicy podziałowej
-  param dp: length = 19.1 in 8..60 "Średnica podziałowa"
-  param b: length = 22 in 6..30 "Długość"
-  param otwor: length = 8 in 4..14 "Otwór"
-  param pas: length = 16 in 6..18 "Szerokość rowka pasa"
-  sketch profil on xy { o = circle(d: dp + 4) - circle(d: otwor) }
+  param dp: length = 19.1 mm in 8..60 mm "Średnica podziałowa"
+  param b: length = 22 mm in 6..30 mm "Długość"
+  param otwor: length = 8 mm in 4..14 mm "Otwór"
+  param pas: length = 16 mm in 6..18 mm "Szerokość rowka pasa"
+  sketch profil on xy { o = circle(d: dp + 4 mm) - circle(d: otwor) }
   walec = extrude(profil, b)
-  sketch rowek_plan on xy(b / 2 + pas / 2) { o = circle(d: dp + 6) - circle(d: dp - 2.2) }
+  sketch rowek_plan on xy(b / 2 + pas / 2) { o = circle(d: dp + 6 mm) - circle(d: dp - 2.2 mm) }
   rowek = cut(rowek_plan, depth: pas)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Silnik NEMA17 z MK3" {
   material "Motor" (density: 0.005 g/mm3)
   color "#2d3136"
@@ -6,15 +6,15 @@ part "Silnik NEMA17 z MK3" {
   designation "Silnik NEMA17 z MK3"
   mass 280 g
   // rough: długość 40 i wał 24 mm przyjęte, do zmierzenia
-  param dlugosc: length = 40 in 34..60 "Długość korpusu"
+  param dlugosc: length = 40 mm in 34..60 mm "Długość korpusu"
   // Lico montażowe na z = 0, korpus w dół, wał w górę
-  sketch korpus_obrys on xy(-dlugosc) { o = polygon([[-21.1, -16], [-16, -21.1], [16, -21.1], [21.1, -16], [21.1, 16], [16, 21.1], [-16, 21.1], [-21.1, 16]]) }
+  sketch korpus_obrys on xy(-dlugosc) { o = polygon([[-21.1 mm, -16 mm], [-16 mm, -21.1 mm], [16 mm, -21.1 mm], [21.1 mm, -16 mm], [21.1 mm, 16 mm], [16 mm, 21.1 mm], [-16 mm, 21.1 mm], [-21.1 mm, 16 mm]]) }
   korpus = extrude(korpus_obrys, dlugosc)
-  sketch kolnierz on korpus.top { o = circle(d: 22) }
-  centrowanie = extrude(kolnierz, 2)
-  sketch wal_obrys on korpus.top { o = circle(d: 5) }
-  wal = extrude(wal_obrys, 24)
-  sruby = hole(korpus.top, at: grid(center: [0, 0], count: [2, 2], step: [31, 31]), thread: "M3", depth: 4.5)
+  sketch kolnierz on korpus.top { o = circle(d: 22 mm) }
+  centrowanie = extrude(kolnierz, 2 mm)
+  sketch wal_obrys on korpus.top { o = circle(d: 5 mm) }
+  wal = extrude(wal_obrys, 24 mm)
+  sruby = hole(korpus.top, at: grid(center: [0, 0], count: [2, 2], step: [31 mm, 31 mm]), thread: "M3", depth: 4.5 mm)
   color korpus.top "#b9bfc6"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

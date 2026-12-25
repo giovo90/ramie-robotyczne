@@ -1,15 +1,15 @@
 {
  "title": "Szczęka górna zamknięta: sprężyny 106 N",
- "format": "3.154",
+ "format": "5.158",
  "target": 2,
  "body": "szczeka_g",
  "inputs": [],
- "partMaterial": "6061-T6",
+ "partMaterial": "6082-T6",
  "madeFor": {
-  "loads": "source=d43ttoq2166136261;axis=z;parts=0cgmo,3,0 0v6zz,1,0 0yvlh,2,0 1b4jz,1,0 1cz4e,1,0 1efg4,1,1 2lfwi,2,0 2u7fn,11,0 321ip,8,0 32l5x,1,0 3wxhs,5,0 41325,2,2 4wunx,1,0 4xhqn,1,0 5d0gz,1,0 5ml7a,4,2 6h3qv,2,0 6m6kj,2,0 73q1i,2,0 7q7gh,2,0 7zrrg,6,0 80dyi,2,0 8aggd,1,1 8snpc,1,1 9eco7,1,0 9stok,2,0 aefe6,1,0 bi98u,2,0 envbe,1,0 evy5w,2,0 f8gps,2,0 fdjhg,1,0 fgvcb,1,0 gy98h,4,0 i51ko,1,1 i9uef,2,0 jexfi,2,0 k4get,1,0 kspqi,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 m6rk6,1,0 mvmj5,6,0 mx32g,1,0 o01s2,1,0 or6v6,14,0 p2w47,1,0 plfel,1,0 qruhz,4,0 r22xs,3,0 rbllg,2,0 rngdq,4,0 sfwor,2,0 szlp6,1,0 tm3f4,1,0 tzxei,2,2 u58u5,1,0 ugom3,1,0 vec3i,3,0 vh35h,1,0 w8x6l,1,1 wyk1v,14,0 ygowm,4,0 z0j2o,4,0 zb6l5,1,0 zjm2x,2,0 ztcuq,1,0;1efg4:contact=-11,41,-11,41 -76,62,50,55 3.5,8.5,3.5,8.5;41325:contact=-11,41,-2.8,-2.8,18.8,18.8 -76,62,-54,42,-42,54 3.5,8.5,3.5,3.5,3.5,3.5;5ml7a:contact=-11,41,21.5,21.5,40.5,40.5 -76,62,-62,38,-38,62 3.5,8.5,3.5,3.5,3.5,3.5;8aggd:contact=-11,41,-10.2,-3.8 -76,62,-73.7,-67.3 3.5,8.5,3.5,8.5;8snpc:contact=-11,41,-11,-8 -76,62,-55,-50 3.5,8.5,3.5,8.5;i51ko:contact=-11,41,-11,41 -76,62,-65,62 3.5,8.5,3.5,7;tzxei:contact=-11,41,-10,-10,0,0 -76,62,-35,25,-25,35 3.5,8.5,3.5,3.5,3.5,3.5;w8x6l:contact=-11,41,-11,-8 -76,62,-50,50 3.5,8.5,7,8.5;i51ko:material=PETG;#=d7des",
-  "touches": "0=0.91;0:i51ko=0.89;1=1;1:i51ko=1;1:tzxei=1;2=1;2:i51ko=1;2:tzxei=1;3=1;3:i51ko=1;3:5ml7a=1;4=1;4:1efg4=1;4:i51ko=1;4:5ml7a=1",
-  "strength": "formed=;settings=1o5yncp;layers=",
-  "answer": "source=d43ttoq2166136261;axis=z;solid=2911490734;strength=3673184331;up=[0,0,1];asked=3865166014;seconds=15",
+  "loads": "source=dftznum2166136261;axis=z;parts=0972g,3,0 0cgmo,1,0 0ei3d,1,0 0yvlh,2,0 16qle,1,0 19euw,1,0 1b4jz,1,0 1c82t,7,0 1cz4e,1,0 1efg4,1,1 1tufh,3,0 2eui5,2,0 2khi6,1,0 2lfwi,2,0 2tt6q,1,0 2u7fn,10,0 2vzel,1,0 31eg2,1,0 36ph2,1,0 36ve9,1,0 3wxhs,5,0 400nm,1,1 41325,2,2 49ig3,2,0 4t4pm,3,0 4whfn,1,0 4wunx,1,0 4xhqn,1,0 584jf,1,0 5cz3x,11,0 5d0gz,1,0 5faz5,1,0 5ml7a,4,2 5og5w,1,0 61aj7,1,0 63vv0,1,0 68p0w,11,0 6abak,1,0 6ahr3,1,0 6h3qv,2,0 6m6kj,2,0 6szcd,1,0 70mt5,2,0 73q1i,2,0 7q2q1,10,0 7q7gh,2,0 7y8x4,1,0 7zrrg,6,0 80dyi,2,0 80wdb,1,0 864xb,1,0 89pwk,1,0 8aggd,1,1 8snpc,1,1 9eco7,1,0 9mklp,1,0 9stok,2,0 9vqkd,1,0 9zsga,1,0 a4avl,1,0 a9jxt,1,0 aefe6,1,0 alxs4,1,0 ash7p,1,0 aubno,1,0 bi98u,2,0 c02f8,1,0 ckue8,1,0 clnpy,1,0 cq3uc,1,0 d1p2n,2,0 d66bg,1,0 d7d4s,1,0 djv2o,11,0 e12rc,2,0 e64xs,1,0 edqps,2,0 envbe,2,0 evy5w,2,0 ewets,1,0 f4tdg,6,0 f8gps,2,0 fb30s,1,0 fdjhg,1,0 fgvcb,1,0 fo0iu,1,0 fo5ov,1,0 garhp,1,0 gy98h,4,0 h9qct,2,0 hxu53,1,0 i51ko,1,1 i9uef,3,0 iah83,4,0 id8po,6,0 iortk,1,0 isdva,1,0 jat7z,1,0 jexfi,2,0 jgjkz,1,0 jsdjx,1,1 jugfu,1,0 k4get,1,0 kpao3,4,0 kspqi,1,0 l3ube,1,1 la8lq,1,0 lr0gy,3,0 lu052,1,0 lvdza,2,0 lxe8k,1,0 m6rk6,1,0 m7d5m,2,0 mvmj5,6,0 mx32g,1,0 ndck8,1,0 ndyp8,1,0 nka3c,1,0 o01s2,1,0 o2q39,1,0 o33k2,1,0 o4vin,1,0 oabcf,1,0 oepbq,1,0 og20f,1,0 om399,1,0 or6v6,14,0 oto5w,1,0 oymru,1,0 p2e1f,1,0 p2w47,1,0 pc7ll,1,0 peg6u,1,0 plfel,2,0 q0m3y,1,0 qaxyi,1,0 qebvh,1,0 qruhz,8,0 qsg36,1,0 r22xs,3,0 rac23,1,0 rbllg,2,0 rfm1i,1,0 rngdq,4,0 sfo42,2,0 sfwor,4,0 skk2j,1,0 srndf,1,0 szlp6,1,0 t54nu,1,0 tm3f4,1,0 tzxei,2,2 u2mwi,1,0 u58u5,1,0 ubupa,2,0 ugom3,1,0 ui17e,4,0 us10k,1,0 ut8gl,1,0 uuznd,2,0 v6pq9,1,0 vec3i,3,0 vl7k6,1,0 vovrr,2,0 vt4ws,1,0 vta0v,2,0 w01yt,1,0 w6wg5,2,0 w8x6l,1,1 wt2na,1,0 wwp1q,4,0 wyk1v,14,0 wz88i,1,0 xjg3a,7,0 y2d3x,1,0 ygo79,10,0 ygowm,4,0 yy047,1,0 yz01h,2,0 yzgcy,1,0 z0j2o,4,0 zb6l5,1,0 zjm2x,4,0 ztcuq,1,0 zw6la,1,0 zzzvy,1,0;1efg4:contact=-11,41,-11,-8 -76,62,50,55 3.5,8.5,3.5,8.5;400nm:contact=-11,41,-11,41 -76,62,-34.5,3.5 3.5,8.5,3.5,8.5;41325:contact=-11,41,-2.8,-2.8,18.8,18.8 -76,62,-54,42,-42,54 3.5,8.5,3.5,3.5,3.5,3.5;5ml7a:contact=-11,41,21.5,21.5,40.5,40.5 -76,62,-62,38,-38,62 3.5,8.5,3.5,3.5,3.5,3.5;8aggd:contact=-11,41,-10.2,-3.8 -76,62,-73.7,-67.3 3.5,8.5,3.5,8.5;8snpc:contact=-11,41,-11,-8 -76,62,-55,-50 3.5,8.5,7,8.5;i51ko:contact=-11,41,-11,41 -76,62,-65,62 3.5,8.5,3.5,7;jsdjx:contact=-11,41,-7.8,-2.3 -76,62,-33.2,33.2 3.5,8.5,3.5,8.5;l3ube:contact=-11,41,-1,17 -76,62,-50.2,50.2 3.5,8.5,3.5,8.5;tzxei:contact=-11,41,-10,-10,0,0 -76,62,-35,25,-25,35 3.5,8.5,3.5,3.5,3.5,3.5;w8x6l:contact=-11,41,-11,-8 -76,62,-50,50 3.5,8.5,7,8.5;i51ko:material=PETG;l3ube:material=Steel 8.8;i51ko:layout=8050,0,13.3,7.5,-19,52,138,5;5ml7a:layout=1820,50,31,0,1,52,138,5;tzxei:layout=390,30,-5,0,-6.3,52,138,5;400nm:layout=25700,0,75,-15.5,-8.3,52,138,5;jsdjx:layout=863,0,-5,0,7,52,138,5;#=9x9yg4",
+  "touches": "0=1;0:i51ko=0.89;0:l3ube=1;1=1;1:i51ko=1;1:tzxei=1;1:400nm=1;1:jsdjx=1;2=1;2:i51ko=1;2:tzxei=1;2:jsdjx=1;3=1;3:i51ko=1;3:5ml7a=1;4=1;4:i51ko=1;4:5ml7a=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=350240581;yield=250",
+  "answer": "source=dftznum2166136261;axis=z;solid=3549801673;strength=3186267062;up=[0,0,1];asked=3865166014;seconds=11",
   "edges": "1m7tvgq=x -5~-5 -11~41 middle min0:-6.6 max0:-3.4,y -33.5~-33.5 -76~62 near min0:-31.6 max1:-46.3,z 3.5~3.5 3.5~3.5 near min:3.5 min:3.5|sprezyny hole [0,0,-1] from [-6.6,-31.6,3.5] to [-3.4,-28.4,8.5] 0t7z-m3x4-314-bbxp-@a0cf|oprawki hole [0,0,-1] from [-0.5,-49.7,3.5] to [2.9,-46.3,8.5] 0t7z-lbb2-314-63sk-e3ke-@y4fg;1icxju1=x -5~-5 -11~41 middle min0:-6.6 max0:-3.4,y 33.5~33.5 -76~62 near max0:31.6 min1:46.3,z 3.5~3.5 3.5~3.5 near min:3.5 min:3.5|sprezyny hole [0,0,-1] from [-6.6,28.4,3.5] to [-3.4,31.6,8.5] 0t7z-o4ff-314-447o-@b16w|oprawki hole [0,0,-1] from [-0.5,46.3,3.5] to [2.9,49.7,8.5] 0t7z-bkrc-314-d4lr-wai7-@pt7u;15iyl3y=x 31~31 -11~41 middle max:41 min0:21,y -50~-50 -76~62 near min1:-54 min2:-49.7,z 3.5~3.5 3.5~3.5 near min:3.5 min:3.5|dzwignia flat [-1,0,0] from [21,-59,3.5] to [21,-54,8.5] 0t7z-htor-100-n717-020c-@gnft|dzwignia flat [0,-1,0] from [1,-54,3.5] to [21,-54,8.5] 0t7z-seke-100-28l6-fg85-@3lek|oprawki hole [0,0,-1] from [13.1,-49.7,3.5] to [16.5,-46.3,8.5] 0t7z-em1k-314-wai7-d4lr-@4iwj;1u5q969=x 31~31 -11~41 middle max:41 min0:21,y 50~50 -76~62 near min1:54 max2:49.7,z 3.5~3.5 3.5~3.5 near min:3.5 min:3.5|dzwignia flat [-1,0,0] from [21,54,3.5] to [21,59,8.5] 0t7z-b6mv-100-ibi3-h4yo-@gnft|dzwignia flat [0,1,0] from [-7,54,3.5] to [21,54,8.5] 0t7z-9ak9-100-ntjn-bebk-@hyvc|oprawki hole [0,0,-1] from [13.1,46.3,3.5] to [16.5,49.7,8.5] 0t7z-seke-314-e3ke-63sk-@ec8x"
  },
  "partBox": [
@@ -35,8 +35,8 @@
    "faces": [
     "dzwignia flat [0,0,-1] from [-11,-76,3.5] to [41,62,3.5] 0t7z-lpm3-71-@544q"
    ],
-   "spot": [-5,-33.5,3.5],
-   "newtons": [0,0,53],
+   "spot": ["-5 mm","-33.5 mm","3.5 mm"],
+   "force": [0,0,"53 N"],
    "supports": false
   },
   {
@@ -44,8 +44,8 @@
    "faces": [
     "dzwignia flat [0,0,-1] from [-11,-76,3.5] to [41,62,3.5] 0t7z-lpm3-71-@544q"
    ],
-   "spot": [-5,33.5,3.5],
-   "newtons": [0,0,53],
+   "spot": ["-5 mm","33.5 mm","3.5 mm"],
+   "force": [0,0,"53 N"],
    "supports": false
   },
   {
@@ -53,8 +53,8 @@
    "faces": [
     "dzwignia flat [0,0,-1] from [-11,-76,3.5] to [41,62,3.5] 0t7z-lpm3-71-@544q"
    ],
-   "spot": [31,-50,3.5],
-   "newtons": [7.5,0,30],
+   "spot": ["31 mm","-50 mm","3.5 mm"],
+   "force": ["7.5 N",0,"30 N"],
    "supports": false
   },
   {
@@ -62,8 +62,8 @@
    "faces": [
     "dzwignia flat [0,0,-1] from [-11,-76,3.5] to [41,62,3.5] 0t7z-lpm3-71-@544q"
    ],
-   "spot": [31,50,3.5],
-   "newtons": [7.5,0,30],
+   "spot": ["31 mm","50 mm","3.5 mm"],
+   "force": ["7.5 N",0,"30 N"],
    "supports": false
   }
  ]

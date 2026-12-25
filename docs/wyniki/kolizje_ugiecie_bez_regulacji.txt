@@ -1,0 +1,99 @@
+Pary stykające się z zasady (łożyska, taca, szczęki): ciegno/szczeka_g, drzwi_h2d/h2d, drzwi_x1/x1, guma_d1/zaczep_r, guma_d2/zaczep_r, guma_g1/zaczep_r, guma_g2/zaczep_r, k_l1/k_l2, korpus/kranc_t0, loz_j1d/wal_j1, loz_j1g/dystans_j1, loz_j1g/wal_j1, loz_j2d/wal_j2, loz_j2g/dystans_j2, loz_j2g/wal_j2, loz_j3d/wal_j3, loz_j3g/dystans_j3, loz_j3g/wal_j3, pas_j1/kolo_j1, pas_j2/kolo_j2, pas_j3/kolo_j3, sprezyna_1/szczeka_g, sprezyna_2/szczeka_g, zl_zderzak/zl_kowadelko
+mk4_1 -> polka_1: 600 położeń, kolizje: 7
+     Szczęki na zaczep uchwyt_ur szyna_g1 3.91 (-2273.0, 27.0, 901.0) 0.16
+     Odrywanie przodu płyty uchwyt_ur szyna_g1 7.96 (-2348.0, 37.0, 905.0) 0.02
+     Ściąganie pochylonej płyty gab_mk4 mk4_1 77.31 (-2420.0, 255.0, 972.0) 0.74
+     Wsuwanie pochylonej płyty gab_mk4 polka_1l 66.7 (426.0, 86.0, 978.0) 0.07
+     Wsuwanie pochylonej płyty gab_mk4 polka_1p 120.78 (686.0, 315.0, 968.0) 1.0
+     Opuszczenie przodu płyty uchwyt_ur szyna_g2 8.18 (633.0, 57.0, 898.0) 1.0
+     Wyjazd spod zaczepu uchwyt_ur szyna_g2 3.91 (636.0, 27.0, 902.0) 0.84
+regal -> mk4_1: 564 położeń, kolizje: 2
+     Wsuwanie pochylonej płyty pla_mk4 mk4_1 64.48 (-2451.0, 321.0, 972.0) 1.0
+     Wyjazd spod zaczepu uchwyt_ur szyna_g1 3.91 (-2273.0, 27.0, 901.0) 0.84
+mk4_2 -> polka_2: 600 położeń, kolizje: 7
+     Szczęki na zaczep uchwyt_ur szyna_g1 3.91 (-1699.0, 27.0, 902.0) 0.16
+     Odrywanie przodu płyty uchwyt_ur szyna_g1 7.96 (-1836.0, 37.0, 905.0) 0.02
+     Ściąganie pochylonej płyty gab_mk4 mk4_2 77.31 (-1870.0, 255.0, 972.0) 0.74
+     Wsuwanie pochylonej płyty gab_mk4 polka_2l 66.7 (721.0, 86.0, 978.0) 0.07
+     Wsuwanie pochylonej płyty gab_mk4 polka_2p 120.78 (981.0, 315.0, 968.0) 1.0
+     Opuszczenie przodu płyty uchwyt_ur szyna_g2 14.44 (928.0, 57.0, 899.0) 0.93
+     Wyjazd spod zaczepu uchwyt_ur szyna_g2 3.91 (931.0, 27.0, 902.0) 0.84
+regal -> mk4_2: 564 położeń, kolizje: 2
+     Wsuwanie pochylonej płyty pla_mk4 mk4_2 64.48 (-1901.0, 321.0, 972.0) 1.0
+     Wyjazd spod zaczepu uchwyt_ur szyna_g1 3.91 (-1699.0, 27.0, 902.0) 0.84
+x1 -> polka_3: 864 położeń, kolizje: 18
+     Hak w ucho ucho_x1 taca_p 5.65 (-1037.0, 51.0, 1123.0) 1.0
+     Otwieranie drzwi X1 ucho_x1 taca_p 15.21 (-1071.0, -98.0, 1117.0) 0.38
+     Hak z ucha ucho_x1 taca_p 5.76 (-1451.0, -294.0, 1123.0) 0.26
+     Odjazd od drzwi ucho_x1 taca_p 3.42 (-1451.0, -289.0, 1123.0) 0.16
+     Pochylenie i wysunięcie szczęk uchwyt_ur x1 8.2 (-1153.0, 80.0, 942.0) 1.0
+     Szczęki na zaczep uchwyt_ur x1 15.19 (-1372.0, 80.0, 945.0) 0.16
+     Dolne szczęki pod zaczep uchwyt_ur x1 4.53 (-1153.0, 125.0, 941.0) 0.02
+     Zaciśnięcie szczęk uchwyt_ur x1 1.59 (-1153.0, 125.0, 944.0) 0.02
+     Odrywanie przodu płyty belka x1 0.07 (-1245.0, 106.0, 945.0) 0.02
+     Odrywanie przodu płyty napinacz x1 0.71 (-1208.0, 111.0, 944.0) 0.02
+     Odrywanie przodu płyty popychacz x1 0.33 (-1290.0, 110.0, 945.0) 0.02
+     Odrywanie przodu płyty uchwyt_ur x1 9.09 (-1152.0, 122.0, 937.0) 0.02
+     Odrywanie przodu płyty k_serwo x1 0.81 (-1161.0, 115.0, 945.0) 0.02
+     Ściąganie pochylonej płyty gab_x1 x1 170.4 (-1356.0, 402.0, 1006.0) 0.62
+     Wsuwanie pochylonej płyty gab_x1 polka_3l 65.94 (1015.0, 86.0, 978.0) 0.07
+     Wsuwanie pochylonej płyty gab_x1 polka_3p 128.55 (1272.0, 263.0, 972.0) 0.16
+     Opuszczenie przodu płyty uchwyt_ur szyna_g2 8.18 (1223.0, 57.0, 898.0) 1.0
+     Wyjazd spod zaczepu uchwyt_ur szyna_g2 33.6 (500.0, 38.0, 905.0) 0.5
+regal -> x1: 840 położeń, kolizje: 9
+     Wsuwanie pochylonej płyty pla_x1 x1 65.99 (-1104.0, 401.0, 1018.0) 1.0
+     Opuszczenie przodu płyty uchwyt_ur x1 1.59 (-1153.0, 125.0, 944.0) 1.0
+     Otwarcie szczęk uchwyt_ur x1 1.59 (-1153.0, 125.0, 944.0) 0.02
+     Zejście pod zaczep uchwyt_ur x1 4.58 (-1153.0, 125.0, 941.0) 1.0
+     Wyjazd spod zaczepu uchwyt_ur x1 15.19 (-1372.0, 80.0, 945.0) 0.84
+     Hak nad ucho ucho_x1 taca_p 3.42 (-1451.0, -289.0, 1123.0) 0.84
+     Hak w ucho ucho_x1 taca_p 5.76 (-1451.0, -294.0, 1123.0) 0.74
+     Zamykanie drzwi X1 ucho_x1 taca_p 15.21 (-1071.0, -98.0, 1117.0) 0.62
+     Hak z ucha ucho_x1 taca_p 5.16 (-1037.0, 51.0, 1123.0) 0.02
+h2d -> polka_4: 864 położeń, kolizje: 18
+     Hak w ucho ucho_h2d taca_p 5.65 (-472.0, 51.0, 1123.0) 1.0
+     Otwieranie drzwi H2D ucho_h2d taca_p 15.2 (-515.0, -129.0, 1117.0) 0.5
+     Hak z ucha ucho_h2d taca_p 5.43 (-951.0, -353.0, 1123.0) 0.26
+     Odjazd od drzwi ucho_h2d taca_p 3.08 (-951.0, -351.0, 1123.0) 0.16
+     Pochylenie i wysunięcie szczęk uchwyt_ur h2d 13.16 (-603.0, 85.0, 956.0) 1.0
+     Szczęki na zaczep uchwyt_ur h2d 20.15 (-872.0, 80.0, 960.0) 0.16
+     Dolne szczęki pod zaczep uchwyt_ur h2d 5.59 (-603.0, 130.0, 955.0) 0.02
+     Zaciśnięcie szczęk uchwyt_ur h2d 2.65 (-603.0, 130.0, 958.0) 1.0
+     Odrywanie przodu płyty belka h2d 1.1 (-683.0, 111.0, 959.0) 0.02
+     Odrywanie przodu płyty napinacz h2d 1.75 (-657.0, 116.0, 959.0) 0.02
+     Odrywanie przodu płyty popychacz h2d 1.28 (-726.0, 115.0, 959.0) 0.02
+     Odrywanie przodu płyty uchwyt_ur h2d 10.14 (-602.0, 127.0, 951.0) 0.02
+     Odrywanie przodu płyty k_serwo h2d 1.26 (-610.0, 114.0, 960.0) 0.02
+     Ściąganie pochylonej płyty gab_h2d h2d 190.47 (-853.0, 469.0, 1020.0) 0.07
+     Wsuwanie pochylonej płyty gab_h2d polka_4l 70.29 (1339.0, 358.0, 967.0) 0.62
+     Wsuwanie pochylonej płyty gab_h2d polka_4p 172.76 (1339.0, 267.0, 971.0) 0.62
+     Opuszczenie przodu płyty uchwyt_ur szyna_g2 14.44 (1588.0, 57.0, 899.0) 0.93
+     Wyjazd spod zaczepu uchwyt_ur szyna_g2 33.6 (500.0, 38.0, 905.0) 0.5
+regal_h -> h2d: 840 położeń, kolizje: 10
+     Wsuwanie pochylonej płyty pla_h2d h2d 3.68 (-852.0, 465.0, 1028.0) 1.0
+     Opuszczenie przodu płyty uchwyt_ur h2d 2.65 (-603.0, 130.0, 958.0) 1.0
+     Otwarcie szczęk uchwyt_ur h2d 2.65 (-603.0, 130.0, 958.0) 1.0
+     Zejście pod zaczep uchwyt_ur h2d 5.65 (-603.0, 130.0, 955.0) 1.0
+     Wyjazd spod zaczepu uchwyt_ur h2d 20.15 (-872.0, 80.0, 960.0) 0.84
+     Schowanie szczęk uchwyt_ur h2d 5.36 (-599.0, 81.0, 956.0) 0.02
+     Hak nad ucho ucho_h2d taca_p 3.08 (-951.0, -351.0, 1123.0) 0.84
+     Hak w ucho ucho_h2d taca_p 5.43 (-951.0, -353.0, 1123.0) 0.74
+     Zamykanie drzwi H2D ucho_h2d taca_p 15.2 (-515.0, -129.0, 1117.0) 0.5
+     Hak z ucha ucho_h2d taca_p 5.16 (-472.0, 51.0, 1123.0) 0.02
+mk4_1 -> polka_4: 600 położeń, kolizje: 7
+     Szczęki na zaczep uchwyt_ur szyna_g1 3.91 (-2273.0, 27.0, 901.0) 0.16
+     Odrywanie przodu płyty uchwyt_ur szyna_g1 7.96 (-2348.0, 37.0, 905.0) 0.02
+     Ściąganie pochylonej płyty gab_mk4 mk4_1 77.31 (-2420.0, 255.0, 972.0) 0.74
+     Wsuwanie pochylonej płyty gab_mk4 polka_4l 82.7 (1386.0, 113.0, 971.0) 0.16
+     Wsuwanie pochylonej płyty gab_mk4 polka_4p 120.77 (1641.0, 315.0, 968.0) 1.0
+     Opuszczenie przodu płyty uchwyt_ur szyna_g2 8.18 (1588.0, 57.0, 898.0) 1.0
+     Wyjazd spod zaczepu uchwyt_ur szyna_g2 33.6 (500.0, 38.0, 905.0) 0.5
+regal -> mk4_1: 564 położeń, kolizje: 2
+     Wsuwanie pochylonej płyty pla_mk4 mk4_1 64.48 (-2451.0, 321.0, 972.0) 1.0
+     Wyjazd spod zaczepu uchwyt_ur szyna_g1 3.91 (-2273.0, 27.0, 901.0) 0.84
+Przejazd +-400 mm z płytą H2D, baza x=-1700: 240 położeń, kolizje: 0
+Przejazd +-400 mm z płytą H2D, baza x=400: 240 położeń, kolizje: 0
+Przejazd +-400 mm z płytą H2D, baza x=2100: 240 położeń, kolizje: 0
+Zasięg 600 mm w głąb, T=+250: 1 położeń, kolizje: 0
+Zasięg 200 mm do tyłu: 1 położeń, kolizje: 0
+WYNIK: są kolizje

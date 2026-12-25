@@ -1,0 +1,22 @@
+partdown 3
+part "Ramię prowadnika Z" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: oś J1; stopki na froncie oprawy nakrętki (y = -66), ruchomy koniec prowadnika przykręcony do tylnego lica przy x = 190
+  sketch plyta_obrys on xz(97 mm) { o = rect(144 mm, 50 mm, center: [142 mm, -15 mm], corner: 4 mm) }
+  plyta = extrude(plyta_obrys, 6 mm, down: true)
+  sketch stopki_obrys on xz(66 mm) { o = repeat(circle(d: 14 mm), at: [[78 mm, 5 mm], [106 mm, 5 mm], [78 mm, -35 mm], [106 mm, -35 mm]]) }
+  stopki = extrude(stopki_obrys, 28 mm)
+  sketch zebro_obrys on xy(-18 mm) { o = polygon([[112 mm, -92 mm], [158 mm, -92 mm], [158 mm, -90 mm], [116 mm, -68 mm], [112 mm, -68 mm]]) }
+  zebro = extrude(zebro_obrys, 6 mm)
+  // why: listwa naciska rolki krańcówek osi Z na końcach skoku; skosy 30 stopni pozwalają przejechać dalej bez zahaczenia
+  sketch listwa_obrys on yz(160.4 mm) { o = polygon([[-92 mm, -38 mm], [-62 mm, -38 mm], [-44 mm, -26 mm], [-44 mm, -4 mm], [-62 mm, 8 mm], [-92 mm, 8 mm]]) }
+  listwa = extrude(listwa_obrys, 6.2 mm)
+  sruby = hole(plyta.front, at: [[78 mm, 5 mm], [106 mm, 5 mm], [78 mm, -35 mm], [106 mm, -35 mm]], d: 4.5 mm)
+  // Fasolki M4 końca prowadnika: 10 regulacji wysokości
+  sketch fasolki on plyta.front { o = slot(from: [180 mm, -20 mm], to: [180 mm, -10 mm], width: 4.4 mm) + slot(from: [200 mm, -20 mm], to: [200 mm, -10 mm], width: 4.4 mm) }
+  prowadnik = cut(fasolki)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [137 mm, -97 mm, -15 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Ogranicznik półki" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: tylna ściana półki, z = 0 na powierzchni półki; fasolki regulują wysokość, podkładki głębokość
+  sketch obrys on yz { o = rect(70 mm, 46 mm, center: [0, -13 mm], corner: 3 mm) - slot(from: [-20 mm, -28 mm], to: [-20 mm, -20 mm], width: 4.4 mm) - slot(from: [20 mm, -28 mm], to: [20 mm, -20 mm], width: 4.4 mm) }
+  plytka = extrude(obrys, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [1, 0, 0])
+}

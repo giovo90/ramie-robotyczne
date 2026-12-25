@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Łożysko kulkowe" {
   material "52100 steel" (density: 0.00781 g/mm3, modulus: 205000 MPa, yield: 1500 MPa)
   color "#9aa1a8"
   bought
-  designation "Łożysko {d} × {dz} × {b} mm, 2RS"
-  param d: length = 30 in 4..40 "Średnica wewnętrzna"
-  param dz: length = 42 in 8..60 "Średnica zewnętrzna"
-  param b: length = 7 in 3..20 "Szerokość"
+  designation "Łożysko {d:mm} × {dz:mm} × {b:mm} mm, 2RS"
+  param d: length = 30 mm in 4..40 mm "Średnica wewnętrzna"
+  param dz: length = 42 mm in 8..60 mm "Średnica zewnętrzna"
+  param b: length = 7 mm in 3..20 mm "Szerokość"
   sketch profil on xy { o = circle(d: dz) - circle(d: d) }
   pierscien = extrude(profil, b)
   sketch rowek on pierscien.top { o = circle(d: d + (dz - d) * 0.7) - circle(d: d + (dz - d) * 0.3) }
-  uszczelka = cut(rowek, depth: 0.5)
+  uszczelka = cut(rowek, depth: 0.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: czujnik pozycji X do wiązki" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#5a6d80"
+  bought
+  designation "Przewód Ø3.2: czujnik pozycji X do wiązki"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[35 mm, 73 mm, -109.5 mm], [35 mm, 73 mm, -122 mm], [12 mm, 73 mm, -122 mm], [12 mm, 40 mm, -122 mm], [12 mm, 40 mm, -198 mm], [178 mm, 40 mm, -198 mm], [178 mm, -54.5 mm, -198 mm]], d: 3.2 mm, bend: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

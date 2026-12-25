@@ -1,11 +1,11 @@
-partdown 2
+partdown 3
 part "Szyna MGN12 300 mm" {
   material "1055 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 560 MPa)
   color "#b9bfc6"
   bought
   designation "MGN12R, L = 300 mm"
-  sketch profil on yz { o = rect(12, 8, center: [0, 4]) - rect(1.2, 2, center: [-6, 5]) - rect(1.2, 2, center: [6, 5]) }
-  szyna = extrude(profil, 300)
-  otwory = hole(szyna.top, at: row(from: [12.5, 0], to: [287.5, 0], count: 12), d: 3.5, counterbore_d: 6, counterbore_depth: 4.5)
+  sketch profil on yz { o = rect(12 mm, 8 mm, center: [0, 4 mm]) - rect(1.2 mm, 2 mm, center: [-6 mm, 5 mm]) - rect(1.2 mm, 2 mm, center: [6 mm, 5 mm]) }
+  szyna = extrude(profil, 300 mm)
+  otwory = hole(szyna.top, at: row(from: [12.5 mm, 0], to: [287.5 mm, 0], count: 12), d: 3.5 mm, counterbore_d: 6 mm, counterbore_depth: 4.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

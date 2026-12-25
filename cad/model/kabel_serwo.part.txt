@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: serwo" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#5a6d80"
+  bought
+  designation "Przewód Ø4: serwo"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[26 mm, -67 mm, -52 mm], [36.5 mm, -67 mm, -52 mm], [36.5 mm, -46 mm, -52 mm], [20 mm, -46 mm, -52 mm], [20 mm, -46 mm, -42.3 mm]], d: 4 mm, bend: 4.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

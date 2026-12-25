@@ -1,0 +1,13 @@
+partdown 3
+part "Uchwyt stały prowadnika posuwu" {
+  material "PETG"
+  color "#1c9c8c"
+  made by print(walls: 6, infill: 20)
+  // Początek: bok belki (y = 0), z = 0 w osi rowka; jedna śruba M4 w rowku, położenie wzdłuż belki dowolne
+  sketch obrys on xz { o = rect(26 mm, 23 mm, center: [0, -4.5 mm], corner: 2 mm) }
+  plytka = extrude(obrys, 4 mm)
+  rowek = hole(plytka.front, at: [0, 0], d: 4.5 mm, countersink_d: 8.4 mm)
+  prowadnik = hole(plytka.front, at: [[-7 mm, -8 mm], [7 mm, -8 mm]], d: 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

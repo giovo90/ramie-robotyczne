@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: belka w korpusie, od spodu" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M4×14 ISO 4762"
+  // 4 szt., belka w korpusie, od spodu; do każdej: podkładka, nakrętka rowkowa M4
+  sketch trzpien_1_o on xy(-62.1 mm) { o = repeat(circle(d: 3.2 mm), at: [[-28 mm, -10 mm], [2 mm, -10 mm], [-28 mm, 10 mm], [2 mm, 10 mm]]) }
+  trzpien_1 = extrude(trzpien_1_o, 14.2 mm)
+  sketch leb_1_o on xy(-65.9 mm) { o = repeat(circle(d: 6 mm), at: [[-28 mm, -10 mm], [2 mm, -10 mm], [-28 mm, 10 mm], [2 mm, 10 mm]]) }
+  leb_1 = extrude(leb_1_o, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

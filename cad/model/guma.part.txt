@@ -1,10 +1,10 @@
-partdown 2
+partdown 3
 part "Okładzina gumowa" {
   material "Neoprene" (density: 0.00125 g/mm3)
   color "#23262a"
   bought
   designation "Guma NBR lub silikon 2 mm, 19 × 24, twardość 50–60 Sh A"
-  sketch obrys on xy { o = rect(19, 24, corner: 2) }
-  guma = extrude(obrys, 2)
+  sketch obrys on xy { o = rect(19 mm, 24 mm, corner: 2 mm) }
+  guma = extrude(obrys, 2 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

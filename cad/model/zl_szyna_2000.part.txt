@@ -1,0 +1,13 @@
+partdown 3
+part "Śruby: szyny X do blatu" {
+  material "Steel 8.8" (density: 7850 kg/m3, modulus: 205000 MPa, yield: 640 MPa)
+  color "#8b9299"
+  bought
+  designation "M4×20 ISO 4762"
+  // 33 szt., szyny X do blatu; do każdej: wkładka do drewna M4×10
+  sketch trzpien_1_o on xy(-10.3 mm) { o = repeat(circle(d: 3.2 mm), at: [[30 mm, 0], [90 mm, 0], [150 mm, 0], [210 mm, 0], [270 mm, 0], [330 mm, 0], [390 mm, 0], [450 mm, 0], [510 mm, 0], [570 mm, 0], [630 mm, 0], [690 mm, 0], [750 mm, 0], [810 mm, 0], [870 mm, 0], [930 mm, 0], [990 mm, 0], [1050 mm, 0], [1110 mm, 0], [1170 mm, 0], [1230 mm, 0], [1290 mm, 0], [1350 mm, 0], [1410 mm, 0], [1470 mm, 0], [1530 mm, 0], [1590 mm, 0], [1650 mm, 0], [1710 mm, 0], [1770 mm, 0], [1830 mm, 0], [1890 mm, 0], [1950 mm, 0]]) }
+  trzpien_1 = extrude(trzpien_1_o, 20.2 mm)
+  sketch leb_1_o on xy(9.7 mm) { o = repeat(circle(d: 6 mm), at: [[30 mm, 0], [90 mm, 0], [150 mm, 0], [210 mm, 0], [270 mm, 0], [330 mm, 0], [390 mm, 0], [450 mm, 0], [510 mm, 0], [570 mm, 0], [630 mm, 0], [690 mm, 0], [750 mm, 0], [810 mm, 0], [870 mm, 0], [930 mm, 0], [990 mm, 0], [1050 mm, 0], [1110 mm, 0], [1170 mm, 0], [1230 mm, 0], [1290 mm, 0], [1350 mm, 0], [1410 mm, 0], [1470 mm, 0], [1530 mm, 0], [1590 mm, 0], [1650 mm, 0], [1710 mm, 0], [1770 mm, 0], [1830 mm, 0], [1890 mm, 0], [1950 mm, 0]]) }
+  leb_1 = extrude(leb_1_o, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

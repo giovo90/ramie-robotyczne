@@ -1,0 +1,10 @@
+partdown 3
+part "Przewód: serwo i PINDA: wał J3 do prowadnika posuwu, luźna pętla na pochylenie 15°" {
+  material "PVC cable" (density: 2.2 g/cm3)
+  color "#2b2f34"
+  bought
+  designation "Wiązka Ø7: serwo i PINDA: wał J3 do prowadnika posuwu, luźna pętla na pochylenie 15°"
+  // rough: tor pokazowy; na maszynie zostawić luz na ruch, spiąć opaskami co 80
+  zyla = tube(along: [[0, 0, 46 mm], [0, 0, 20 mm], [20.5 mm, 0, 20 mm], [20.5 mm, -24.3 mm, 20 mm], [20.5 mm, -24.3 mm, -59 mm], [20.5 mm, -8 mm, -59 mm], [230 mm, -8 mm, -59 mm], [230 mm, -31 mm, -59 mm], [207 mm, -31 mm, -52 mm]], d: 7 mm, bend: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
